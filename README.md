@@ -1,0 +1,44 @@
+# ADAM
+
+Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t, a gazdaságot és a társadalmi rendszerek változásait. Következtetéseit és a 3, 5, 10 és 20 napos előrejelzések eredményeit a [nyilvános naplóágon](https://github.com/Pocomotoxx/adam/tree/ledger) teszi közzé. A források között a GitHub, az OpenAI, az Európai Központi Bank, a Federal Reserve és három brit kormányzati szerv hírfolyama szerepel. A listát a [forráskonfiguráció](config/settings.json) tartalmazza.
+
+## GitHub Actions
+
+1. A `main` ágon legyen elérhető [az ADAM workflow](.github/workflows/adam.yml).
+2. A **Settings → Secrets and variables → Actions** részen add hozzá az `OPENAI_API_KEY` repótitkot. A modellverziót és a hívási keretet a [beállításokban](config/settings.json) lehet módosítani.
+3. Az **Actions → ADAM → Run workflow** kézi indítással ellenőrizd a négy jobot. Az első sikeres publikáció létrehozza a `ledger` ágat. A naplóban a naprakész kiértékelés és a **Ki vagyok én?** válasz a generált README-ben olvasható.
+
+Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi ciklus UTC szerint 06:23-kor esedékes. Az ADAM külön commitban menti a megfigyeléseket, majd a napló új állapotából elemzi őket. Egy kihagyott futást a következő indítás pótolhat, és az önellenőrzés naplózza a kihagyott napokat. A GitHub ütemezése késhet vagy kimaradhat. Modellhiba esetén az önellenőrzés a futási adatokból készül, és a következő indítás újrapróbálja a modellválaszt. [A GitHub ütemezési feltételei](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+## Az előrejelzések értelmezése
+
+Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.
+
+- A dátumozott, címegyező forrásbejegyzés igazolhatja az eseményt. Ha csak nap ismert, az egész lehetséges időtartamnak a vizsgált ablakba kell esnie az automatikus igazoláshoz.
+- Ha a futáskor nincs elegendő bizonyíték, a kimenet `unknown`. Az ADAM az időtáv lejárta után további hét napig automatikusan kereshet bizonyítékot. A már megtalált egyezést elmenti a későbbi határidőkhöz.
+- Egy hivatalos archívum teljes időbeli lefedettségét ember igazolhatja a [lezárási döntések fájljában](reviews/resolutions.json). Igen döntéshez `forecast_id`, `horizon_days`, `outcome` (`yes`), `event_at`, `evidence_urls` és `reason` szükséges. Nem döntésnél `outcome` értéke `no`, és `event_at` helyett `coverage_from` és `coverage_through` rögzíti az ellenőrzött időszakot. A korrekció új bejegyzés, a `supersedes` mező az előző döntés azonosítóját tartalmazza, amely az értékelés `evidence.decision` mezőjében olvasható.
+- A Brier-pontszámnál a kisebb érték jobb. Az ismeretlen kimenet a lefedettségbe beleszámít, pontszámot az igazolt esetek kapnak.
+
+## Visszacsatolás és változtatások
+
+A hibaanalizáló a lezárt esetekhez javítási javaslatot ír a naplóba. Jóváhagyott, igazolt esetet a [példatárhoz](reviews/examples.json) lehet hozzáadni. Egy `prompt` eset mezői `topic`, `evaluation_id`, `purpose` (`prompt`) és `lesson`. Egy `holdout` eset a `lesson` helyett `evidence_at_issue` mezőben tartalmazza a jóslat idején rendelkezésre álló, saját megfogalmazású bizonyítékokat. Az ellenőrzés az időben későbbi holdout eseteket elkülöníti a promptpéldáktól.
+
+Az összehasonlítás mindkét változattal visszajátssza ugyanazokat a holdout eseményeket és összeveti a lefedettséget, a Brier-pontszámot és a mintanagyságot. A siker feltétele témánként és időtávonként legalább 30 közösen pontozható eset, javuló Brier-érték és legalább azonos lefedettség. A jelölt konfiguráció a tulajdonos által jóváhagyott PR-rel léphet életbe. A repóban a `main` ághoz állíts be PR-alapú védelmet, a `ledger` ágon engedélyezd az Actions publikálását.
+
+```text
+python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CANDIDATE_JSON
+```
+
+## Helyi futtatás
+
+Python 3.13 környezetből, a repó gyökerében
+
+```text
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m adam collect
+python -m adam analyze
+python -m adam report
+```
+
+A helyi alapértelmezett állapot a `.adam-local` mappa. Az `evaluate` és `self-check` parancs külön is futtatható. Az `--at` kapcsolóval ISO 8601 időpont adható meg időzónával. A nyilvános napló megfigyelési metaadatokat, forráslinkeket és saját megfogalmazású elemzéseket tartalmaz.

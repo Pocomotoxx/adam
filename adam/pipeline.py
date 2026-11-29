@@ -1,0 +1,251 @@
+from datetime import date, timedelta
+
+from .core import HORIZONS, ROLES, TOPICS, daily_slot, identifier, instant, timestamp
+from .evaluation import (
+    baseline,
+    capture_matches,
+    current_evaluations,
+    evaluate,
+    normalize,
+    title_matches,
+)
+from .feeds import fetch, govuk_publication, public_observation, read_sources
+from .learning import verified_cases
+from .model import ModelError, probabilities, public_text
+
+AUTO_REVIEW_DAYS = 7
+
+
+def evidence_ids(values, permitted):
+    result = list(dict.fromkeys(values))
+    if not result or any(key not in permitted for key in result):
+        raise ValueError("Unknown or missing evidence")
+    return result
+
+
+def active_forecasts(ledger, now):
+    evaluations = current_evaluations(ledger)
+    return [
+        forecast for forecast in ledger.records("forecasts")
+        if any(instant(forecast["deadlines"][str(day)]) + timedelta(days=AUTO_REVIEW_DAYS) >= now
+               and evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no"}
+               for day in HORIZONS)
+    ]
+
+
+def needs_analysis(ledger, slot):
+    return any(not ledger.get("analyses", f"{slot}-{topic}") for topic in TOPICS)
+
+
+class Pipeline:
+    def __init__(self, ledger, settings, prompts, model, decisions, loader=fetch, clock=None):
+        self.ledger = ledger
+        self.settings = settings
+        self.prompts = prompts
+        self.model = model
+        self.decisions = decisions
+        self.loader = loader
+        self.clock = clock
+        self.sources = {source["id"]: source for source in settings["sources"]}
+
+    def collect(self, now):
+        slot = daily_slot(now)
+        active = active_forecasts(self.ledger, now)
+        if self.ledger.get("collections", slot) and not (needs_analysis(self.ledger, slot) or active):
+            return
+        entries, status = read_sources(self.sources.values(), now, self.loader)
+        new_ids = []
+        for key, entry in sorted(entries.items()):
+            if not self.ledger.get("observations", key):
+                new_ids.append(key)
+                self.ledger.put("observations", key, public_observation(entry))
+        capture_matches(self.ledger, entries, active, now, govuk_publication)
+        if not self.ledger.get("collections", slot):
+            self.ledger.put("collections", slot, {
+                "collected_at": timestamp(now), "source_status": status, "observation_ids": new_ids,
+            })
+
+    def evaluate(self, now, entries=None, status=None):
+        if entries is None:
+            entries, status = read_sources(self.sources.values(), now, self.loader)
+        evaluate(self.ledger, entries, status, self.settings, self.decisions, now)
+
+    def self_check(self, now, status=None):
+        slot = daily_slot(now)
+        if self.ledger.get("self-checks", f"{slot}-model"):
+            return
+        past_slots = sorted({item["slot"] for item in self.ledger.records("self-checks")
+                             if item["slot"] < slot})
+        collection = self.ledger.get("collections", slot)
+        evaluated = current_evaluations(self.ledger)
+        forecasts = self.ledger.records("forecasts")
+        due = [(item["id"], day) for item in forecasts for day in HORIZONS
+               if instant(item["deadlines"][str(day)]) <= now]
+        scoreable = sum(evaluated.get(key, {}).get("outcome") in {"yes", "no"} for key in due)
+        state = {
+            "question": "Ki vagyok én?",
+            "mission": self.settings["mission"],
+            "roles": ROLES,
+            "settings_version": self.settings["version"],
+            "prompt_version": self.prompts["version"],
+            "source_status": status or (collection["source_status"] if collection else {}),
+            "due_without_verdict": len(due) - scoreable,
+            "overdue_unchecked": sum(key not in evaluated for key in due),
+            "recent_errors": [item["finding"] for item in sorted(
+                self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
+            )[:3]],
+            "missed_daily_slots": max(0, (date.fromisoformat(slot) -
+                                          date.fromisoformat(past_slots[-1])).days - 1) if past_slots else 0,
+        }
+        try:
+            answer = public_text(self.model.call("self_check", state)["answer"], 1300)
+            mode, error = "model", None
+        except (ValueError, ModelError) as failure:
+            mode, error = "fallback", str(failure)
+            unavailable = sum(item["state"] == "error" for item in state["source_status"].values())
+            answer = (f"Az ADAM vagyok. {state['mission']} "
+                      f"Szabályverzióm {state['settings_version']}, promptverzióm {state['prompt_version']}. "
+                      f"{unavailable} forrásnál van hiba, {state['due_without_verdict']} esedékes "
+                      "értékeléshez hiányzik igazolt kimenet. Modellválasz pótlásra vár.")
+        key = f"{slot}-{mode}"
+        if not self.ledger.get("self-checks", key):
+            self.ledger.put("self-checks", key, {
+                **state, "roles": list(ROLES), "slot": slot, "completed_at": timestamp(now),
+                "mode": mode, "answer": answer, "model_issue": error,
+            })
+
+    def analyze(self, now):
+        slot = daily_slot(now)
+        recent_slots = [
+            item["id"] for item in self.ledger.records("collections")
+            if item["id"] <= slot and (date.fromisoformat(slot) - date.fromisoformat(item["id"])).days <= 2
+            and needs_analysis(self.ledger, item["id"])
+        ]
+        feeds_needed = recent_slots or active_forecasts(self.ledger, now)
+        entries, status = read_sources(self.sources.values(), now, self.loader) if feeds_needed else ({}, {})
+        entries = {key: entry for key, entry in entries.items() if self.ledger.get("observations", key)}
+        self.evaluate(now, entries, status)
+        self.self_check(now, status)
+        self.review_scores(now)
+        for pending in sorted(recent_slots, reverse=True):
+            for topic in TOPICS:
+                self.analyze_topic(pending, topic, now, entries, status)
+
+    def analyze_topic(self, slot, topic, now, entries, status):
+        key = f"{slot}-{topic}"
+        if self.ledger.get("analyses", key):
+            return
+        topic_sources = [source for source in self.sources.values() if source["topic"] == topic]
+        if not any(status.get(source["id"], {}).get("state") == "ok" for source in topic_sources):
+            return
+        recent = sorted(
+            (entry for entry in entries.values() if entry["topic"] == topic and
+             self.ledger.get("observations", entry["id"])["observed_at"] >= timestamp(now - timedelta(days=2))),
+            key=lambda item: (item["published_from"] or "", item["id"]), reverse=True,
+        )[:8]
+        prior = sorted((item for item in self.ledger.records("analyses") if item["topic"] == topic),
+                       key=lambda item: item["analyzed_at"], reverse=True)[:3]
+        used = {key for item in prior for key in item["evidence_ids"]}
+        new_entries = [entry for entry in recent if entry["id"] not in used]
+        record = {"slot": slot, "topic": topic, "analyzed_at": timestamp(now), "evidence_ids": [],
+                  "model": self.model.name, "prompt_version": self.prompts["version"]}
+        if not new_entries:
+            self.ledger.put("analyses", key, {
+                **record, "conclusion": "Nincs új, elemezhető megfigyelés.",
+                "uncertainty": "Az értékelés az elérhető hírfolyamokra korlátozódik.",
+                "forecast_status": "no_new_evidence",
+            })
+            return
+        allowed = {entry["id"] for entry in recent}
+        context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior,
+                   "as_of": timestamp(now), "source_status": {
+                       source["id"]: status.get(source["id"], {}) for source in topic_sources}}
+        try:
+            analysis = self.model.call("analyst", context)
+            references = evidence_ids(analysis["evidence_ids"], allowed)
+            conclusion = public_text(analysis["conclusion"])
+            uncertainty = public_text(analysis["uncertainty"])
+            result = self.model.call("forecaster", {
+                **context, "analysis": {**analysis, "evidence_ids": references},
+                "sources": [{"id": source["id"], "markers": source["markers"]} for source in topic_sources],
+                "verified_examples": self.examples(topic),
+            })
+            forecast_status = self.issue_forecast(result, topic, now, entries, allowed, key)
+        except (ValueError, ModelError) as failure:
+            print(f"Analysis pending for {key}: {failure}")
+            return
+        self.ledger.put("analyses", key, {
+            **record, "conclusion": conclusion, "uncertainty": uncertainty, "evidence_ids": references,
+            "forecast_status": forecast_status,
+        })
+
+    def issue_forecast(self, result, topic, now, entries, allowed, analysis_id):
+        if result["abstain"]:
+            return "abstained"
+        source = self.sources.get(result["source_id"])
+        subject = public_text(result["subject"], 90)
+        marker = result["marker"]
+        if (not source or source["topic"] != topic or marker not in source["markers"]
+                or len(normalize(subject)) < 5 or normalize(marker) in normalize(subject)):
+            return "invalid_event"
+        event = {"source_id": source["id"], "subject": subject, "marker": marker}
+        key = identifier([source["id"], normalize(subject), marker])
+        if self.ledger.get("forecasts", key):
+            return "duplicate"
+        if any(entry["source_id"] == source["id"] and title_matches(entry["title"], event)
+               for entry in entries.values()):
+            return "already_observed"
+        refs = evidence_ids(result["evidence_ids"], allowed)
+        rationale = public_text(result["rationale"])
+        counterargument = public_text(result["counterargument"])
+        likelihoods = probabilities(result["probabilities"])
+        verdict = self.model.call("critic", {
+            "event": event, "probabilities": likelihoods, "rationale": rationale,
+            "counterargument": counterargument, "evidence": [entries[ref] for ref in refs],
+        })
+        if not verdict["accept"]:
+            return "critic_rejected"
+        issued = self.clock() if self.clock else now
+        self.ledger.put("forecasts", key, {
+            "topic": topic, "analysis_id": analysis_id, "event": event, "resolution_hosts": source["hosts"],
+            "issued_at": timestamp(issued), "deadlines": {
+                str(day): timestamp(issued + timedelta(days=day)) for day in HORIZONS},
+            "probabilities": likelihoods, "baseline": {
+                str(day): baseline(topic, day, self.ledger, issued) for day in HORIZONS},
+            "evidence_ids": refs, "rationale": rationale, "counterargument": counterargument,
+            "critic": public_text(verdict["reason"]), "model": self.model.name,
+            "prompt_version": self.prompts["version"], "settings_version": self.settings["version"],
+        })
+        return key
+
+    def review_scores(self, now):
+        covered = {key for item in self.ledger.records("reviews") for key in item["evaluation_ids"]}
+        current = sorted(current_evaluations(self.ledger).values(), key=lambda item: item["checked_at"])
+        pending = [item for item in current if item["brier"] is not None and item["id"] not in covered][:5]
+        if not pending:
+            return
+        allowed = {item["id"] for item in pending}
+        context = [{"evaluation": item, "forecast": self.ledger.get("forecasts", item["forecast_id"])}
+                   for item in pending]
+        try:
+            result = self.model.call("reviewer", context)
+            key = identifier(sorted(allowed))
+            refs = evidence_ids(result["evaluation_ids"], allowed)
+            if set(refs) != allowed:
+                raise ValueError("Review must address every evaluation in its batch")
+            self.ledger.put("reviews", key, {
+                "created_at": timestamp(now), "evaluation_ids": refs, "model": self.model.name,
+                "prompt_version": self.prompts["version"], "finding": public_text(result["finding"]),
+                "possible_cause": public_text(result["possible_cause"]),
+                "suggestion": public_text(result["suggestion"]),
+            })
+        except (ValueError, ModelError) as failure:
+            print(f"Hibaanalízis pótlásra vár: {failure}")
+
+    def examples(self, topic):
+        cases = verified_cases(self.ledger, self.settings.get("examples", []))
+        matching = [(evaluation, example) for _, evaluation, example in cases
+                    if example["topic"] == topic and example["purpose"] == "prompt"]
+        matching.sort(key=lambda row: row[0]["checked_at"])
+        return [{"horizon_days": evaluation["horizon_days"], "outcome": evaluation["outcome"],
+                 "lesson": example["lesson"]} for evaluation, example in matching[-3:]]
