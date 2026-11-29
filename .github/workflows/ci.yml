@@ -22,5 +22,6 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: |
+          python -S -m adam.gitops --help
           python -m adam.gitops snapshot --state "$RUNNER_TEMP/ledger"
           python -m adam validate --state "$RUNNER_TEMP/ledger"

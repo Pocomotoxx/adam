@@ -4,7 +4,6 @@ from collections import defaultdict
 from urllib.parse import urlsplit
 
 from .core import HORIZONS, canonical_url, identifier, instant, timestamp
-from .feeds import govuk_publication
 
 
 def normalize(value):
@@ -107,11 +106,11 @@ def capture_matches(ledger, entries, forecasts, now, resolve_government=None):
                 })
 
 
-def evaluate(ledger, entries, source_status, settings, raw_decisions, now):
+def evaluate(ledger, entries, source_status, settings, raw_decisions, now, resolve_government=None):
     forecasts = {item["id"]: item for item in ledger.records("forecasts")}
     previous = current_evaluations(ledger)
     decisions = resolution_decisions(raw_decisions, forecasts, settings, now)
-    capture_matches(ledger, entries, forecasts.values(), now, govuk_publication)
+    capture_matches(ledger, entries, forecasts.values(), now, resolve_government)
     proof_index = defaultdict(list)
     for item in sorted(ledger.records("matches"), key=lambda record: (record["published_through"], record["id"])):
         proof_index[item["forecast_id"]].append(item)

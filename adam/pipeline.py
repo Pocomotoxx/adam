@@ -68,7 +68,7 @@ class Pipeline:
     def evaluate(self, now, entries=None, status=None):
         if entries is None:
             entries, status = read_sources(self.sources.values(), now, self.loader)
-        evaluate(self.ledger, entries, status, self.settings, self.decisions, now)
+        evaluate(self.ledger, entries, status, self.settings, self.decisions, now, govuk_publication)
 
     def self_check(self, now, status=None):
         slot = daily_slot(now)
