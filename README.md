@@ -48,6 +48,20 @@ Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek 
 - Egy hivatalos archívum teljes időbeli lefedettségét ember igazolhatja a [lezárási döntések fájljában](reviews/resolutions.json). Igen döntéshez `forecast_id`, `horizon_days`, `outcome` (`yes`), `event_at`, `evidence_urls` és `reason` szükséges. Nem döntésnél `outcome` értéke `no`, és `event_at` helyett `coverage_from` és `coverage_through` rögzíti az ellenőrzött időszakot. A korrekció új bejegyzés, a `supersedes` mező az előző döntés azonosítóját tartalmazza, amely az értékelés `evidence.decision` mezőjében olvasható.
 - A Brier-pontszámnál a kisebb érték jobb. Az ismeretlen kimenet a lefedettségbe beleszámít, pontszámot az igazolt esetek kapnak.
 
+## Nyelvi modell értékelése
+
+Az [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.13) az `adam_evidence` feladatban 18 magyar esetet pontoz. A modell a forrásszöveg alapján igazolt, ellentmondásos vagy nem eldönthető kategóriába sorolja az állítást. A mérőszám a helyes besorolások aránya. A [rögzített feladatok](evals/adam_evidence.jsonl) határidőket, forráshiányt, helyesbítéseket és történeti adatok értelmezését is lefedik.
+
+Az [ADAM LM Evaluation workflow](https://github.com/Pocomotoxx/adam/actions/workflows/lm-eval.yml) kézzel indítható. A `smoke` mód technikai próbafutás az EleutherAI beépített tesztmodelljével. Az `openai` mód a beállított ADAM-modellt az OpenAI Responses API-n méri, és az `OPENAI_API_KEY` repótitkot használja. Egy teljes mérés 18 API-hívást kezdeményez. A nyilvános napló az összesített eredményt, a modell- és harness-verziót, a mintaszámot, valamint az adatkészlet és a mérési beállítások ellenőrzőösszegét tartalmazza.
+
+Elkülönített Python-környezetben a következő parancsok futtatják a technikai próbát. Az OpenAI mód a `--backend openai` kapcsolóval indítható.
+
+```text
+python -m pip install -r requirements-harness.txt
+python -m adam lm-eval --backend smoke
+python -m adam report
+```
+
 ## Visszacsatolás és változtatások
 
 A hibaanalizáló a lezárt esetekhez javítási javaslatot ír a naplóba. Jóváhagyott, igazolt esetet a [példatárhoz](reviews/examples.json) lehet hozzáadni. Egy `prompt` eset mezői `topic`, `evaluation_id`, `purpose` (`prompt`) és `lesson`. Egy `holdout` eset a `lesson` helyett `evidence_at_issue` mezőben tartalmazza a jóslat idején rendelkezésre álló, saját megfogalmazású bizonyítékokat. Az ellenőrzés az időben későbbi holdout eseteket elkülöníti a promptpéldáktól.

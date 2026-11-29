@@ -85,6 +85,10 @@ class Pipeline:
         collection = self.ledger.get("collections", slot)
         evaluated = current_evaluations(self.ledger)
         forecasts = self.ledger.records("forecasts")
+        measured = [item for item in self.ledger.records("lm-evaluations") if
+                    item["backend"] == "openai" and item["model"] == self.model.name
+                    and instant(item["started_at"]) <= now]
+        latest_measurement = max(measured, key=lambda item: item["started_at"], default=None)
         due = [(item["id"], day) for item in forecasts for day in HORIZONS
                if instant(item["deadlines"][str(day)]) <= now]
         scoreable = sum(evaluated.get(key, {}).get("outcome") in {"yes", "no"} for key in due)
@@ -101,6 +105,9 @@ class Pipeline:
                 self.ledger.get("datasets", identifier(spec)) is not None for spec in self.datasets
             ),
             "epoch_ai_baseline_available": bool(baseline_context(self.ledger, self.epoch_ai_baseline, now)),
+            "last_model_benchmark": {key: latest_measurement[key]
+                                     for key in ("model", "exact_match", "samples", "started_at")}
+            if latest_measurement else None,
             "recent_errors": [item["finding"] for item in sorted(
                 self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
             )[:3]],

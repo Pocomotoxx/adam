@@ -74,6 +74,17 @@ def report(ledger):
     lines += ["", "## Hibaanalízis", ""]
     for item in reviews[:6]:
         lines.append(f"- {text(item['finding'])} [Részletek](records/reviews/{item['id']}.json)")
+    lm_runs = sorted(ledger.records("lm-evaluations"), key=lambda item: item["started_at"], reverse=True)
+    if lm_runs:
+        lines += ["", "## Nyelvi modell értékelése", ""]
+        for item in lm_runs[:5]:
+            if item["backend"] == "smoke":
+                summary = f"Technikai próbafutás · {item['samples']} feldolgozott eset"
+            else:
+                summary = (f"{text(item['model'])} · {item['exact_match']:.1%} pontos egyezés "
+                           f"· {item['samples']} eset")
+            lines.append(f"- {summary} · lm-eval {text(item['harness_version'])} "
+                         f"[Eredmény](records/lm-evaluations/{item['id']}.json)")
     return "\n".join(lines) + "\n"
 
 

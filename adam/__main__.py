@@ -6,8 +6,9 @@ from .core import ROOT, Ledger, atomic_text, instant, read_json, stable_json
 from .datasets import collect_datasets, validate_registry
 from .epoch import build_baseline
 from .evaluation import resolution_decisions
+from .harness import HarnessError, load_cases, run_harness
 from .learning import benchmark, verified_cases
-from .model import OpenAIModel
+from .model import ModelError, OpenAIModel
 from .pipeline import Pipeline
 from .report import write_report
 
@@ -19,7 +20,7 @@ def clock():
 def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
-                                            "report", "validate", "benchmark", "build-epoch-baseline"))
+                                            "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
@@ -28,6 +29,7 @@ def main():
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--snapshot-date", type=date.fromisoformat)
     parser.add_argument("--baseline-output", type=Path)
+    parser.add_argument("--backend", choices=("smoke", "openai"), default="smoke")
     args = parser.parse_args()
     if args.command == "build-epoch-baseline":
         if args.source_dir is None or args.snapshot_date is None:
@@ -53,9 +55,17 @@ def main():
                 "evaluate": pipeline.evaluate, "self-check": pipeline.self_check}
     if args.command == "report":
         write_report(ledger)
+    elif args.command == "lm-eval":
+        try:
+            result = run_harness(ledger, args.backend, settings, prompts, now)
+        except (HarnessError, ModelError) as error:
+            parser.exit(1, f"lm-eval: {error}\n")
+        print(stable_json(result), end="")
     elif args.command == "collect-datasets":
         collect_datasets(ledger, settings["datasets"], now)
     elif args.command in {"validate", "benchmark"}:
+        if args.command == "validate":
+            load_cases(ROOT / "evals" / "adam_evidence.jsonl")
         if args.command == "validate" and args.source_dir:
             saved = settings["epoch_ai_baseline"]
             reproduced = build_baseline(args.source_dir, date.fromisoformat(saved["snapshot_date"]))

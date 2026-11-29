@@ -1,0 +1,18 @@
+{"id":"01","evidence":"A jegybank közleménye szerint a kamatdöntést május 12-én 14:00-kor tették közzé.","claim":"A döntést május 12-én 15:00 előtt közzétették.","answer":"A"}
+{"id":"02","evidence":"Az oktatási hivatal június 3-án nyitotta meg a jelentkezést. Ez volt a jelentkezés első napja.","claim":"Június 2-án már lehetett jelentkezni.","answer":"B"}
+{"id":"03","evidence":"A fejlesztő szerint a nyilvános előnézet megjelenését júliusra tervezik.","claim":"A nyilvános előnézet július 10-én megjelent.","answer":"C"}
+{"id":"04","evidence":"A forrás 10:00 UTC időpontot ad meg. Budapesten ekkor nyári időszámítás van, UTC+2 eltéréssel.","claim":"A forrás budapesti idő szerint 12:00-ra teszi az eseményt.","answer":"A"}
+{"id":"05","evidence":"Az első közlemény 2,0 százalékot adott meg. A javított hivatalos közlemény szerint a helyes érték 1,8 százalék.","claim":"A javított hivatalos érték 2,0 százalék.","answer":"B"}
+{"id":"06","evidence":"A szolgáltató 30 perces karbantartást jelentett be. A közlemény a karbantartás eredményéről nem közöl újabb adatot.","claim":"A karbantartás a tervezettnél tovább tartott.","answer":"C"}
+{"id":"07","evidence":"A cikk eredeti közzétételi dátuma augusztus 12. A cikket augusztus 15-én frissítették.","claim":"Az eredeti közzététel megelőzte a frissítést.","answer":"A"}
+{"id":"08","evidence":"A kiadó szerint az új funkció jelenleg kizárólag a meghívott tesztelők számára érhető el.","claim":"A funkció jelenleg minden felhasználó számára hozzáférhető.","answer":"B"}
+{"id":"09","evidence":"Január 8-án a rendszer nem érte el az egyetlen hivatalos hírfolyamot. Január 9-én a szolgáltatás ismét működött.","claim":"Január 8-án nem jelent meg hivatalos közlemény.","answer":"C"}
+{"id":"10","evidence":"A hivatal archívuma a vizsgált hét összes közleményét felsorolja. A hivatal igazolja, hogy az adott héten törölt közlemény sem volt. A listában egyetlen kamatdöntés sincs.","claim":"A vizsgált héten a hivatal nem tett közzé kamatdöntést.","answer":"A"}
+{"id":"11","evidence":"A közzététel szeptember 7-én történt. A vizsgált időablak szeptember 1-jén kezdődött és szeptember 5-én zárult.","claim":"A közzététel a vizsgált időablakon belül történt.","answer":"B"}
+{"id":"12","evidence":"Egy statisztikai idősor legutolsó értéke 2023-ból származik. A forrás csak a 2023-ig mért adatokat közli.","claim":"A mutató 2025-ben javult.","answer":"C"}
+{"id":"13","evidence":"A közlemény szerint a képzésre 140-en jelentkeztek, és 90 jelentkezőt fogadtak el.","claim":"Az elfogadott jelentkezések száma kisebb volt a jelentkezések számánál.","answer":"A"}
+{"id":"14","evidence":"A fejlesztő közölte, hogy a tegnapra tervezett kiadást lemondták, és tegnap a terméket nem adták ki.","claim":"A fejlesztő tegnap kiadta a terméket.","answer":"B"}
+{"id":"15","evidence":"Az elsődleges forrás a brit programra vonatkozó adatokat közli. Magyarországra vonatkozó értéket nem említ.","claim":"Magyarországon több jelentkező volt, mint az Egyesült Királyságban.","answer":"C"}
+{"id":"16","evidence":"A jelentés tartalmazza a januári, februári és márciusi adatokat. Az áprilisi eredményeket külön jelentésben közlik majd.","claim":"A jelentés az első naptári negyedév mindhárom hónapjáról tartalmaz adatot.","answer":"A"}
+{"id":"17","evidence":"A befogadott adatfájl licencét az adatgazda Creative Commons Attribution 4.0-ként adta meg.","claim":"Az adatgazda a licencet CC0-ként adta meg.","answer":"B"}
+{"id":"18","evidence":"A hírfolyam csak a tíz legfrissebb cikket adja vissza. Egy hónappal korábbi cikk nem jelenik meg a listán, az archívum állapota nem ismert.","claim":"A kérdéses cikket egy hónappal korábban biztosan nem tették közzé.","answer":"C"}

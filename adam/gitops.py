@@ -13,6 +13,7 @@ from .report import write_report
 REF = "refs/heads/ledger"
 INTAKE = {"collections", "observations", "matches", "datasets", "dataset-errors", "ai-baselines"}
 ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks"}
+STAGES = {"collect": INTAKE, "analyze": ANALYSIS, "lm-eval": {"lm-evaluations"}}
 
 
 def git(*args, cwd=None, env=None, check=True):
@@ -34,7 +35,7 @@ def snapshot(state):
 
 
 def apply_delta(ledger, patch, stage, now):
-    allowed = INTAKE if stage == "collect" else ANALYSIS
+    allowed = STAGES[stage]
     files = sorted(path for path in patch.rglob("*") if path.is_file() or path.is_symlink())
     for path in files:
         parts = path.relative_to(patch).parts
@@ -89,7 +90,7 @@ def main():
     parser.add_argument("command", choices=("snapshot", "publish"))
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--patch", type=Path)
-    parser.add_argument("--stage", choices=("collect", "analyze"))
+    parser.add_argument("--stage", choices=STAGES)
     args = parser.parse_args()
     if args.command == "snapshot":
         snapshot(args.state.resolve())

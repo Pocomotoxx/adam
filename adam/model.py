@@ -37,6 +37,7 @@ SCHEMAS = {
     "reviewer": fields(finding=TEXT, possible_cause=TEXT, suggestion=TEXT, evaluation_ids=IDS),
     "self_check": fields(answer=TEXT),
     "benchmark": fields(abstain=BOOLEAN, probabilities=PROBABILITIES),
+    "harness_evidence": fields(answer={"type": "string", "enum": ["A", "B", "C"]}),
 }
 
 POLICY = (
