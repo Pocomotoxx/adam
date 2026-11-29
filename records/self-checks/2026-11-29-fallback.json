@@ -1,0 +1,56 @@
+{
+  "answer": "Az ADAM vagyok. Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul. Szabályverzióm 1.0, promptverzióm 1.0. 0 forrásnál van hiba, 0 esedékes értékeléshez hiányzik igazolt kimenet. Modellválasz pótlásra vár.",
+  "completed_at": "2026-11-29T09:59:30.174559+00:00",
+  "due_without_verdict": 0,
+  "id": "2026-11-29-fallback",
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "fallback",
+  "model_issue": "missing_api_key",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.0",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-11-29",
+  "source_status": {
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}
