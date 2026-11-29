@@ -1,0 +1,5138 @@
+{
+  "id": "budapest-1991-2020",
+  "location": "Budapest",
+  "schema_version": 1,
+  "source": "Open-Meteo archive, ERA5",
+  "source_sha256": "56df558bedfd64f307b7c4c3b853babcae5aeb1d6275d259d56485fea075e097",
+  "table": {
+    "01-01": {
+      "p_exceed": [
+        0.7336,
+        0.5102,
+        0.2506
+      ],
+      "rain_probability": 0.2641,
+      "samples": 443,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-02": {
+      "p_exceed": [
+        0.732,
+        0.5068,
+        0.25
+      ],
+      "rain_probability": 0.2703,
+      "samples": 444,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-03": {
+      "p_exceed": [
+        0.7348,
+        0.5079,
+        0.2539
+      ],
+      "rain_probability": 0.2719,
+      "samples": 445,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-04": {
+      "p_exceed": [
+        0.7399,
+        0.5179,
+        0.2511
+      ],
+      "rain_probability": 0.2623,
+      "samples": 446,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-05": {
+      "p_exceed": [
+        0.7494,
+        0.4832,
+        0.2573
+      ],
+      "rain_probability": 0.2483,
+      "samples": 447,
+      "thresholds": [
+        -1.0,
+        3.0,
+        6.0
+      ]
+    },
+    "01-06": {
+      "p_exceed": [
+        0.7545,
+        0.4866,
+        0.2366
+      ],
+      "rain_probability": 0.2545,
+      "samples": 448,
+      "thresholds": [
+        -1.0,
+        3.0,
+        6.5
+      ]
+    },
+    "01-07": {
+      "p_exceed": [
+        0.7416,
+        0.4944,
+        0.2383
+      ],
+      "rain_probability": 0.2539,
+      "samples": 449,
+      "thresholds": [
+        -0.5,
+        3.0,
+        6.5
+      ]
+    },
+    "01-08": {
+      "p_exceed": [
+        0.7533,
+        0.5044,
+        0.24
+      ],
+      "rain_probability": 0.2511,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        3.0,
+        6.5
+      ]
+    },
+    "01-09": {
+      "p_exceed": [
+        0.7422,
+        0.5067,
+        0.2467
+      ],
+      "rain_probability": 0.2333,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.5
+      ]
+    },
+    "01-10": {
+      "p_exceed": [
+        0.7378,
+        0.5044,
+        0.2511
+      ],
+      "rain_probability": 0.2333,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.5
+      ]
+    },
+    "01-11": {
+      "p_exceed": [
+        0.7489,
+        0.5044,
+        0.2444
+      ],
+      "rain_probability": 0.2356,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.5
+      ]
+    },
+    "01-12": {
+      "p_exceed": [
+        0.7556,
+        0.4911,
+        0.2311
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.5
+      ]
+    },
+    "01-13": {
+      "p_exceed": [
+        0.7533,
+        0.4867,
+        0.2622
+      ],
+      "rain_probability": 0.2289,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "01-14": {
+      "p_exceed": [
+        0.7622,
+        0.4911,
+        0.26
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "01-15": {
+      "p_exceed": [
+        0.7511,
+        0.4867,
+        0.2533
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "01-16": {
+      "p_exceed": [
+        0.7444,
+        0.4844,
+        0.2444
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "01-17": {
+      "p_exceed": [
+        0.7444,
+        0.5133,
+        0.2356
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-18": {
+      "p_exceed": [
+        0.7311,
+        0.5,
+        0.2311
+      ],
+      "rain_probability": 0.2356,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        2.5,
+        6.0
+      ]
+    },
+    "01-19": {
+      "p_exceed": [
+        0.7667,
+        0.48,
+        0.26
+      ],
+      "rain_probability": 0.2356,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "01-20": {
+      "p_exceed": [
+        0.7489,
+        0.5133,
+        0.2444
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-21": {
+      "p_exceed": [
+        0.7444,
+        0.5022,
+        0.2422
+      ],
+      "rain_probability": 0.2533,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-22": {
+      "p_exceed": [
+        0.7467,
+        0.4933,
+        0.2356
+      ],
+      "rain_probability": 0.2556,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-23": {
+      "p_exceed": [
+        0.7467,
+        0.4889,
+        0.2333
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-24": {
+      "p_exceed": [
+        0.74,
+        0.4889,
+        0.2333
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-25": {
+      "p_exceed": [
+        0.7356,
+        0.4867,
+        0.2356
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-26": {
+      "p_exceed": [
+        0.7289,
+        0.4911,
+        0.2511
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-27": {
+      "p_exceed": [
+        0.7311,
+        0.5,
+        0.2622
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-28": {
+      "p_exceed": [
+        0.7422,
+        0.5111,
+        0.2711
+      ],
+      "rain_probability": 0.2844,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.0,
+        5.5
+      ]
+    },
+    "01-29": {
+      "p_exceed": [
+        0.74,
+        0.4889,
+        0.2489
+      ],
+      "rain_probability": 0.2689,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        6.0
+      ]
+    },
+    "01-30": {
+      "p_exceed": [
+        0.7533,
+        0.5067,
+        0.2622
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        6.0
+      ]
+    },
+    "01-31": {
+      "p_exceed": [
+        0.7644,
+        0.4911,
+        0.2422
+      ],
+      "rain_probability": 0.2689,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        3.0,
+        6.5
+      ]
+    },
+    "02-01": {
+      "p_exceed": [
+        0.7689,
+        0.5089,
+        0.26
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        3.0,
+        6.5
+      ]
+    },
+    "02-02": {
+      "p_exceed": [
+        0.7422,
+        0.4978,
+        0.2489
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.5,
+        7.0
+      ]
+    },
+    "02-03": {
+      "p_exceed": [
+        0.7311,
+        0.4756,
+        0.2489
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        4.0,
+        7.5
+      ]
+    },
+    "02-04": {
+      "p_exceed": [
+        0.7422,
+        0.5067,
+        0.2356
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        4.0,
+        8.0
+      ]
+    },
+    "02-05": {
+      "p_exceed": [
+        0.7511,
+        0.5133,
+        0.2511
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        4.0,
+        8.0
+      ]
+    },
+    "02-06": {
+      "p_exceed": [
+        0.7511,
+        0.4911,
+        0.2333
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        4.5,
+        8.5
+      ]
+    },
+    "02-07": {
+      "p_exceed": [
+        0.7378,
+        0.4978,
+        0.2444
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.5,
+        8.5
+      ]
+    },
+    "02-08": {
+      "p_exceed": [
+        0.7489,
+        0.5111,
+        0.2556
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.5,
+        8.5
+      ]
+    },
+    "02-09": {
+      "p_exceed": [
+        0.7511,
+        0.5133,
+        0.2556
+      ],
+      "rain_probability": 0.2844,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.5,
+        8.5
+      ]
+    },
+    "02-10": {
+      "p_exceed": [
+        0.7578,
+        0.5133,
+        0.2578
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.5,
+        8.5
+      ]
+    },
+    "02-11": {
+      "p_exceed": [
+        0.7333,
+        0.4778,
+        0.2533
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        5.0,
+        8.5
+      ]
+    },
+    "02-12": {
+      "p_exceed": [
+        0.7444,
+        0.4844,
+        0.2644
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        5.0,
+        8.5
+      ]
+    },
+    "02-13": {
+      "p_exceed": [
+        0.7533,
+        0.4933,
+        0.2644
+      ],
+      "rain_probability": 0.2844,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        5.0,
+        8.5
+      ]
+    },
+    "02-14": {
+      "p_exceed": [
+        0.7622,
+        0.4956,
+        0.2422
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        5.0,
+        9.0
+      ]
+    },
+    "02-15": {
+      "p_exceed": [
+        0.7644,
+        0.4889,
+        0.2444
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        5.0,
+        9.0
+      ]
+    },
+    "02-16": {
+      "p_exceed": [
+        0.7267,
+        0.4889,
+        0.2444
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.0,
+        9.0
+      ]
+    },
+    "02-17": {
+      "p_exceed": [
+        0.7311,
+        0.5,
+        0.2489
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.0,
+        9.0
+      ]
+    },
+    "02-18": {
+      "p_exceed": [
+        0.7378,
+        0.5089,
+        0.2556
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.0,
+        9.0
+      ]
+    },
+    "02-19": {
+      "p_exceed": [
+        0.74,
+        0.4778,
+        0.2222
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.5,
+        9.5
+      ]
+    },
+    "02-20": {
+      "p_exceed": [
+        0.7533,
+        0.4911,
+        0.2356
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.5,
+        9.5
+      ]
+    },
+    "02-21": {
+      "p_exceed": [
+        0.7333,
+        0.5022,
+        0.2556
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.5,
+        9.5
+      ]
+    },
+    "02-22": {
+      "p_exceed": [
+        0.7467,
+        0.4844,
+        0.2556
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        6.0,
+        10.0
+      ]
+    },
+    "02-23": {
+      "p_exceed": [
+        0.76,
+        0.5022,
+        0.2333
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        6.0,
+        10.5
+      ]
+    },
+    "02-24": {
+      "p_exceed": [
+        0.7378,
+        0.5067,
+        0.2467
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        3.0,
+        6.5,
+        10.5
+      ]
+    },
+    "02-25": {
+      "p_exceed": [
+        0.7578,
+        0.5089,
+        0.2244
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        3.0,
+        7.0,
+        11.0
+      ]
+    },
+    "02-26": {
+      "p_exceed": [
+        0.7333,
+        0.5,
+        0.24
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        3.5,
+        7.5,
+        11.0
+      ]
+    },
+    "02-27": {
+      "p_exceed": [
+        0.7356,
+        0.4889,
+        0.2578
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        3.5,
+        8.0,
+        11.0
+      ]
+    },
+    "02-28": {
+      "p_exceed": [
+        0.7467,
+        0.5022,
+        0.2333
+      ],
+      "rain_probability": 0.2956,
+      "samples": 450,
+      "thresholds": [
+        3.5,
+        8.0,
+        11.5
+      ]
+    },
+    "02-29": {
+      "p_exceed": [
+        0.7511,
+        0.5067,
+        0.2333
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        3.5,
+        8.0,
+        11.5
+      ]
+    },
+    "03-01": {
+      "p_exceed": [
+        0.7333,
+        0.5178,
+        0.2422
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        4.0,
+        8.0,
+        11.5
+      ]
+    },
+    "03-02": {
+      "p_exceed": [
+        0.7511,
+        0.5089,
+        0.2533
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        4.0,
+        8.5,
+        11.5
+      ]
+    },
+    "03-03": {
+      "p_exceed": [
+        0.7578,
+        0.4844,
+        0.2489
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        4.5,
+        9.0,
+        12.0
+      ]
+    },
+    "03-04": {
+      "p_exceed": [
+        0.74,
+        0.5067,
+        0.24
+      ],
+      "rain_probability": 0.2489,
+      "samples": 450,
+      "thresholds": [
+        5.0,
+        9.0,
+        12.5
+      ]
+    },
+    "03-05": {
+      "p_exceed": [
+        0.7289,
+        0.5067,
+        0.2578
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        5.5,
+        9.5,
+        12.5
+      ]
+    },
+    "03-06": {
+      "p_exceed": [
+        0.7511,
+        0.4711,
+        0.2289
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        5.5,
+        10.0,
+        13.0
+      ]
+    },
+    "03-07": {
+      "p_exceed": [
+        0.7489,
+        0.48,
+        0.2289
+      ],
+      "rain_probability": 0.2356,
+      "samples": 450,
+      "thresholds": [
+        6.0,
+        10.0,
+        13.0
+      ]
+    },
+    "03-08": {
+      "p_exceed": [
+        0.7289,
+        0.4844,
+        0.2378
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        6.5,
+        10.0,
+        13.0
+      ]
+    },
+    "03-09": {
+      "p_exceed": [
+        0.7422,
+        0.4933,
+        0.2444
+      ],
+      "rain_probability": 0.2489,
+      "samples": 450,
+      "thresholds": [
+        6.5,
+        10.0,
+        13.0
+      ]
+    },
+    "03-10": {
+      "p_exceed": [
+        0.7533,
+        0.5067,
+        0.2311
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        6.5,
+        10.0,
+        13.5
+      ]
+    },
+    "03-11": {
+      "p_exceed": [
+        0.7422,
+        0.4822,
+        0.2444
+      ],
+      "rain_probability": 0.2444,
+      "samples": 450,
+      "thresholds": [
+        7.0,
+        10.5,
+        13.5
+      ]
+    },
+    "03-12": {
+      "p_exceed": [
+        0.7533,
+        0.5022,
+        0.2533
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        7.0,
+        10.5,
+        13.5
+      ]
+    },
+    "03-13": {
+      "p_exceed": [
+        0.7378,
+        0.5111,
+        0.2378
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        10.5,
+        14.0
+      ]
+    },
+    "03-14": {
+      "p_exceed": [
+        0.7533,
+        0.4756,
+        0.2578
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        11.0,
+        14.0
+      ]
+    },
+    "03-15": {
+      "p_exceed": [
+        0.7556,
+        0.4889,
+        0.2222
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        11.0,
+        14.5
+      ]
+    },
+    "03-16": {
+      "p_exceed": [
+        0.7667,
+        0.4978,
+        0.2356
+      ],
+      "rain_probability": 0.2511,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        11.0,
+        14.5
+      ]
+    },
+    "03-17": {
+      "p_exceed": [
+        0.7311,
+        0.5022,
+        0.2556
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.0,
+        14.5
+      ]
+    },
+    "03-18": {
+      "p_exceed": [
+        0.7667,
+        0.5044,
+        0.2578
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        11.0,
+        15.0
+      ]
+    },
+    "03-19": {
+      "p_exceed": [
+        0.74,
+        0.5111,
+        0.2333
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.0,
+        15.5
+      ]
+    },
+    "03-20": {
+      "p_exceed": [
+        0.7444,
+        0.4822,
+        0.2622
+      ],
+      "rain_probability": 0.2733,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.5,
+        15.0
+      ]
+    },
+    "03-21": {
+      "p_exceed": [
+        0.7444,
+        0.4911,
+        0.2667
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.5,
+        15.0
+      ]
+    },
+    "03-22": {
+      "p_exceed": [
+        0.7489,
+        0.4778,
+        0.2511
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        12.0,
+        15.5
+      ]
+    },
+    "03-23": {
+      "p_exceed": [
+        0.7556,
+        0.4978,
+        0.2378
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        12.0,
+        16.0
+      ]
+    },
+    "03-24": {
+      "p_exceed": [
+        0.7444,
+        0.5111,
+        0.2578
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        8.5,
+        12.0,
+        16.0
+      ]
+    },
+    "03-25": {
+      "p_exceed": [
+        0.76,
+        0.4933,
+        0.2511
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        8.5,
+        12.5,
+        16.5
+      ]
+    },
+    "03-26": {
+      "p_exceed": [
+        0.7444,
+        0.4844,
+        0.2444
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        9.0,
+        13.0,
+        17.0
+      ]
+    },
+    "03-27": {
+      "p_exceed": [
+        0.7578,
+        0.4889,
+        0.2333
+      ],
+      "rain_probability": 0.2556,
+      "samples": 450,
+      "thresholds": [
+        9.0,
+        13.5,
+        17.5
+      ]
+    },
+    "03-28": {
+      "p_exceed": [
+        0.7422,
+        0.48,
+        0.2578
+      ],
+      "rain_probability": 0.2511,
+      "samples": 450,
+      "thresholds": [
+        9.5,
+        14.0,
+        17.5
+      ]
+    },
+    "03-29": {
+      "p_exceed": [
+        0.7533,
+        0.5,
+        0.2467
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        10.0,
+        14.0,
+        18.0
+      ]
+    },
+    "03-30": {
+      "p_exceed": [
+        0.7444,
+        0.4756,
+        0.2556
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        10.5,
+        14.5,
+        18.0
+      ]
+    },
+    "03-31": {
+      "p_exceed": [
+        0.7622,
+        0.4933,
+        0.2667
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        10.5,
+        14.5,
+        18.0
+      ]
+    },
+    "04-01": {
+      "p_exceed": [
+        0.7378,
+        0.5044,
+        0.2378
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        14.5,
+        18.5
+      ]
+    },
+    "04-02": {
+      "p_exceed": [
+        0.7533,
+        0.46,
+        0.24
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        15.0,
+        18.5
+      ]
+    },
+    "04-03": {
+      "p_exceed": [
+        0.7311,
+        0.4689,
+        0.2533
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        15.0,
+        18.5
+      ]
+    },
+    "04-04": {
+      "p_exceed": [
+        0.7511,
+        0.4911,
+        0.2622
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        15.0,
+        18.5
+      ]
+    },
+    "04-05": {
+      "p_exceed": [
+        0.7667,
+        0.5044,
+        0.2378
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        15.0,
+        19.0
+      ]
+    },
+    "04-06": {
+      "p_exceed": [
+        0.74,
+        0.5156,
+        0.2444
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.0,
+        19.0
+      ]
+    },
+    "04-07": {
+      "p_exceed": [
+        0.7444,
+        0.4889,
+        0.2467
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.5,
+        19.0
+      ]
+    },
+    "04-08": {
+      "p_exceed": [
+        0.7444,
+        0.5,
+        0.2489
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.5,
+        19.0
+      ]
+    },
+    "04-09": {
+      "p_exceed": [
+        0.76,
+        0.5044,
+        0.2556
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.5,
+        19.0
+      ]
+    },
+    "04-10": {
+      "p_exceed": [
+        0.76,
+        0.5089,
+        0.2578
+      ],
+      "rain_probability": 0.3156,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.5,
+        19.0
+      ]
+    },
+    "04-11": {
+      "p_exceed": [
+        0.7578,
+        0.5044,
+        0.2489
+      ],
+      "rain_probability": 0.3333,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.5,
+        19.0
+      ]
+    },
+    "04-12": {
+      "p_exceed": [
+        0.76,
+        0.48,
+        0.2467
+      ],
+      "rain_probability": 0.34,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        16.0,
+        19.0
+      ]
+    },
+    "04-13": {
+      "p_exceed": [
+        0.7467,
+        0.4911,
+        0.2533
+      ],
+      "rain_probability": 0.3267,
+      "samples": 450,
+      "thresholds": [
+        12.5,
+        16.0,
+        19.0
+      ]
+    },
+    "04-14": {
+      "p_exceed": [
+        0.76,
+        0.5133,
+        0.2533
+      ],
+      "rain_probability": 0.3111,
+      "samples": 450,
+      "thresholds": [
+        12.5,
+        16.0,
+        19.5
+      ]
+    },
+    "04-15": {
+      "p_exceed": [
+        0.7378,
+        0.5,
+        0.2356
+      ],
+      "rain_probability": 0.3133,
+      "samples": 450,
+      "thresholds": [
+        13.0,
+        16.5,
+        20.0
+      ]
+    },
+    "04-16": {
+      "p_exceed": [
+        0.7511,
+        0.5222,
+        0.2533
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        13.0,
+        16.5,
+        20.0
+      ]
+    },
+    "04-17": {
+      "p_exceed": [
+        0.7489,
+        0.4933,
+        0.2533
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        13.5,
+        17.0,
+        20.5
+      ]
+    },
+    "04-18": {
+      "p_exceed": [
+        0.7467,
+        0.4822,
+        0.2311
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        14.0,
+        17.5,
+        21.0
+      ]
+    },
+    "04-19": {
+      "p_exceed": [
+        0.7378,
+        0.5111,
+        0.2533
+      ],
+      "rain_probability": 0.32,
+      "samples": 450,
+      "thresholds": [
+        14.5,
+        17.5,
+        21.0
+      ]
+    },
+    "04-20": {
+      "p_exceed": [
+        0.7556,
+        0.5089,
+        0.24
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        14.5,
+        18.0,
+        21.5
+      ]
+    },
+    "04-21": {
+      "p_exceed": [
+        0.7444,
+        0.5067,
+        0.26
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        15.0,
+        18.5,
+        21.5
+      ]
+    },
+    "04-22": {
+      "p_exceed": [
+        0.7356,
+        0.4956,
+        0.2444
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        16.0,
+        19.0,
+        22.0
+      ]
+    },
+    "04-23": {
+      "p_exceed": [
+        0.7333,
+        0.5178,
+        0.2622
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        16.5,
+        19.0,
+        22.0
+      ]
+    },
+    "04-24": {
+      "p_exceed": [
+        0.7578,
+        0.4956,
+        0.2444
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        16.5,
+        19.5,
+        22.5
+      ]
+    },
+    "04-25": {
+      "p_exceed": [
+        0.7378,
+        0.48,
+        0.26
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        22.5
+      ]
+    },
+    "04-26": {
+      "p_exceed": [
+        0.7311,
+        0.5067,
+        0.2333
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        20.0,
+        23.0
+      ]
+    },
+    "04-27": {
+      "p_exceed": [
+        0.7533,
+        0.4889,
+        0.2422
+      ],
+      "rain_probability": 0.3111,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        20.5,
+        23.0
+      ]
+    },
+    "04-28": {
+      "p_exceed": [
+        0.7289,
+        0.5,
+        0.2533
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        20.5,
+        23.0
+      ]
+    },
+    "04-29": {
+      "p_exceed": [
+        0.7333,
+        0.5089,
+        0.2333
+      ],
+      "rain_probability": 0.3378,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        20.5,
+        23.5
+      ]
+    },
+    "04-30": {
+      "p_exceed": [
+        0.7333,
+        0.52,
+        0.2333
+      ],
+      "rain_probability": 0.3422,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        20.5,
+        23.5
+      ]
+    },
+    "05-01": {
+      "p_exceed": [
+        0.7467,
+        0.4711,
+        0.2333
+      ],
+      "rain_probability": 0.3533,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.0,
+        23.5
+      ]
+    },
+    "05-02": {
+      "p_exceed": [
+        0.7556,
+        0.4756,
+        0.2489
+      ],
+      "rain_probability": 0.3578,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.0,
+        23.5
+      ]
+    },
+    "05-03": {
+      "p_exceed": [
+        0.7622,
+        0.4844,
+        0.22
+      ],
+      "rain_probability": 0.3511,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.0,
+        24.0
+      ]
+    },
+    "05-04": {
+      "p_exceed": [
+        0.7422,
+        0.5022,
+        0.2378
+      ],
+      "rain_probability": 0.3533,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.0,
+        24.0
+      ]
+    },
+    "05-05": {
+      "p_exceed": [
+        0.7467,
+        0.4822,
+        0.2422
+      ],
+      "rain_probability": 0.3622,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        24.0
+      ]
+    },
+    "05-06": {
+      "p_exceed": [
+        0.7511,
+        0.4844,
+        0.2489
+      ],
+      "rain_probability": 0.3778,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        24.0
+      ]
+    },
+    "05-07": {
+      "p_exceed": [
+        0.7467,
+        0.4778,
+        0.2489
+      ],
+      "rain_probability": 0.3867,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        24.0
+      ]
+    },
+    "05-08": {
+      "p_exceed": [
+        0.7356,
+        0.4756,
+        0.2444
+      ],
+      "rain_probability": 0.3933,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        24.0
+      ]
+    },
+    "05-09": {
+      "p_exceed": [
+        0.7467,
+        0.4711,
+        0.2489
+      ],
+      "rain_probability": 0.3844,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.0
+      ]
+    },
+    "05-10": {
+      "p_exceed": [
+        0.7422,
+        0.5089,
+        0.2533
+      ],
+      "rain_probability": 0.3778,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.0,
+        24.0
+      ]
+    },
+    "05-11": {
+      "p_exceed": [
+        0.74,
+        0.4778,
+        0.2356
+      ],
+      "rain_probability": 0.3667,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.5
+      ]
+    },
+    "05-12": {
+      "p_exceed": [
+        0.7444,
+        0.4911,
+        0.2533
+      ],
+      "rain_probability": 0.3644,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.5
+      ]
+    },
+    "05-13": {
+      "p_exceed": [
+        0.7556,
+        0.5089,
+        0.26
+      ],
+      "rain_probability": 0.3644,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.5
+      ]
+    },
+    "05-14": {
+      "p_exceed": [
+        0.7467,
+        0.5111,
+        0.2644
+      ],
+      "rain_probability": 0.36,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        24.5
+      ]
+    },
+    "05-15": {
+      "p_exceed": [
+        0.7467,
+        0.4733,
+        0.2356
+      ],
+      "rain_probability": 0.3689,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.0,
+        25.0
+      ]
+    },
+    "05-16": {
+      "p_exceed": [
+        0.7444,
+        0.4756,
+        0.2556
+      ],
+      "rain_probability": 0.3533,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.0,
+        25.0
+      ]
+    },
+    "05-17": {
+      "p_exceed": [
+        0.7489,
+        0.4889,
+        0.2578
+      ],
+      "rain_probability": 0.3578,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.0,
+        25.0
+      ]
+    },
+    "05-18": {
+      "p_exceed": [
+        0.7467,
+        0.5067,
+        0.2644
+      ],
+      "rain_probability": 0.3667,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.0,
+        25.0
+      ]
+    },
+    "05-19": {
+      "p_exceed": [
+        0.7467,
+        0.4822,
+        0.2311
+      ],
+      "rain_probability": 0.3644,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.5,
+        25.5
+      ]
+    },
+    "05-20": {
+      "p_exceed": [
+        0.7489,
+        0.4889,
+        0.24
+      ],
+      "rain_probability": 0.3733,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.5,
+        25.5
+      ]
+    },
+    "05-21": {
+      "p_exceed": [
+        0.7489,
+        0.5,
+        0.2511
+      ],
+      "rain_probability": 0.3756,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.5,
+        25.5
+      ]
+    },
+    "05-22": {
+      "p_exceed": [
+        0.7578,
+        0.5111,
+        0.2422
+      ],
+      "rain_probability": 0.3844,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.5,
+        26.0
+      ]
+    },
+    "05-23": {
+      "p_exceed": [
+        0.7289,
+        0.4756,
+        0.2578
+      ],
+      "rain_probability": 0.3778,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        23.0,
+        26.0
+      ]
+    },
+    "05-24": {
+      "p_exceed": [
+        0.7422,
+        0.4844,
+        0.2267
+      ],
+      "rain_probability": 0.3822,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        23.0,
+        26.5
+      ]
+    },
+    "05-25": {
+      "p_exceed": [
+        0.7422,
+        0.4911,
+        0.2267
+      ],
+      "rain_probability": 0.38,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.5
+      ]
+    },
+    "05-26": {
+      "p_exceed": [
+        0.7467,
+        0.4911,
+        0.2311
+      ],
+      "rain_probability": 0.3844,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.5
+      ]
+    },
+    "05-27": {
+      "p_exceed": [
+        0.7489,
+        0.5022,
+        0.2422
+      ],
+      "rain_probability": 0.3822,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.5
+      ]
+    },
+    "05-28": {
+      "p_exceed": [
+        0.7511,
+        0.5156,
+        0.2511
+      ],
+      "rain_probability": 0.3933,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.5
+      ]
+    },
+    "05-29": {
+      "p_exceed": [
+        0.7489,
+        0.4933,
+        0.26
+      ],
+      "rain_probability": 0.4,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.5,
+        26.5
+      ]
+    },
+    "05-30": {
+      "p_exceed": [
+        0.7489,
+        0.5067,
+        0.2267
+      ],
+      "rain_probability": 0.4,
+      "samples": 450,
+      "thresholds": [
+        20.0,
+        23.5,
+        27.0
+      ]
+    },
+    "05-31": {
+      "p_exceed": [
+        0.7289,
+        0.4711,
+        0.2422
+      ],
+      "rain_probability": 0.4133,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        27.0
+      ]
+    },
+    "06-01": {
+      "p_exceed": [
+        0.7378,
+        0.4956,
+        0.2578
+      ],
+      "rain_probability": 0.4067,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        27.0
+      ]
+    },
+    "06-02": {
+      "p_exceed": [
+        0.7511,
+        0.5111,
+        0.2289
+      ],
+      "rain_probability": 0.4067,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        27.5
+      ]
+    },
+    "06-03": {
+      "p_exceed": [
+        0.7311,
+        0.4889,
+        0.2422
+      ],
+      "rain_probability": 0.4133,
+      "samples": 450,
+      "thresholds": [
+        21.0,
+        24.5,
+        27.5
+      ]
+    },
+    "06-04": {
+      "p_exceed": [
+        0.7422,
+        0.5022,
+        0.2489
+      ],
+      "rain_probability": 0.4111,
+      "samples": 450,
+      "thresholds": [
+        21.0,
+        24.5,
+        27.5
+      ]
+    },
+    "06-05": {
+      "p_exceed": [
+        0.7556,
+        0.5044,
+        0.2578
+      ],
+      "rain_probability": 0.3956,
+      "samples": 450,
+      "thresholds": [
+        21.0,
+        24.5,
+        27.5
+      ]
+    },
+    "06-06": {
+      "p_exceed": [
+        0.7378,
+        0.4911,
+        0.2178
+      ],
+      "rain_probability": 0.3844,
+      "samples": 450,
+      "thresholds": [
+        21.5,
+        25.0,
+        28.0
+      ]
+    },
+    "06-07": {
+      "p_exceed": [
+        0.7467,
+        0.4933,
+        0.2244
+      ],
+      "rain_probability": 0.3889,
+      "samples": 450,
+      "thresholds": [
+        21.5,
+        25.0,
+        28.0
+      ]
+    },
+    "06-08": {
+      "p_exceed": [
+        0.7667,
+        0.5044,
+        0.2267
+      ],
+      "rain_probability": 0.3844,
+      "samples": 450,
+      "thresholds": [
+        21.5,
+        25.0,
+        28.0
+      ]
+    },
+    "06-09": {
+      "p_exceed": [
+        0.74,
+        0.5178,
+        0.24
+      ],
+      "rain_probability": 0.3867,
+      "samples": 450,
+      "thresholds": [
+        22.0,
+        25.0,
+        28.0
+      ]
+    },
+    "06-10": {
+      "p_exceed": [
+        0.7533,
+        0.4844,
+        0.2467
+      ],
+      "rain_probability": 0.3933,
+      "samples": 450,
+      "thresholds": [
+        22.0,
+        25.5,
+        28.0
+      ]
+    },
+    "06-11": {
+      "p_exceed": [
+        0.7578,
+        0.4844,
+        0.2489
+      ],
+      "rain_probability": 0.3978,
+      "samples": 450,
+      "thresholds": [
+        22.0,
+        25.5,
+        28.0
+      ]
+    },
+    "06-12": {
+      "p_exceed": [
+        0.74,
+        0.4889,
+        0.2533
+      ],
+      "rain_probability": 0.3822,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        28.0
+      ]
+    },
+    "06-13": {
+      "p_exceed": [
+        0.7489,
+        0.5022,
+        0.2467
+      ],
+      "rain_probability": 0.3756,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        28.5
+      ]
+    },
+    "06-14": {
+      "p_exceed": [
+        0.7533,
+        0.5111,
+        0.2578
+      ],
+      "rain_probability": 0.36,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        28.5
+      ]
+    },
+    "06-15": {
+      "p_exceed": [
+        0.7667,
+        0.5222,
+        0.2689
+      ],
+      "rain_probability": 0.3578,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        28.5
+      ]
+    },
+    "06-16": {
+      "p_exceed": [
+        0.76,
+        0.4756,
+        0.2711
+      ],
+      "rain_probability": 0.36,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        26.0,
+        28.5
+      ]
+    },
+    "06-17": {
+      "p_exceed": [
+        0.7533,
+        0.4756,
+        0.2356
+      ],
+      "rain_probability": 0.36,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        26.0,
+        29.0
+      ]
+    },
+    "06-18": {
+      "p_exceed": [
+        0.7444,
+        0.5,
+        0.2356
+      ],
+      "rain_probability": 0.3511,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        29.0
+      ]
+    },
+    "06-19": {
+      "p_exceed": [
+        0.7378,
+        0.4911,
+        0.2356
+      ],
+      "rain_probability": 0.3378,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        29.0
+      ]
+    },
+    "06-20": {
+      "p_exceed": [
+        0.7444,
+        0.4911,
+        0.2689
+      ],
+      "rain_probability": 0.3356,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        28.5
+      ]
+    },
+    "06-21": {
+      "p_exceed": [
+        0.7533,
+        0.4978,
+        0.2311
+      ],
+      "rain_probability": 0.3467,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        25.5,
+        29.0
+      ]
+    },
+    "06-22": {
+      "p_exceed": [
+        0.7667,
+        0.4778,
+        0.24
+      ],
+      "rain_probability": 0.3422,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        26.0,
+        29.0
+      ]
+    },
+    "06-23": {
+      "p_exceed": [
+        0.7311,
+        0.4867,
+        0.2489
+      ],
+      "rain_probability": 0.3467,
+      "samples": 450,
+      "thresholds": [
+        23.0,
+        26.0,
+        29.0
+      ]
+    },
+    "06-24": {
+      "p_exceed": [
+        0.74,
+        0.4978,
+        0.26
+      ],
+      "rain_probability": 0.3444,
+      "samples": 450,
+      "thresholds": [
+        23.0,
+        26.0,
+        29.0
+      ]
+    },
+    "06-25": {
+      "p_exceed": [
+        0.7467,
+        0.4711,
+        0.2422
+      ],
+      "rain_probability": 0.34,
+      "samples": 450,
+      "thresholds": [
+        23.0,
+        26.5,
+        29.5
+      ]
+    },
+    "06-26": {
+      "p_exceed": [
+        0.7267,
+        0.4911,
+        0.2533
+      ],
+      "rain_probability": 0.3378,
+      "samples": 450,
+      "thresholds": [
+        23.5,
+        26.5,
+        29.5
+      ]
+    },
+    "06-27": {
+      "p_exceed": [
+        0.7333,
+        0.5022,
+        0.2556
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        23.5,
+        26.5,
+        29.5
+      ]
+    },
+    "06-28": {
+      "p_exceed": [
+        0.7467,
+        0.4822,
+        0.2533
+      ],
+      "rain_probability": 0.3178,
+      "samples": 450,
+      "thresholds": [
+        23.5,
+        27.0,
+        29.5
+      ]
+    },
+    "06-29": {
+      "p_exceed": [
+        0.7622,
+        0.4911,
+        0.2578
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        23.5,
+        27.0,
+        29.5
+      ]
+    },
+    "06-30": {
+      "p_exceed": [
+        0.7356,
+        0.4911,
+        0.2556
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.0,
+        29.5
+      ]
+    },
+    "07-01": {
+      "p_exceed": [
+        0.7378,
+        0.4933,
+        0.2644
+      ],
+      "rain_probability": 0.32,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.0,
+        29.5
+      ]
+    },
+    "07-02": {
+      "p_exceed": [
+        0.7489,
+        0.5,
+        0.2689
+      ],
+      "rain_probability": 0.3178,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.0,
+        29.5
+      ]
+    },
+    "07-03": {
+      "p_exceed": [
+        0.7622,
+        0.5133,
+        0.2289
+      ],
+      "rain_probability": 0.3267,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.0,
+        30.0
+      ]
+    },
+    "07-04": {
+      "p_exceed": [
+        0.74,
+        0.4733,
+        0.2444
+      ],
+      "rain_probability": 0.3311,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "07-05": {
+      "p_exceed": [
+        0.7333,
+        0.4733,
+        0.2556
+      ],
+      "rain_probability": 0.3289,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "07-06": {
+      "p_exceed": [
+        0.7289,
+        0.4733,
+        0.26
+      ],
+      "rain_probability": 0.3178,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "07-07": {
+      "p_exceed": [
+        0.7556,
+        0.4822,
+        0.22
+      ],
+      "rain_probability": 0.32,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        30.5
+      ]
+    },
+    "07-08": {
+      "p_exceed": [
+        0.7511,
+        0.4867,
+        0.2244
+      ],
+      "rain_probability": 0.3111,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        30.5
+      ]
+    },
+    "07-09": {
+      "p_exceed": [
+        0.7222,
+        0.48,
+        0.2289
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.5
+      ]
+    },
+    "07-10": {
+      "p_exceed": [
+        0.7267,
+        0.4867,
+        0.2378
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.5
+      ]
+    },
+    "07-11": {
+      "p_exceed": [
+        0.7178,
+        0.48,
+        0.2333
+      ],
+      "rain_probability": 0.3111,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.5
+      ]
+    },
+    "07-12": {
+      "p_exceed": [
+        0.7578,
+        0.4867,
+        0.24
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        30.5
+      ]
+    },
+    "07-13": {
+      "p_exceed": [
+        0.7178,
+        0.4889,
+        0.2489
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.5
+      ]
+    },
+    "07-14": {
+      "p_exceed": [
+        0.7533,
+        0.4978,
+        0.2644
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        30.5
+      ]
+    },
+    "07-15": {
+      "p_exceed": [
+        0.7444,
+        0.5,
+        0.24
+      ],
+      "rain_probability": 0.3222,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        31.0
+      ]
+    },
+    "07-16": {
+      "p_exceed": [
+        0.7511,
+        0.5022,
+        0.2511
+      ],
+      "rain_probability": 0.3289,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.5,
+        31.0
+      ]
+    },
+    "07-17": {
+      "p_exceed": [
+        0.7222,
+        0.5111,
+        0.2511
+      ],
+      "rain_probability": 0.3244,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        31.0
+      ]
+    },
+    "07-18": {
+      "p_exceed": [
+        0.7222,
+        0.5111,
+        0.2467
+      ],
+      "rain_probability": 0.3311,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        31.0
+      ]
+    },
+    "07-19": {
+      "p_exceed": [
+        0.7244,
+        0.5111,
+        0.24
+      ],
+      "rain_probability": 0.3378,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        31.0
+      ]
+    },
+    "07-20": {
+      "p_exceed": [
+        0.7356,
+        0.4844,
+        0.2422
+      ],
+      "rain_probability": 0.3356,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        28.0,
+        31.0
+      ]
+    },
+    "07-21": {
+      "p_exceed": [
+        0.7467,
+        0.4933,
+        0.2444
+      ],
+      "rain_probability": 0.34,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        28.0,
+        31.0
+      ]
+    },
+    "07-22": {
+      "p_exceed": [
+        0.7556,
+        0.5,
+        0.2422
+      ],
+      "rain_probability": 0.3422,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        28.0,
+        31.0
+      ]
+    },
+    "07-23": {
+      "p_exceed": [
+        0.74,
+        0.5111,
+        0.2444
+      ],
+      "rain_probability": 0.3511,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        31.0
+      ]
+    },
+    "07-24": {
+      "p_exceed": [
+        0.7533,
+        0.5244,
+        0.2489
+      ],
+      "rain_probability": 0.3578,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        31.0
+      ]
+    },
+    "07-25": {
+      "p_exceed": [
+        0.76,
+        0.4844,
+        0.2467
+      ],
+      "rain_probability": 0.3622,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.5,
+        31.0
+      ]
+    },
+    "07-26": {
+      "p_exceed": [
+        0.74,
+        0.5,
+        0.2556
+      ],
+      "rain_probability": 0.3444,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "07-27": {
+      "p_exceed": [
+        0.7489,
+        0.4689,
+        0.2622
+      ],
+      "rain_probability": 0.3467,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        29.0,
+        31.0
+      ]
+    },
+    "07-28": {
+      "p_exceed": [
+        0.7467,
+        0.4711,
+        0.2711
+      ],
+      "rain_probability": 0.3644,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        29.0,
+        31.0
+      ]
+    },
+    "07-29": {
+      "p_exceed": [
+        0.7511,
+        0.5044,
+        0.2622
+      ],
+      "rain_probability": 0.3622,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "07-30": {
+      "p_exceed": [
+        0.7667,
+        0.5044,
+        0.2556
+      ],
+      "rain_probability": 0.36,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "07-31": {
+      "p_exceed": [
+        0.7622,
+        0.5089,
+        0.2467
+      ],
+      "rain_probability": 0.3556,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-01": {
+      "p_exceed": [
+        0.7667,
+        0.5067,
+        0.2511
+      ],
+      "rain_probability": 0.3533,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-02": {
+      "p_exceed": [
+        0.7267,
+        0.5156,
+        0.2644
+      ],
+      "rain_probability": 0.3333,
+      "samples": 450,
+      "thresholds": [
+        26.0,
+        28.5,
+        31.0
+      ]
+    },
+    "08-03": {
+      "p_exceed": [
+        0.7378,
+        0.5133,
+        0.2711
+      ],
+      "rain_probability": 0.32,
+      "samples": 450,
+      "thresholds": [
+        26.0,
+        28.5,
+        31.0
+      ]
+    },
+    "08-04": {
+      "p_exceed": [
+        0.7333,
+        0.5111,
+        0.26
+      ],
+      "rain_probability": 0.3178,
+      "samples": 450,
+      "thresholds": [
+        26.0,
+        28.5,
+        31.0
+      ]
+    },
+    "08-05": {
+      "p_exceed": [
+        0.7733,
+        0.5089,
+        0.2511
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-06": {
+      "p_exceed": [
+        0.7667,
+        0.5067,
+        0.2556
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-07": {
+      "p_exceed": [
+        0.76,
+        0.4978,
+        0.2556
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-08": {
+      "p_exceed": [
+        0.7489,
+        0.48,
+        0.2489
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.5,
+        31.0
+      ]
+    },
+    "08-09": {
+      "p_exceed": [
+        0.7444,
+        0.5222,
+        0.2444
+      ],
+      "rain_probability": 0.2956,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.0,
+        31.0
+      ]
+    },
+    "08-10": {
+      "p_exceed": [
+        0.7333,
+        0.5111,
+        0.24
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        25.5,
+        28.0,
+        31.0
+      ]
+    },
+    "08-11": {
+      "p_exceed": [
+        0.76,
+        0.5067,
+        0.24
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        31.0
+      ]
+    },
+    "08-12": {
+      "p_exceed": [
+        0.7622,
+        0.5067,
+        0.2333
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        31.0
+      ]
+    },
+    "08-13": {
+      "p_exceed": [
+        0.76,
+        0.5089,
+        0.2333
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        31.0
+      ]
+    },
+    "08-14": {
+      "p_exceed": [
+        0.7533,
+        0.5,
+        0.2644
+      ],
+      "rain_probability": 0.2533,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        30.5
+      ]
+    },
+    "08-15": {
+      "p_exceed": [
+        0.7467,
+        0.4933,
+        0.2667
+      ],
+      "rain_probability": 0.2511,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        30.5
+      ]
+    },
+    "08-16": {
+      "p_exceed": [
+        0.7378,
+        0.4889,
+        0.26
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        30.5
+      ]
+    },
+    "08-17": {
+      "p_exceed": [
+        0.7378,
+        0.4844,
+        0.2422
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        28.0,
+        30.5
+      ]
+    },
+    "08-18": {
+      "p_exceed": [
+        0.7222,
+        0.5156,
+        0.2289
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        27.5,
+        30.5
+      ]
+    },
+    "08-19": {
+      "p_exceed": [
+        0.7222,
+        0.5022,
+        0.2311
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        25.0,
+        27.5,
+        30.5
+      ]
+    },
+    "08-20": {
+      "p_exceed": [
+        0.7511,
+        0.5044,
+        0.2311
+      ],
+      "rain_probability": 0.26,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.5
+      ]
+    },
+    "08-21": {
+      "p_exceed": [
+        0.7422,
+        0.4978,
+        0.2578
+      ],
+      "rain_probability": 0.2489,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "08-22": {
+      "p_exceed": [
+        0.7333,
+        0.4822,
+        0.2511
+      ],
+      "rain_probability": 0.2556,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "08-23": {
+      "p_exceed": [
+        0.7222,
+        0.4756,
+        0.2467
+      ],
+      "rain_probability": 0.2511,
+      "samples": 450,
+      "thresholds": [
+        24.5,
+        27.5,
+        30.0
+      ]
+    },
+    "08-24": {
+      "p_exceed": [
+        0.7422,
+        0.5067,
+        0.24
+      ],
+      "rain_probability": 0.26,
+      "samples": 450,
+      "thresholds": [
+        24.0,
+        27.0,
+        30.0
+      ]
+    },
+    "08-25": {
+      "p_exceed": [
+        0.7378,
+        0.4867,
+        0.2311
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        23.5,
+        27.0,
+        30.0
+      ]
+    },
+    "08-26": {
+      "p_exceed": [
+        0.7489,
+        0.5022,
+        0.2378
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        23.0,
+        26.5,
+        29.5
+      ]
+    },
+    "08-27": {
+      "p_exceed": [
+        0.7622,
+        0.4733,
+        0.26
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        26.5,
+        29.0
+      ]
+    },
+    "08-28": {
+      "p_exceed": [
+        0.7444,
+        0.4911,
+        0.2422
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        22.5,
+        26.0,
+        29.0
+      ]
+    },
+    "08-29": {
+      "p_exceed": [
+        0.7511,
+        0.5,
+        0.2533
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        22.0,
+        25.5,
+        28.5
+      ]
+    },
+    "08-30": {
+      "p_exceed": [
+        0.7311,
+        0.4711,
+        0.2267
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        22.0,
+        25.5,
+        28.5
+      ]
+    },
+    "08-31": {
+      "p_exceed": [
+        0.74,
+        0.5044,
+        0.2578
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        21.5,
+        25.0,
+        28.0
+      ]
+    },
+    "09-01": {
+      "p_exceed": [
+        0.7244,
+        0.4711,
+        0.2356
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        21.5,
+        25.0,
+        28.0
+      ]
+    },
+    "09-02": {
+      "p_exceed": [
+        0.7489,
+        0.5067,
+        0.26
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        21.0,
+        24.5,
+        27.5
+      ]
+    },
+    "09-03": {
+      "p_exceed": [
+        0.74,
+        0.4889,
+        0.2489
+      ],
+      "rain_probability": 0.2956,
+      "samples": 450,
+      "thresholds": [
+        21.0,
+        24.5,
+        27.5
+      ]
+    },
+    "09-04": {
+      "p_exceed": [
+        0.7533,
+        0.48,
+        0.2511
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.5,
+        27.0
+      ]
+    },
+    "09-05": {
+      "p_exceed": [
+        0.7422,
+        0.5133,
+        0.2422
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        27.0
+      ]
+    },
+    "09-06": {
+      "p_exceed": [
+        0.7333,
+        0.5044,
+        0.2333
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        27.0
+      ]
+    },
+    "09-07": {
+      "p_exceed": [
+        0.7311,
+        0.4933,
+        0.2489
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        20.5,
+        24.0,
+        26.5
+      ]
+    },
+    "09-08": {
+      "p_exceed": [
+        0.76,
+        0.48,
+        0.2356
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        20.0,
+        24.0,
+        26.5
+      ]
+    },
+    "09-09": {
+      "p_exceed": [
+        0.7556,
+        0.5133,
+        0.2244
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        20.0,
+        23.5,
+        26.5
+      ]
+    },
+    "09-10": {
+      "p_exceed": [
+        0.7422,
+        0.4978,
+        0.2644
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        20.0,
+        23.5,
+        26.0
+      ]
+    },
+    "09-11": {
+      "p_exceed": [
+        0.7644,
+        0.5244,
+        0.2511
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.0
+      ]
+    },
+    "09-12": {
+      "p_exceed": [
+        0.7467,
+        0.5044,
+        0.24
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        19.5,
+        23.0,
+        26.0
+      ]
+    },
+    "09-13": {
+      "p_exceed": [
+        0.7689,
+        0.4889,
+        0.2244
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        23.0,
+        26.0
+      ]
+    },
+    "09-14": {
+      "p_exceed": [
+        0.76,
+        0.5089,
+        0.2222
+      ],
+      "rain_probability": 0.2978,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        22.5,
+        26.0
+      ]
+    },
+    "09-15": {
+      "p_exceed": [
+        0.7467,
+        0.4889,
+        0.2578
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        22.5,
+        25.5
+      ]
+    },
+    "09-16": {
+      "p_exceed": [
+        0.7333,
+        0.5067,
+        0.2467
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        19.0,
+        22.0,
+        25.5
+      ]
+    },
+    "09-17": {
+      "p_exceed": [
+        0.7467,
+        0.4956,
+        0.2311
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        22.0,
+        25.5
+      ]
+    },
+    "09-18": {
+      "p_exceed": [
+        0.7378,
+        0.5133,
+        0.2422
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        18.5,
+        21.5,
+        25.0
+      ]
+    },
+    "09-19": {
+      "p_exceed": [
+        0.7578,
+        0.4933,
+        0.2622
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.5
+      ]
+    },
+    "09-20": {
+      "p_exceed": [
+        0.7422,
+        0.4733,
+        0.2311
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.5,
+        24.5
+      ]
+    },
+    "09-21": {
+      "p_exceed": [
+        0.7378,
+        0.5044,
+        0.2489
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        18.0,
+        21.0,
+        24.0
+      ]
+    },
+    "09-22": {
+      "p_exceed": [
+        0.7622,
+        0.4889,
+        0.2511
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        21.0,
+        23.5
+      ]
+    },
+    "09-23": {
+      "p_exceed": [
+        0.7467,
+        0.5,
+        0.24
+      ],
+      "rain_probability": 0.2489,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        20.5,
+        23.5
+      ]
+    },
+    "09-24": {
+      "p_exceed": [
+        0.7333,
+        0.4711,
+        0.26
+      ],
+      "rain_probability": 0.24,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        20.5,
+        23.0
+      ]
+    },
+    "09-25": {
+      "p_exceed": [
+        0.7333,
+        0.5111,
+        0.2489
+      ],
+      "rain_probability": 0.2333,
+      "samples": 450,
+      "thresholds": [
+        17.5,
+        20.0,
+        23.0
+      ]
+    },
+    "09-26": {
+      "p_exceed": [
+        0.7644,
+        0.5022,
+        0.2467
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        23.0
+      ]
+    },
+    "09-27": {
+      "p_exceed": [
+        0.7533,
+        0.4956,
+        0.2356
+      ],
+      "rain_probability": 0.2422,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        23.0
+      ]
+    },
+    "09-28": {
+      "p_exceed": [
+        0.7444,
+        0.4933,
+        0.26
+      ],
+      "rain_probability": 0.2311,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        22.5
+      ]
+    },
+    "09-29": {
+      "p_exceed": [
+        0.7333,
+        0.4822,
+        0.2556
+      ],
+      "rain_probability": 0.2311,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        22.5
+      ]
+    },
+    "09-30": {
+      "p_exceed": [
+        0.7222,
+        0.4711,
+        0.2489
+      ],
+      "rain_probability": 0.2356,
+      "samples": 450,
+      "thresholds": [
+        17.0,
+        20.0,
+        22.5
+      ]
+    },
+    "10-01": {
+      "p_exceed": [
+        0.7422,
+        0.5067,
+        0.2378
+      ],
+      "rain_probability": 0.2244,
+      "samples": 450,
+      "thresholds": [
+        16.5,
+        19.5,
+        22.5
+      ]
+    },
+    "10-02": {
+      "p_exceed": [
+        0.7667,
+        0.4867,
+        0.2667
+      ],
+      "rain_probability": 0.2156,
+      "samples": 450,
+      "thresholds": [
+        16.0,
+        19.5,
+        22.0
+      ]
+    },
+    "10-03": {
+      "p_exceed": [
+        0.7444,
+        0.5022,
+        0.26
+      ],
+      "rain_probability": 0.2178,
+      "samples": 450,
+      "thresholds": [
+        16.0,
+        19.0,
+        22.0
+      ]
+    },
+    "10-04": {
+      "p_exceed": [
+        0.74,
+        0.4844,
+        0.2444
+      ],
+      "rain_probability": 0.2156,
+      "samples": 450,
+      "thresholds": [
+        16.0,
+        19.0,
+        22.0
+      ]
+    },
+    "10-05": {
+      "p_exceed": [
+        0.7578,
+        0.4667,
+        0.2356
+      ],
+      "rain_probability": 0.2267,
+      "samples": 450,
+      "thresholds": [
+        15.5,
+        19.0,
+        22.0
+      ]
+    },
+    "10-06": {
+      "p_exceed": [
+        0.7378,
+        0.5089,
+        0.2578
+      ],
+      "rain_probability": 0.2244,
+      "samples": 450,
+      "thresholds": [
+        15.5,
+        18.5,
+        21.5
+      ]
+    },
+    "10-07": {
+      "p_exceed": [
+        0.7533,
+        0.4933,
+        0.2467
+      ],
+      "rain_probability": 0.2222,
+      "samples": 450,
+      "thresholds": [
+        15.0,
+        18.5,
+        21.5
+      ]
+    },
+    "10-08": {
+      "p_exceed": [
+        0.7311,
+        0.4822,
+        0.2333
+      ],
+      "rain_probability": 0.2333,
+      "samples": 450,
+      "thresholds": [
+        15.0,
+        18.5,
+        21.5
+      ]
+    },
+    "10-09": {
+      "p_exceed": [
+        0.7556,
+        0.4689,
+        0.26
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        14.5,
+        18.5,
+        21.0
+      ]
+    },
+    "10-10": {
+      "p_exceed": [
+        0.7533,
+        0.4844,
+        0.2489
+      ],
+      "rain_probability": 0.2378,
+      "samples": 450,
+      "thresholds": [
+        14.0,
+        18.0,
+        21.0
+      ]
+    },
+    "10-11": {
+      "p_exceed": [
+        0.7756,
+        0.4978,
+        0.2289
+      ],
+      "rain_probability": 0.2311,
+      "samples": 450,
+      "thresholds": [
+        13.5,
+        17.5,
+        21.0
+      ]
+    },
+    "10-12": {
+      "p_exceed": [
+        0.7444,
+        0.4978,
+        0.2489
+      ],
+      "rain_probability": 0.2289,
+      "samples": 450,
+      "thresholds": [
+        13.5,
+        17.0,
+        20.5
+      ]
+    },
+    "10-13": {
+      "p_exceed": [
+        0.7467,
+        0.4956,
+        0.2644
+      ],
+      "rain_probability": 0.2289,
+      "samples": 450,
+      "thresholds": [
+        13.0,
+        16.5,
+        20.0
+      ]
+    },
+    "10-14": {
+      "p_exceed": [
+        0.7667,
+        0.5067,
+        0.2489
+      ],
+      "rain_probability": 0.2444,
+      "samples": 450,
+      "thresholds": [
+        12.5,
+        16.0,
+        20.0
+      ]
+    },
+    "10-15": {
+      "p_exceed": [
+        0.7489,
+        0.48,
+        0.2556
+      ],
+      "rain_probability": 0.2533,
+      "samples": 450,
+      "thresholds": [
+        12.5,
+        16.0,
+        19.5
+      ]
+    },
+    "10-16": {
+      "p_exceed": [
+        0.7289,
+        0.4978,
+        0.2422
+      ],
+      "rain_probability": 0.2689,
+      "samples": 450,
+      "thresholds": [
+        12.5,
+        15.5,
+        19.5
+      ]
+    },
+    "10-17": {
+      "p_exceed": [
+        0.7578,
+        0.5067,
+        0.24
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.0,
+        19.0
+      ]
+    },
+    "10-18": {
+      "p_exceed": [
+        0.7356,
+        0.4822,
+        0.2711
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        15.0,
+        18.5
+      ]
+    },
+    "10-19": {
+      "p_exceed": [
+        0.7222,
+        0.4978,
+        0.2489
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        12.0,
+        14.5,
+        18.5
+      ]
+    },
+    "10-20": {
+      "p_exceed": [
+        0.7667,
+        0.4756,
+        0.2533
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        14.5,
+        18.0
+      ]
+    },
+    "10-21": {
+      "p_exceed": [
+        0.76,
+        0.5133,
+        0.2644
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        14.0,
+        17.5
+      ]
+    },
+    "10-22": {
+      "p_exceed": [
+        0.7533,
+        0.4956,
+        0.2444
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        14.0,
+        17.5
+      ]
+    },
+    "10-23": {
+      "p_exceed": [
+        0.7311,
+        0.4711,
+        0.2511
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        11.5,
+        14.0,
+        17.0
+      ]
+    },
+    "10-24": {
+      "p_exceed": [
+        0.7578,
+        0.5089,
+        0.24
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        17.0
+      ]
+    },
+    "10-25": {
+      "p_exceed": [
+        0.7489,
+        0.4933,
+        0.2556
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        16.5
+      ]
+    },
+    "10-26": {
+      "p_exceed": [
+        0.7311,
+        0.48,
+        0.2467
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        16.5
+      ]
+    },
+    "10-27": {
+      "p_exceed": [
+        0.7267,
+        0.4889,
+        0.2422
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        16.5
+      ]
+    },
+    "10-28": {
+      "p_exceed": [
+        0.7267,
+        0.4822,
+        0.2533
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        16.0
+      ]
+    },
+    "10-29": {
+      "p_exceed": [
+        0.7222,
+        0.4733,
+        0.2511
+      ],
+      "rain_probability": 0.2733,
+      "samples": 450,
+      "thresholds": [
+        11.0,
+        13.5,
+        16.0
+      ]
+    },
+    "10-30": {
+      "p_exceed": [
+        0.7489,
+        0.5111,
+        0.2556
+      ],
+      "rain_probability": 0.2689,
+      "samples": 450,
+      "thresholds": [
+        10.5,
+        13.0,
+        15.5
+      ]
+    },
+    "10-31": {
+      "p_exceed": [
+        0.7333,
+        0.5,
+        0.2489
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        10.5,
+        13.0,
+        15.5
+      ]
+    },
+    "11-01": {
+      "p_exceed": [
+        0.7578,
+        0.4956,
+        0.2378
+      ],
+      "rain_probability": 0.2644,
+      "samples": 450,
+      "thresholds": [
+        10.0,
+        13.0,
+        15.5
+      ]
+    },
+    "11-02": {
+      "p_exceed": [
+        0.7489,
+        0.4733,
+        0.2467
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        10.0,
+        13.0,
+        15.0
+      ]
+    },
+    "11-03": {
+      "p_exceed": [
+        0.7622,
+        0.4978,
+        0.2733
+      ],
+      "rain_probability": 0.2733,
+      "samples": 450,
+      "thresholds": [
+        9.5,
+        12.5,
+        14.5
+      ]
+    },
+    "11-04": {
+      "p_exceed": [
+        0.7356,
+        0.5222,
+        0.2578
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        9.5,
+        12.0,
+        14.5
+      ]
+    },
+    "11-05": {
+      "p_exceed": [
+        0.7578,
+        0.4978,
+        0.24
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        9.0,
+        12.0,
+        14.5
+      ]
+    },
+    "11-06": {
+      "p_exceed": [
+        0.7356,
+        0.4733,
+        0.2356
+      ],
+      "rain_probability": 0.2733,
+      "samples": 450,
+      "thresholds": [
+        9.0,
+        12.0,
+        14.5
+      ]
+    },
+    "11-07": {
+      "p_exceed": [
+        0.7489,
+        0.5,
+        0.2311
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        8.5,
+        11.5,
+        14.5
+      ]
+    },
+    "11-08": {
+      "p_exceed": [
+        0.7289,
+        0.4911,
+        0.2667
+      ],
+      "rain_probability": 0.2756,
+      "samples": 450,
+      "thresholds": [
+        8.5,
+        11.5,
+        14.0
+      ]
+    },
+    "11-09": {
+      "p_exceed": [
+        0.7489,
+        0.5111,
+        0.2511
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.0,
+        14.0
+      ]
+    },
+    "11-10": {
+      "p_exceed": [
+        0.7333,
+        0.4956,
+        0.2467
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        8.0,
+        11.0,
+        14.0
+      ]
+    },
+    "11-11": {
+      "p_exceed": [
+        0.7533,
+        0.5022,
+        0.26
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        7.5,
+        10.5,
+        13.5
+      ]
+    },
+    "11-12": {
+      "p_exceed": [
+        0.7556,
+        0.5111,
+        0.2489
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        7.0,
+        10.0,
+        13.5
+      ]
+    },
+    "11-13": {
+      "p_exceed": [
+        0.7378,
+        0.4844,
+        0.2311
+      ],
+      "rain_probability": 0.3067,
+      "samples": 450,
+      "thresholds": [
+        7.0,
+        10.0,
+        13.5
+      ]
+    },
+    "11-14": {
+      "p_exceed": [
+        0.7178,
+        0.4933,
+        0.2489
+      ],
+      "rain_probability": 0.3111,
+      "samples": 450,
+      "thresholds": [
+        7.0,
+        9.5,
+        13.0
+      ]
+    },
+    "11-15": {
+      "p_exceed": [
+        0.7444,
+        0.4667,
+        0.2467
+      ],
+      "rain_probability": 0.32,
+      "samples": 450,
+      "thresholds": [
+        6.5,
+        9.5,
+        12.5
+      ]
+    },
+    "11-16": {
+      "p_exceed": [
+        0.7556,
+        0.4867,
+        0.26
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        6.0,
+        9.0,
+        12.0
+      ]
+    },
+    "11-17": {
+      "p_exceed": [
+        0.7689,
+        0.5067,
+        0.2533
+      ],
+      "rain_probability": 0.2956,
+      "samples": 450,
+      "thresholds": [
+        5.5,
+        8.5,
+        11.5
+      ]
+    },
+    "11-18": {
+      "p_exceed": [
+        0.7422,
+        0.4911,
+        0.2444
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        5.5,
+        8.5,
+        11.5
+      ]
+    },
+    "11-19": {
+      "p_exceed": [
+        0.74,
+        0.5067,
+        0.26
+      ],
+      "rain_probability": 0.2956,
+      "samples": 450,
+      "thresholds": [
+        5.0,
+        8.0,
+        11.0
+      ]
+    },
+    "11-20": {
+      "p_exceed": [
+        0.7489,
+        0.4911,
+        0.2489
+      ],
+      "rain_probability": 0.2911,
+      "samples": 450,
+      "thresholds": [
+        4.5,
+        8.0,
+        11.0
+      ]
+    },
+    "11-21": {
+      "p_exceed": [
+        0.7489,
+        0.5089,
+        0.2289
+      ],
+      "rain_probability": 0.2889,
+      "samples": 450,
+      "thresholds": [
+        4.0,
+        7.5,
+        11.0
+      ]
+    },
+    "11-22": {
+      "p_exceed": [
+        0.7311,
+        0.4844,
+        0.2533
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        4.0,
+        7.5,
+        10.5
+      ]
+    },
+    "11-23": {
+      "p_exceed": [
+        0.7467,
+        0.5067,
+        0.2311
+      ],
+      "rain_probability": 0.3044,
+      "samples": 450,
+      "thresholds": [
+        3.5,
+        7.0,
+        10.5
+      ]
+    },
+    "11-24": {
+      "p_exceed": [
+        0.7644,
+        0.4822,
+        0.2444
+      ],
+      "rain_probability": 0.3089,
+      "samples": 450,
+      "thresholds": [
+        3.0,
+        7.0,
+        10.0
+      ]
+    },
+    "11-25": {
+      "p_exceed": [
+        0.74,
+        0.4867,
+        0.2578
+      ],
+      "rain_probability": 0.3022,
+      "samples": 450,
+      "thresholds": [
+        3.0,
+        6.5,
+        9.5
+      ]
+    },
+    "11-26": {
+      "p_exceed": [
+        0.7289,
+        0.4822,
+        0.2667
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        3.0,
+        6.0,
+        9.0
+      ]
+    },
+    "11-27": {
+      "p_exceed": [
+        0.76,
+        0.5133,
+        0.2422
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.5,
+        9.0
+      ]
+    },
+    "11-28": {
+      "p_exceed": [
+        0.7489,
+        0.4933,
+        0.2644
+      ],
+      "rain_probability": 0.3,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.5,
+        8.5
+      ]
+    },
+    "11-29": {
+      "p_exceed": [
+        0.7422,
+        0.5089,
+        0.2489
+      ],
+      "rain_probability": 0.2933,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.0,
+        8.5
+      ]
+    },
+    "11-30": {
+      "p_exceed": [
+        0.7378,
+        0.4956,
+        0.2533
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.0,
+        8.0
+      ]
+    },
+    "12-01": {
+      "p_exceed": [
+        0.7267,
+        0.4889,
+        0.2356
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        2.5,
+        5.0,
+        8.0
+      ]
+    },
+    "12-02": {
+      "p_exceed": [
+        0.7622,
+        0.4822,
+        0.2622
+      ],
+      "rain_probability": 0.2867,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.0,
+        7.5
+      ]
+    },
+    "12-03": {
+      "p_exceed": [
+        0.7533,
+        0.4733,
+        0.2489
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        5.0,
+        7.5
+      ]
+    },
+    "12-04": {
+      "p_exceed": [
+        0.7422,
+        0.5178,
+        0.2333
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        4.5,
+        7.5
+      ]
+    },
+    "12-05": {
+      "p_exceed": [
+        0.7311,
+        0.5089,
+        0.2578
+      ],
+      "rain_probability": 0.2822,
+      "samples": 450,
+      "thresholds": [
+        2.0,
+        4.5,
+        7.0
+      ]
+    },
+    "12-06": {
+      "p_exceed": [
+        0.7556,
+        0.5022,
+        0.2444
+      ],
+      "rain_probability": 0.28,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        4.5,
+        7.0
+      ]
+    },
+    "12-07": {
+      "p_exceed": [
+        0.7378,
+        0.4956,
+        0.2356
+      ],
+      "rain_probability": 0.2778,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        4.5,
+        7.0
+      ]
+    },
+    "12-08": {
+      "p_exceed": [
+        0.7267,
+        0.4889,
+        0.2289
+      ],
+      "rain_probability": 0.2733,
+      "samples": 450,
+      "thresholds": [
+        1.5,
+        4.5,
+        7.0
+      ]
+    },
+    "12-09": {
+      "p_exceed": [
+        0.7511,
+        0.5156,
+        0.2222
+      ],
+      "rain_probability": 0.2689,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.0,
+        7.0
+      ]
+    },
+    "12-10": {
+      "p_exceed": [
+        0.7378,
+        0.5067,
+        0.2578
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.0,
+        6.5
+      ]
+    },
+    "12-11": {
+      "p_exceed": [
+        0.72,
+        0.4867,
+        0.2467
+      ],
+      "rain_probability": 0.2533,
+      "samples": 450,
+      "thresholds": [
+        1.0,
+        4.0,
+        6.5
+      ]
+    },
+    "12-12": {
+      "p_exceed": [
+        0.76,
+        0.4733,
+        0.2289
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        4.0,
+        6.5
+      ]
+    },
+    "12-13": {
+      "p_exceed": [
+        0.7578,
+        0.4844,
+        0.2689
+      ],
+      "rain_probability": 0.2444,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        3.5,
+        6.0
+      ]
+    },
+    "12-14": {
+      "p_exceed": [
+        0.7556,
+        0.4667,
+        0.2556
+      ],
+      "rain_probability": 0.2444,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        3.5,
+        6.0
+      ]
+    },
+    "12-15": {
+      "p_exceed": [
+        0.7422,
+        0.5044,
+        0.2578
+      ],
+      "rain_probability": 0.2467,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        3.0,
+        6.0
+      ]
+    },
+    "12-16": {
+      "p_exceed": [
+        0.7311,
+        0.4978,
+        0.26
+      ],
+      "rain_probability": 0.2533,
+      "samples": 450,
+      "thresholds": [
+        0.5,
+        3.0,
+        6.0
+      ]
+    },
+    "12-17": {
+      "p_exceed": [
+        0.7644,
+        0.4889,
+        0.2578
+      ],
+      "rain_probability": 0.2556,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "12-18": {
+      "p_exceed": [
+        0.7578,
+        0.4911,
+        0.2556
+      ],
+      "rain_probability": 0.26,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "12-19": {
+      "p_exceed": [
+        0.7489,
+        0.4889,
+        0.2467
+      ],
+      "rain_probability": 0.26,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    },
+    "12-20": {
+      "p_exceed": [
+        0.7489,
+        0.5222,
+        0.2444
+      ],
+      "rain_probability": 0.2578,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        2.5,
+        6.0
+      ]
+    },
+    "12-21": {
+      "p_exceed": [
+        0.7378,
+        0.5178,
+        0.2467
+      ],
+      "rain_probability": 0.2711,
+      "samples": 450,
+      "thresholds": [
+        0.0,
+        2.5,
+        6.0
+      ]
+    },
+    "12-22": {
+      "p_exceed": [
+        0.7689,
+        0.52,
+        0.2578
+      ],
+      "rain_probability": 0.2622,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "12-23": {
+      "p_exceed": [
+        0.76,
+        0.5156,
+        0.2556
+      ],
+      "rain_probability": 0.2667,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "12-24": {
+      "p_exceed": [
+        0.7556,
+        0.5111,
+        0.2533
+      ],
+      "rain_probability": 0.26,
+      "samples": 450,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "12-25": {
+      "p_exceed": [
+        0.7416,
+        0.51,
+        0.2472
+      ],
+      "rain_probability": 0.2673,
+      "samples": 449,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "12-26": {
+      "p_exceed": [
+        0.7366,
+        0.5156,
+        0.25
+      ],
+      "rain_probability": 0.2656,
+      "samples": 448,
+      "thresholds": [
+        -0.5,
+        2.5,
+        5.5
+      ]
+    },
+    "12-27": {
+      "p_exceed": [
+        0.7673,
+        0.519,
+        0.2438
+      ],
+      "rain_probability": 0.2685,
+      "samples": 447,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "12-28": {
+      "p_exceed": [
+        0.7556,
+        0.5202,
+        0.2534
+      ],
+      "rain_probability": 0.2623,
+      "samples": 446,
+      "thresholds": [
+        -1.0,
+        2.5,
+        6.0
+      ]
+    },
+    "12-29": {
+      "p_exceed": [
+        0.7438,
+        0.4876,
+        0.2584
+      ],
+      "rain_probability": 0.2719,
+      "samples": 445,
+      "thresholds": [
+        -1.0,
+        3.0,
+        6.0
+      ]
+    },
+    "12-30": {
+      "p_exceed": [
+        0.732,
+        0.4842,
+        0.2613
+      ],
+      "rain_probability": 0.2703,
+      "samples": 444,
+      "thresholds": [
+        -1.0,
+        3.0,
+        6.0
+      ]
+    },
+    "12-31": {
+      "p_exceed": [
+        0.7562,
+        0.5214,
+        0.2551
+      ],
+      "rain_probability": 0.2664,
+      "samples": 443,
+      "thresholds": [
+        -1.5,
+        2.5,
+        6.0
+      ]
+    }
+  },
+  "window_days": 7,
+  "years": [
+    1991,
+    2020
+  ]
+}
