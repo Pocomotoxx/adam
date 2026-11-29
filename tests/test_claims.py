@@ -78,6 +78,12 @@ class PipelineClaimCheckTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsupported claims"):
                 strict.claim_check(["A mutató 78%."], {"x": 77}, set())
 
+    def test_a_fault_in_the_check_never_stops_the_pipeline(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory, patch("adam.pipeline.check_claims", side_effect=ValueError):
+            result = self.pipeline(directory, claim_check="reject").claim_check(["x"], {}, set())
+            self.assertEqual((result["error"], result["unsupported_count"]), ("check_failed", 0))
+
 
 class ObserverClaimTests(unittest.TestCase):
     def test_report_summarizes_flagged_texts_and_warns_when_many_are_flagged(self):

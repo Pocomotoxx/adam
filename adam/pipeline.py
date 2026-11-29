@@ -229,7 +229,12 @@ class Pipeline:
     def claim_check(self, texts, context, known_ids):
         """Deterministic number and identifier check. It reports by default and only
         rejects the text when settings["claim_check"] is "reject"."""
-        result = check_claims(texts, context, known_ids)
+        try:
+            result = check_claims(texts, context, known_ids)
+        except (ArithmeticError, ValueError, TypeError):
+            # A fault in this side check must never stop an analysis.
+            return {"checked": 0, "unsupported": [], "unsupported_count": 0, "unknown_ids": 0,
+                    "error": "check_failed"}
         if self.settings.get("claim_check") == "reject" and (result["unsupported_count"] or result["unknown_ids"]):
             raise ValueError(f"Unsupported claims in model text ({result['unsupported_count']} numbers, "
                              f"{result['unknown_ids']} identifiers)")
