@@ -93,6 +93,15 @@ Az összehasonlítás mindkét változattal visszajátssza ugyanazokat a holdout
 python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CANDIDATE_JSON
 ```
 
+## Előre kiszámolt változások
+
+Az elemző és az előrejelző a nyers statisztikák mellett egy `deterministic_changes` mezőt is kap, amelyet a program modellhívás nélkül, egyszerű számítással állít elő. Így a modell kész számokat idézhet, és nem kell maga számolnia.
+
+- **Kaggle-idősorok:** a két rögzített végpont közötti változás (különbség, éves átlagos változás, százalékos változás, éves növekedési ütem), valamint két ország különbsége az első és az utolsó évben, és hogy a különbség szűkült-e vagy nőtt. A naplóban csak az idősor első és utolsó pontja szerepel, a köztes évek nem ismertek, ezért a modell erre figyelmeztetést kap.
+- **Epoch AI:** kategóriánként az utolsó teljes év megjelenéseinek száma, az előző évhez képest változás, az utolsó négy teljes év mediánja, a folyó év eddigi darabszáma és az utolsó megjelenés óta eltelt napok száma. Ha van korábbi pillanatkép, a két pillanatkép közti új modellek száma és a medián-becslések változása is bekerül. Az adatbázis késése miatt a legutóbbi évek száma alulbecsült lehet, erre a modell szintén figyelmeztetést kap.
+
+A mező az elemzésrekordba is bekerül, így utólag látszik, milyen tényeket kapott a modell. A bemenet méretét kevesebb mint 2,5 KB-tal növeli. A bennük szereplő számokat a számellenőrző támogatottnak tekinti. A promptverzió ezzel 1.3 lett.
+
 ## Számellenőrző a modellszövegen
 
 Az ADAM minden elemzésnél és előrejelzésnél determinisztikusan ellenőrzi, hogy a modell szövegében szereplő jelentős számok, dátumok és azonosítók szerepelnek-e a modellnek átadott bemenetben. Jelentős szám a százalék, a tizedestört, a 100 vagy annál nagyobb érték és az évszám. A kisebb egész számokat az ellenőrző figyelmen kívül hagyja, mert ezek többnyire darabszámok vagy napok. A szám akkor támogatott, ha pontosan szerepel a bemenetben, vagy úgy kerekítve, ahogy a szöveg kerekít (például 12,34 helyett 12,3%, 3731 helyett kb. 3700, 2 134 567 helyett 2,1 millió). A magyar tizedesvessző és a szóközös ezreselválasztó is kezelt. Az azonosítók számjegyeit nem számként olvassa. Az ellenőrzés csak reguláris kifejezést és pontos tizedes számítást használ, modellt nem hív. A származtatott értékeket (összeg, különbség) nem ismeri fel, ezért a találat nem feltétlenül hiba.

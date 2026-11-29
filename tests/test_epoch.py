@@ -84,10 +84,12 @@ class EpochTests(unittest.TestCase):
         class Analyst:
             name = "test-model"
             provider = "custom"
+            seen = []
 
             def call(self, role, data):
                 if role != "analyst":
                     raise AssertionError(role)
+                Analyst.seen.append(data)
                 return {"conclusion": "Egy modell szerepel a történeti mintában.",
                         "uncertainty": "Kicsi a minta.",
                         "evidence_ids": [data["epoch_ai_baseline"]["id"]]}
@@ -103,6 +105,10 @@ class EpochTests(unittest.TestCase):
         self.assertEqual(analysis["dataset_ids"], analysis["evidence_ids"])
         self.assertEqual(analysis["forecast_status"], "historical_only")
         self.assertEqual(self.ledger.records("forecasts"), [])
+        facts = Analyst.seen[0]["deterministic_changes"]["epoch_ai"]
+        self.assertEqual(facts, analysis["deterministic_changes"]["epoch_ai"])
+        self.assertEqual([cohort["cohort"] for cohort in facts["cohorts"]][0], "all")
+        self.assertNotIn("changes_since_previous_snapshot", facts)
 
 
 if __name__ == "__main__":

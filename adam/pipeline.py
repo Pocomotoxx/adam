@@ -12,6 +12,8 @@ from .evaluation import (
     title_matches,
 )
 from .claims import check as check_claims
+from .digest import build as build_digest
+from .digest import previous_snapshot
 from .feeds import fetch, govuk_publication, public_observation, read_sources
 from .learning import verified_cases
 from .mind import MindError, run_mind
@@ -198,8 +200,11 @@ class Pipeline:
             return
         recent_ids = {entry["id"] for entry in recent}
         allowed = recent_ids | data.keys()
+        digest = build_digest(kaggle, epoch, previous_snapshot(self.ledger, epoch["snapshot_date"])
+                              if epoch else None)
         context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior,
                    "historical_kaggle_statistics": kaggle, "epoch_ai_baseline": epoch,
+                   **({"deterministic_changes": digest} if digest else {}),
                    "as_of": timestamp(now), "source_status": {
                        source["id"]: status.get(source["id"], {}) for source in topic_sources}}
         try:
@@ -224,6 +229,7 @@ class Pipeline:
         self.ledger.put("analyses", key, {
             **record, "conclusion": conclusion, "uncertainty": uncertainty, "evidence_ids": references,
             "forecast_status": forecast_status, "dataset_ids": list(data), "claim_check": claim_check,
+            **({"deterministic_changes": digest} if digest else {}),
         })
 
     def claim_check(self, texts, context, known_ids):
