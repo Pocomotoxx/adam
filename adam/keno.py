@@ -661,7 +661,7 @@ def report(ledger, now):
                     and not any(item["target_date"] == day and item["variant"] == "reference" for item in forecasts))
     due = sorted({item["target_date"] for item in forecasts if item["target_date"] <= today.isoformat()})
     lines += ["## Működés", "",
-              f"- Esedékes (kiadott és lejárt) nap: {len(due)}, lezárt élő értékelés: {len(live)}",
+              f"- Esedékes (kiadott és lejárt) nap: {len(due)}, lezárt élő értékelés (nap és változat párok): {len(live)}",
               f"- Késői vagy nem igazolt közzététel (nem élő): {sum(not item['live'] for item in current)}",
               f"- Kihagyott nap (nincs időben kiadott becslés): {len(missed)}"
               + (f" ({', '.join(missed[:5])}{'…' if len(missed) > 5 else ''})" if missed else ""),
@@ -670,7 +670,8 @@ def report(ledger, now):
               f"- Eredményrevízió: {sum(bool(item['supersedes']) for item in ledger.records('keno-results'))}"]
     delays = []
     for item in ledger.records("keno-results"):
-        if not item["supersedes"]:
+        # Only live observations count; the first import backfills old days and says nothing about delay.
+        if not item["supersedes"] and series_start and item["date"] >= series_start:
             published = deadline_utc(date.fromisoformat(item["date"]) + timedelta(days=1))
             delays.append((instant(item["first_seen_at"]) - published).total_seconds() / 3600)
     if delays:

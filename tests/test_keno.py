@@ -304,6 +304,12 @@ class LifecycleTests(KenoCase):
         self.assertIn("Kihagyott nap (nincs időben kiadott becslés): 2", text)
         self.assertIn("Két napnál régebbi, még lezáratlan nap (pótolható): 2026-12-02", text)
         self.assertIn("Nincs fogadás, nincs ajánlás.", text)
+        self.assertIn("Forráskésés", text)  # only live days (from the first forecast on) are timed
+
+    def test_the_backfilled_first_import_does_not_pretend_to_measure_source_delay(self):
+        self.load_history()
+        text = keno.report(self.ledger, NOW)
+        self.assertNotIn("Forráskésés", text)
 
 
 class VariantTests(KenoCase):
