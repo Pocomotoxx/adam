@@ -30,6 +30,8 @@ PROVIDERS = {
     "nvidia-nim": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY", "prompt", None),
     "custom": (None, "ADAM_API_KEY", "prompt", None),
 }
+# Some providers sit behind bot filters that reject the default Python-urllib agent.
+USER_AGENT = "adam/1.0"
 DEFAULT_PROVIDER = "groq"
 OUTPUT_FORMATS = {"json_schema", "json_object", "prompt"}
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
@@ -161,7 +163,7 @@ class ModelClient:
         request = Request(
             self.endpoint,
             data=stable_json(parameters).encode("utf-8"),
-            headers={"Content-Type": "application/json",
+            headers={"Content-Type": "application/json", "User-Agent": USER_AGENT,
                      **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})},
         )
         self.calls += 1

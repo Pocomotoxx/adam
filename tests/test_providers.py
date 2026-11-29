@@ -48,6 +48,7 @@ class ProvidersTests(unittest.TestCase):
                 request = opener.return_value.open.call_args.args[0]
                 self.assertEqual(request.full_url, endpoint)
                 self.assertEqual(request.get_header("Authorization"), "Bearer selected")
+                self.assertEqual(request.get_header("User-agent"), "adam/1.0")
                 payload = json.loads(request.data)
                 self.assertEqual(payload["model"], "example/model")
                 self.assertEqual(payload[cap], 15)
