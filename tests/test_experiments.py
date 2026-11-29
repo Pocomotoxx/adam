@@ -139,6 +139,17 @@ class ExperimentTests(unittest.TestCase):
         result = self.experiment("pair", winners=("B", "B"))
         self.assertEqual(result["groups"][0]["coverage_counts"], {"incumbent": 1, "candidate": 0})
 
+    def test_tfidf_forecast_replay_compares_two_memory_rankers(self):
+        known = PROPOSAL - timedelta(days=1)
+        self.observation("input-old", known, known)
+        result = self.experiment("memory-tfidf")
+        self.assertEqual(result["api_calls"]["total"], 2)
+        self.assertEqual(result["state"], "complete")
+        for _, role, context in self.calls:
+            self.assertEqual(role, "benchmark")
+            self.assertEqual(context["ledger_memory"][0]["observation_id"], "input-old")
+            self.assertNotIn("prior_analyses", context)
+
     def test_no_holdout_and_missing_key_are_logged_without_calls(self):
         result = self.experiment("lightning", missing=True)
         self.assertEqual(result["missing_keys"], ["NVIDIA_API_KEY"])

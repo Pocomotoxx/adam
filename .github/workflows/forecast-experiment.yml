@@ -8,7 +8,7 @@ on:
       experiment:
         description: Select the forecast experiment.
         type: choice
-        options: [lightning, memory, pair]
+        options: [lightning, memory, memory-tfidf, pair]
         default: lightning
         required: true
 
@@ -24,7 +24,7 @@ jobs:
     if: >-
       github.repository == 'Pocomotoxx/adam' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-      contains(fromJSON('["lightning","memory","pair"]'), vars.ADAM_AUTO_FORECAST_EXPERIMENT))
+      contains(fromJSON('["lightning","memory","memory-tfidf","pair"]'), vars.ADAM_AUTO_FORECAST_EXPERIMENT))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,10 +34,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r "$ADAM_REQUIREMENTS"
+        env:
+          ADAM_REQUIREMENTS: ${{ (inputs.experiment == 'memory-tfidf' || (github.event_name == 'schedule' && vars.ADAM_AUTO_FORECAST_EXPERIMENT == 'memory-tfidf')) && 'requirements-ml.txt' || 'requirements.txt' }}
       - run: |
           python -m adam.gitops snapshot --state "$RUNNER_TEMP/ledger"
-          python -m adam forecast-experiment --experiment "$ADAM_EXPERIMENT" +            --state "$RUNNER_TEMP/ledger" --output "$RUNNER_TEMP/delta"
+          python -m adam forecast-experiment --experiment "$ADAM_EXPERIMENT" --state "$RUNNER_TEMP/ledger" --output "$RUNNER_TEMP/delta"
         env:
           ADAM_EXPERIMENT: ${{ github.event_name == 'workflow_dispatch' && inputs.experiment || vars.ADAM_AUTO_FORECAST_EXPERIMENT }}
           ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'openai' }}

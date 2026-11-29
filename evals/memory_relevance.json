@@ -1,0 +1,20 @@
+[
+  {"id": "ai-codex-holiday-extras", "topic": "ai", "source_id": "openai", "as_of": "2026-11-29T10:00:00Z",
+   "query": "Holiday Extras software development with Codex", "relevant_ids": ["7c9520481cf7410443be56c9264d3be2"]},
+  {"id": "ai-vistaprint-advertising", "topic": "ai", "source_id": "openai", "as_of": "2026-11-29T10:00:00Z",
+   "query": "Vista Printing advertising customers", "relevant_ids": ["7b371dbfdfe15595a617f32ff5e38c5f"]},
+  {"id": "ai-codex-plugin-demo", "topic": "ai", "source_id": "openai", "as_of": "2026-11-29T10:00:00Z",
+   "query": "demo of the Codex security plugin", "relevant_ids": ["0e394231222f5e9768dab6dcf8e0a5be"]},
+  {"id": "economy-ecb-accounts", "topic": "economy", "source_id": "ecb", "as_of": "2026-11-29T10:00:00Z",
+   "query": "ECB meeting accounts", "relevant_ids": ["d3691401e3c6d2759a80a638c2a7195a"]},
+  {"id": "economy-ecb-other-decisions", "topic": "economy", "source_id": "ecb", "as_of": "2026-11-29T10:00:00Z",
+   "query": "ECB Governing Council other decisions", "relevant_ids": ["6ecbecc38fc8a396c8e1e742533cd7b1"]},
+  {"id": "economy-fed-october", "topic": "economy", "source_id": "fed", "as_of": "2026-11-29T10:00:00Z",
+   "query": "October 28 monetary release 20261028", "relevant_ids": ["7e8670f8192b93a8f3443a63fd719bad"]},
+  {"id": "technology-enterprise-release", "topic": "technology", "source_id": "github", "as_of": "2026-11-29T10:00:00Z",
+   "query": "GitHub Enterprise Server 3.23 release candidate", "relevant_ids": ["e53d5076e9cb90cb7b50a977fac11f8e"]},
+  {"id": "technology-pinned-repos", "topic": "technology", "source_id": "github", "as_of": "2026-11-29T10:00:00Z",
+   "query": "Pinning favorite repos to the dashboard", "relevant_ids": ["d1d33fea74d8efb9b9f8036544b0dfd7"]},
+  {"id": "technology-desktop-accounts", "topic": "technology", "source_id": "github", "as_of": "2026-11-29T10:00:00Z",
+   "query": "Multiple accounts in the GitHub Desktop client", "relevant_ids": ["18d873b5c6c906675617fde8d9da67b1"]}
+]

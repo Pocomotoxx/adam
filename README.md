@@ -97,12 +97,25 @@ python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CAND
 2. **Naplómemória.** A `memory` mód azonos modellel hasonlítja össze a három korábbi összefoglalót és a Git-naplóból visszakeresett, legfeljebb hat bejegyzést. A bejegyzések dátumozott forráshoz vagy igazolt kimenethez kapcsolódnak. A korrekció az előző értékelés azonosítóját őrzi. A visszajátszás csak az eredeti javaslat előtt ismert állapotot látja. [Hy-Memory tanulmány](https://arxiv.org/html/2610.22196v1)
 3. **Két jelölt.** A `pair` mód két önálló becslést kér. A bíró mindkét sorrendben megkapja ugyanazt a két jelöltet. A kísérlet akkor fogad el becslést, ha a bíró mindkétszer ugyanazt a jelöltet választja. A próba csak olyan holdout eseményt használ, amelynek minden időtávja `"challenging": true` jelölést kapott, például ellentmondó források esetén. [Nemotron 3.5 tanulmány](https://arxiv.org/html/2610.38095v1)
 
-A három próba a [példatár](reviews/examples.json) lezárt `holdout` eseteiből indul. Az `evidence_at_issue` összefoglaló a javaslat elkészítésekor már hozzáférhető tényeket tartalmazza. A határidők az eredeti naplóbejegyzésből származnak. A mérés a 3, 5, 10 és 20 napos közös Brier-pontszámot, az értékelhető becslések darabszámát és az API-hívásokat rögzíti. A kétjelöltes módban az első hívás közös, a `candidate` hívásszám a többlethívásokat mutatja. A jelentés a `ledger` ág `forecast-experiments` rekordjai közé kerül.
+A próbák a [példatár](reviews/examples.json) lezárt `holdout` eseteiből indulnak. Az `evidence_at_issue` összefoglaló a javaslat elkészítésekor már hozzáférhető tényeket tartalmazza. A határidők az eredeti naplóbejegyzésből származnak. A mérés a 3, 5, 10 és 20 napos közös Brier-pontszámot, az értékelhető becslések darabszámát és az API-hívásokat rögzíti. A kétjelöltes módban az első hívás közös, a `candidate` hívásszám a többlethívásokat mutatja. A jelentés a `ledger` ág `forecast-experiments` rekordjai közé kerül.
 
-Az **ADAM Forecast Experiment** kézzel indítható. Az `ADAM_AUTO_FORECAST_EXPERIMENT` GitHub-változóba írt `lightning`, `memory` vagy `pair` mód hétfőnként 04:11 UTC-kor fut. Egy Actions-futás legfeljebb négy eseményt vizsgál, ami módtól függően legfeljebb 8 vagy 16 modellhívás. A kísérleti jelentésből a változtatások a fenti jóváhagyási folyamaton keresztül kerülhetnek a napi elemzésbe.
+Az **ADAM Forecast Experiment** kézzel indítható. Az `ADAM_AUTO_FORECAST_EXPERIMENT` GitHub-változóba írt `lightning`, `memory`, `memory-tfidf` vagy `pair` mód hétfőnként 04:11 UTC-kor fut. Egy Actions-futás legfeljebb négy eseményt vizsgál, ami módtól függően legfeljebb 8 vagy 16 modellhívás. A kísérleti jelentésből a változtatások a fenti jóváhagyási folyamaton keresztül kerülhetnek a napi elemzésbe.
 
 ```text
 python -m adam forecast-experiment --experiment memory --state PATH_TO_LEDGER --max-events 4
+```
+
+### Keresési és valószínűségi statisztikák
+
+Az [ADAM Statistics workflow](.github/workflows/statistics.yml) hétfőnként 04:51 UTC-kor, illetve kézi indításkor scikit-learnnel készíti el a két jelentést. A futás a közzétett napló pillanatképét használja, modell-API-kulcs nélkül.
+
+- A `memory-eval` a szóegyezést és a karakter-n-gram TF-IDF-rangsorolást azonos [címkézett kereséseken](evals/memory_relevance.json) hasonlítja össze. Mindkét módszer ugyanazt az időben szűrt korpuszt és ugyanazt a hat bejegyzéses, 6000 bájtos keretet kapja. A mérés a megjelölt találatok visszakeresési arányát (Recall@6) és az első találat reciprok rangjának átlagát (MRR@6) közli. A `memory-tfidf` előrejelzési kísérlet ugyanezt a két rangsorolást hasonlítja össze azonos modellel és lezárt holdout eseményekkel. [TF-IDF dokumentáció](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
+- A `forecast-diagnostics` időtávonként naplózza a Brier-pontszámot, a log losst, az esedékes és pontozható esetek számát, valamint a kalibrációs tartományok mintaszámait. A pontozásba a közzétett, aktuális igen és nem kimenetek kerülnek. A bizonytalan vagy még ellenőrizetlen esetek a lefedettség nevezőjébe számítanak. [Kalibrációs dokumentáció](https://scikit-learn.org/stable/modules/calibration.html)
+
+```text
+python -m pip install -r requirements-ml.txt
+python -m adam memory-eval --state PATH_TO_LEDGER
+python -m adam forecast-diagnostics --state PATH_TO_LEDGER
 ```
 
 ## Helyi futtatás
@@ -110,7 +123,7 @@ python -m adam forecast-experiment --experiment memory --state PATH_TO_LEDGER --
 Python 3.13 környezetből, a repó gyökerében
 
 ```text
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-ml.txt
 python -m unittest discover -s tests -v
 python -m adam collect
 python -m adam analyze

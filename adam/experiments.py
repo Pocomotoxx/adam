@@ -6,7 +6,7 @@ from .learning import score_benchmark, verified_cases
 from .memory import prior_analyses, recall
 from .model import LIGHTNING_MODEL, ModelClient, ModelError, probabilities, public_text
 
-EXPERIMENTS = ("lightning", "memory", "pair")
+EXPERIMENTS = ("lightning", "memory", "memory-tfidf", "pair")
 VERSION = "1.0"
 
 
@@ -73,12 +73,15 @@ class Replay:
             first, second = self.compare_pair(previous)
         else:
             candidate_context = previous
-            if self.experiment == "memory":
-                entries = recall(self.ledger, forecast, as_of)
+            if self.experiment in {"memory", "memory-tfidf"}:
+                ranker = "tfidf" if self.experiment == "memory-tfidf" else "word_overlap"
+                entries = recall(self.ledger, forecast, as_of, ranker=ranker)
                 self.memory["events_with_memory"] += bool(entries)
                 self.memory["observations"] += sum(item["kind"] == "observation" for item in entries)
                 self.memory["verified_outcomes"] += sum(item["kind"] == "verified_outcome" for item in entries)
                 candidate_context = {**context, "ledger_memory": entries}
+                if self.experiment == "memory-tfidf":
+                    previous = {**context, "ledger_memory": recall(self.ledger, forecast, as_of)}
             first = self.request("incumbent", "benchmark", previous)
             second = self.request("candidate", "benchmark", candidate_context)
         return {arm: result["probabilities"] for arm, result in (("incumbent", first), ("candidate", second))
@@ -97,7 +100,7 @@ def run_experiment(ledger, experiment, settings, prompts, now, *, limit=4, model
         "state": "no_holdout", "api_calls": {"incumbent": 0, "candidate": 0, "total": 0},
     }
     if holdout:
-        calls_per_event = {"lightning": 2, "memory": 2, "pair": 4}[experiment]
+        calls_per_event = 4 if experiment == "pair" else 2
         model_settings = {**settings, "max_calls": calls_per_event * result["events"]}
         current = model_factory(model_settings, prompts)
         candidate = (model_factory(model_settings, prompts, provider="nvidia-nim", model=LIGHTNING_MODEL,
@@ -115,7 +118,7 @@ def run_experiment(ledger, experiment, settings, prompts, now, *, limit=4, model
         result["state"] = "missing_api_key" if missing else "partial" if replay.errors else "complete"
         result["api_calls"] = {**{arm: replay.calls[arm] for arm in models}, "total": sum(replay.calls.values())}
         result["api_errors"] = dict(replay.errors)
-        if experiment == "memory":
+        if experiment in {"memory", "memory-tfidf"}:
             result["memory"] = dict(replay.memory)
     key = identifier(result)
     ledger.put("forecast-experiments", key, result)

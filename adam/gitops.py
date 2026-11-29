@@ -15,7 +15,8 @@ INTAKE = {"collections", "observations", "matches", "datasets", "dataset-errors"
           "mind-evaluations"}
 ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks"}
 STAGES = {"collect": INTAKE, "analyze": ANALYSIS, "lm-eval": {"lm-evaluations"},
-          "forecast-experiment": {"forecast-experiments"}}
+          "forecast-experiment": {"forecast-experiments"},
+          "statistics": {"memory-evaluations", "forecast-diagnostics"}}
 
 
 def git(*args, cwd=None, env=None, check=True):

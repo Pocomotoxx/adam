@@ -14,6 +14,7 @@ from .mind import MindError, run_mind
 from .model import ModelClient, ModelError
 from .pipeline import Pipeline
 from .report import write_report
+from .statistics import forecast_diagnostics, load_memory_cases, run_memory_evaluation
 
 
 def clock():
@@ -24,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
                                             "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval",
-                                            "mind-eval", "forecast-experiment"))
+                                            "mind-eval", "forecast-experiment", "memory-eval", "forecast-diagnostics"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
@@ -41,6 +42,16 @@ def main():
     parser.add_argument("--experiment", choices=EXPERIMENTS)
     parser.add_argument("--max-events", type=int, default=4)
     args = parser.parse_args()
+    if args.command in {"memory-eval", "forecast-diagnostics"}:
+        ledger = Ledger(args.state, args.output)
+        now = args.at or clock()
+        try:
+            result = (run_memory_evaluation(ledger, now, load_memory_cases()) if args.command == "memory-eval"
+                      else forecast_diagnostics(ledger, now))
+        except ImportError:
+            parser.exit(1, "ADAM: Install requirements-ml.txt for statistical evaluation\n")
+        print(stable_json(result), end="")
+        return 0
     if args.command == "build-epoch-baseline":
         if args.source_dir is None or args.snapshot_date is None:
             parser.error("build-epoch-baseline requires --source-dir and --snapshot-date")
@@ -94,12 +105,15 @@ def main():
             result = run_experiment(ledger, args.experiment, settings, prompts, now, limit=args.max_events)
         except (ModelError, ValueError) as error:
             parser.exit(1, f"forecast-experiment: {error}\n")
+        except ImportError:
+            parser.exit(1, "ADAM: Install requirements-ml.txt for memory-tfidf\n")
         print(stable_json(result), end="")
     elif args.command == "collect-datasets":
         collect_datasets(ledger, settings["datasets"], now)
     elif args.command in {"validate", "benchmark"}:
         if args.command == "validate":
             load_cases(ROOT / "evals" / "adam_evidence.jsonl")
+            load_memory_cases()
         if args.command == "validate" and args.source_dir:
             saved = settings["epoch_ai_baseline"]
             reproduced = build_baseline(args.source_dir, date.fromisoformat(saved["snapshot_date"]))
