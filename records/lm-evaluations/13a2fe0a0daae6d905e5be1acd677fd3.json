@@ -1,0 +1,18 @@
+{
+  "backend": "smoke",
+  "dataset_sha256": "41d37b62f3b330f9c4e4112b2673236a62151f2aead6d78f3795ad776376d8dd",
+  "exact_match": 0.0,
+  "fewshot": 0,
+  "harness_version": "0.4.13",
+  "id": "13a2fe0a0daae6d905e5be1acd677fd3",
+  "model": "lm-eval dummy",
+  "protocol_sha256": "f9d559c480053dd0305220c53eeb23ce125c26cc3f46d1af5e901f2119bbd1dc",
+  "samples": 18,
+  "schema_version": 1,
+  "seed": 42,
+  "source_commit": "e0fbeafabffdc4abcefe5decf2398cee892ec9a2",
+  "started_at": "2026-11-29T11:09:30.480909+00:00",
+  "task": "adam_evidence",
+  "task_version": 1,
+  "workflow_run": "46255770159"
+}
