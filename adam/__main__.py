@@ -1,5 +1,7 @@
 import argparse
+import json
 import os
+import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -12,6 +14,8 @@ from .learning import benchmark, verified_cases
 from .mind import MindError, run_mind
 from .model import PROVIDERS, ModelClient, ModelError
 from .pipeline import Pipeline
+from .proposals import propose
+from .proposals import render as render_proposal
 from .report import write_report
 
 
@@ -23,8 +27,10 @@ def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
                                             "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval",
-                                            "mind-eval"))
+                                            "mind-eval", "propose-examples"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
+    parser.add_argument("--examples-output", type=Path,
+                        help="propose-examples: write the extended example file here (default reviews/examples.json)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
     parser.add_argument("--candidate-prompts", type=Path)
@@ -71,6 +77,17 @@ def main():
                 "evaluate": pipeline.evaluate, "self-check": pipeline.self_check}
     if args.command == "report":
         write_report(ledger)
+    elif args.command == "propose-examples":
+        try:
+            result = propose(ledger, settings["examples"])
+        except ValueError as error:
+            parser.exit(1, f"propose-examples: {error}\n")
+        if result["entries"]:
+            target = args.examples_output or ROOT / "reviews" / "examples.json"
+            atomic_text(target, json.dumps(settings["examples"] + result["entries"],
+                                           ensure_ascii=False, indent=2) + "\n")
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(render_proposal(result), end="")
     elif args.command == "mind-eval":
         try:
             result = run_mind(ledger, *settings["mind_archives"], now)

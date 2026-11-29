@@ -93,6 +93,16 @@ Az összehasonlítás mindkét változattal visszajátssza ugyanazokat a holdout
 python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CANDIDATE_JSON
 ```
 
+## Példajavaslatok jóváhagyásra
+
+Az [ADAM Example Proposals workflow](.github/workflows/propose-examples.yml) hetente, kedden 07:37 UTC-kor a pontozott előrejelzésekből javaslatot készít a [példatárhoz](reviews/examples.json), és pull requestet nyit belőle. A javaslat modellhívás nélkül készül. A `prompt` bejegyzés tényszerű összefoglaló az előrejelzésről és a kimenetről, kiegészítve a hibaanalizáló javaslatával, ha van. A `holdout` bejegyzés a kiadáskor ismert elemzést és a hivatkozott közléseket rögzíti.
+
+A javaslat az ADAM saját ellenőrzésén átmegy, mielőtt PR lesz belőle: a promptpéldák kimenetei az első holdout-előrejelzés kiadása előtt ellenőrzöttek, egy eseményhez ugyanaz a bizonyíték tartozik minden időtávon, és a szöveg megfelel a közzétételi szabályoknak. A PR-t nem lépteti életbe senki automatikusan: te nézed át és fogadod el, egy rossz példa a PR-ből egy sor törlésével kivehető. Amíg nincs elég friss eset, a workflow nem nyit PR-t. Helyi próbához:
+
+```text
+python -m adam propose-examples --state PATH_TO_LEDGER --examples-output examples.proposed.json
+```
+
 ## Heti megfigyelő riport
 
 Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.
