@@ -25,6 +25,7 @@ PROVIDERS = {
                    "json_schema", "openai/gpt-oss-20b"),
     "nvidia-nim": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY", "prompt", None),
 }
+LIGHTNING_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/+-]{0,199}")
 
 
@@ -36,6 +37,7 @@ def fields(**properties):
 
 
 PROBABILITIES = fields(**{f"day_{day}": {"type": "number"} for day in HORIZONS})
+REPLAY_CANDIDATE = fields(abstain=BOOLEAN, probabilities=PROBABILITIES, rationale=TEXT, counterargument=TEXT)
 SCHEMAS = {
     "analyst": fields(conclusion=TEXT, uncertainty=TEXT, evidence_ids=IDS),
     "forecaster": fields(
@@ -47,6 +49,9 @@ SCHEMAS = {
     "reviewer": fields(finding=TEXT, possible_cause=TEXT, suggestion=TEXT, evaluation_ids=IDS),
     "self_check": fields(answer=TEXT),
     "benchmark": fields(abstain=BOOLEAN, probabilities=PROBABILITIES),
+    "benchmark_candidate": REPLAY_CANDIDATE,
+    "benchmark_alternative": REPLAY_CANDIDATE,
+    "benchmark_judge": fields(winner={"type": "string", "enum": ["A", "B", "abstain"]}),
     "harness_evidence": fields(answer={"type": "string", "enum": ["A", "B", "C"]}),
 }
 
@@ -124,6 +129,12 @@ class ModelClient:
                 "Csak a valószínűségeket és a tartózkodást add meg, az as_of időpontban ismert "
                 "bizonyíték alapján."
             )
+            if "deadlines" in data:
+                instructions += (
+                    "\nA deadlines mező rögzíti a négy határidőt. A korábbi elemzések és a naplómemória "
+                    "történeti háttér. Egy régebbi esemény kimenete nem dönti el a mostani eseményt. "
+                    "A megfigyelési URL önmagában nem igazolja az oldal tartalmát."
+                )
         parameters = self.parameters(role, f"{POLICY}\n{instructions}", payload, schema)
         request = Request(
             self.endpoint,
@@ -167,6 +178,9 @@ class ModelClient:
             result["response_format"] = {"type": "json_object"}
         if self.provider == "openrouter":
             result["provider"] = {"require_parameters": True, "data_collection": "deny"}
+        if (self.provider == "nvidia-nim" and self.name == LIGHTNING_MODEL
+                and (role == "harness_evidence" or role.startswith("benchmark"))):
+            result["chat_template_kwargs"] = {"enable_thinking": False}
         return result
 
     def output_text(self, result):

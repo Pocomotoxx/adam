@@ -91,6 +91,20 @@ Az összehasonlítás mindkét változattal visszajátssza ugyanazokat a holdout
 python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CANDIDATE_JSON
 ```
 
+### Előrejelzési kísérletek
+
+1. **Lightning.** Az **ADAM LM Evaluation** workflow `lightning` módban a 18 magyar forrásértékelési feladaton próbálja ki a Nemotron 3.5 Lightning modellt. Az **ADAM Forecast Experiment** workflow `lightning` módja ezután ugyanazon a lezárt eseménysoron méri a beállított ADAM modellt és a Lightningot. A Lightning módhoz `NVIDIA_API_KEY` és a viszonyítási modell kulcsa kell. [NVIDIA API](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/apireference)
+2. **Naplómemória.** A `memory` mód azonos modellel hasonlítja össze a három korábbi összefoglalót és a Git-naplóból visszakeresett, legfeljebb hat bejegyzést. A bejegyzések dátumozott forráshoz vagy igazolt kimenethez kapcsolódnak. A korrekció az előző értékelés azonosítóját őrzi. A visszajátszás csak az eredeti javaslat előtt ismert állapotot látja. [Hy-Memory tanulmány](https://arxiv.org/html/2610.22196v1)
+3. **Két jelölt.** A `pair` mód két önálló becslést kér. A bíró mindkét sorrendben megkapja ugyanazt a két jelöltet. A kísérlet akkor fogad el becslést, ha a bíró mindkétszer ugyanazt a jelöltet választja. A próba csak olyan holdout eseményt használ, amelynek minden időtávja `"challenging": true` jelölést kapott, például ellentmondó források esetén. [Nemotron 3.5 tanulmány](https://arxiv.org/html/2610.38095v1)
+
+A három próba a [példatár](reviews/examples.json) lezárt `holdout` eseteiből indul. Az `evidence_at_issue` összefoglaló a javaslat elkészítésekor már hozzáférhető tényeket tartalmazza. A határidők az eredeti naplóbejegyzésből származnak. A mérés a 3, 5, 10 és 20 napos közös Brier-pontszámot, az értékelhető becslések darabszámát és az API-hívásokat rögzíti. A kétjelöltes módban az első hívás közös, a `candidate` hívásszám a többlethívásokat mutatja. A jelentés a `ledger` ág `forecast-experiments` rekordjai közé kerül.
+
+Az **ADAM Forecast Experiment** kézzel indítható. Az `ADAM_AUTO_FORECAST_EXPERIMENT` GitHub-változóba írt `lightning`, `memory` vagy `pair` mód hétfőnként 04:11 UTC-kor fut. Egy Actions-futás legfeljebb négy eseményt vizsgál, ami módtól függően legfeljebb 8 vagy 16 modellhívás. A kísérleti jelentésből a változtatások a fenti jóváhagyási folyamaton keresztül kerülhetnek a napi elemzésbe.
+
+```text
+python -m adam forecast-experiment --experiment memory --state PATH_TO_LEDGER --max-events 4
+```
+
 ## Helyi futtatás
 
 Python 3.13 környezetből, a repó gyökerében

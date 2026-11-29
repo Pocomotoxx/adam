@@ -15,6 +15,7 @@ from adam.harness import (
     summarize_result,
     task_config,
 )
+from adam.model import LIGHTNING_MODEL, SCHEMAS, ModelClient
 from adam.report import report
 
 NOW = instant("2030-01-02T06:23:00Z")
@@ -59,6 +60,17 @@ class HarnessTests(unittest.TestCase):
             with self.assertRaisesRegex(HarnessError, "OPENAI_API_KEY"):
                 run_harness(ledger, "openai", {"model": "test"}, {}, NOW)
             self.assertEqual(ledger.records("lm-evaluations"), [])
+
+    def test_lightning_preset_uses_nim_key_and_direct_structured_answers(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"NVIDIA_API_KEY": ""}):
+            ledger = Ledger(folder)
+            with self.assertRaisesRegex(HarnessError, "NVIDIA_API_KEY"):
+                run_harness(ledger, "lightning", {}, {}, NOW)
+            self.assertEqual(ledger.records("lm-evaluations"), [])
+        model = ModelClient({"max_output_tokens": 512}, {}, provider="nvidia-nim", model=LIGHTNING_MODEL,
+                            runtime=False)
+        params = model.parameters("harness_evidence", "test", "{}", SCHEMAS["harness_evidence"])
+        self.assertEqual(params["chat_template_kwargs"], {"enable_thinking": False})
 
     def test_benchmark_publication_has_its_own_record_type_and_labels_smoke(self):
         with tempfile.TemporaryDirectory() as folder:

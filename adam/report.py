@@ -85,6 +85,19 @@ def report(ledger):
                            f"· {item['samples']} eset")
             lines.append(f"- {summary} · lm-eval {text(item['harness_version'])} "
                          f"[Eredmény](records/lm-evaluations/{item['id']}.json)")
+    experiments = {}
+    for item in sorted(ledger.records("forecast-experiments"), key=lambda entry: entry["started_at"]):
+        experiments[item["experiment"]] = item
+    if experiments:
+        lines += ["", "## Előrejelzési kísérletek", ""]
+        for mode, label in (("lightning", "Nemotron Lightning"), ("memory", "Naplómemória"),
+                            ("pair", "Két jelölt ellenőrzése")):
+            if item := experiments.get(mode):
+                status = {"no_holdout": "minta hiányzik", "missing_api_key": "API-kulcs hiányzik",
+                          "partial": "modellhibák a mérés során", "complete": "futtatás befejezve"}
+                lines.append(f"- {label} · {status[item['state']]} · {item['events']} esemény · "
+                             f"{item.get('api_calls', {}).get('total', 0)} API-hívás "
+                             f"[Eredmény](records/forecast-experiments/{item['id']}.json)")
     mind_runs = ledger.records("mind-evaluations")
     if mind_runs:
         latest = max(mind_runs, key=lambda item: item["checked_at"])

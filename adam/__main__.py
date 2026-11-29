@@ -7,10 +7,11 @@ from .core import ROOT, Ledger, atomic_text, instant, read_json, stable_json
 from .datasets import collect_datasets, validate_registry
 from .epoch import build_baseline
 from .evaluation import resolution_decisions
-from .harness import HarnessError, load_cases, run_harness
+from .experiments import EXPERIMENTS, run_experiment
+from .harness import BACKENDS, HarnessError, load_cases, run_harness
 from .learning import benchmark, verified_cases
 from .mind import MindError, run_mind
-from .model import PROVIDERS, ModelClient, ModelError
+from .model import ModelClient, ModelError
 from .pipeline import Pipeline
 from .report import write_report
 
@@ -23,7 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
                                             "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval",
-                                            "mind-eval"))
+                                            "mind-eval", "forecast-experiment"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
@@ -32,11 +33,13 @@ def main():
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--snapshot-date", type=date.fromisoformat)
     parser.add_argument("--baseline-output", type=Path)
-    parser.add_argument("--backend", choices=("smoke", "configured", *PROVIDERS), default="smoke")
+    parser.add_argument("--backend", choices=BACKENDS, default="smoke")
     parser.add_argument("--model", help="Override the model ID for lm-eval")
     parser.add_argument("--output-format", choices=("json_schema", "json_object", "prompt"))
     parser.add_argument("--mind-train", type=Path)
     parser.add_argument("--mind-dev", type=Path)
+    parser.add_argument("--experiment", choices=EXPERIMENTS)
+    parser.add_argument("--max-events", type=int, default=4)
     args = parser.parse_args()
     if args.command == "build-epoch-baseline":
         if args.source_dir is None or args.snapshot_date is None:
@@ -83,6 +86,14 @@ def main():
                                  model=args.model, output_format=args.output_format)
         except (HarnessError, ModelError) as error:
             parser.exit(1, f"lm-eval: {error}\n")
+        print(stable_json(result), end="")
+    elif args.command == "forecast-experiment":
+        if args.experiment is None or not 1 <= args.max_events <= 200:
+            parser.error("forecast-experiment requires --experiment and 1 to 200 --max-events")
+        try:
+            result = run_experiment(ledger, args.experiment, settings, prompts, now, limit=args.max_events)
+        except (ModelError, ValueError) as error:
+            parser.exit(1, f"forecast-experiment: {error}\n")
         print(stable_json(result), end="")
     elif args.command == "collect-datasets":
         collect_datasets(ledger, settings["datasets"], now)

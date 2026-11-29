@@ -14,7 +14,8 @@ REF = "refs/heads/ledger"
 INTAKE = {"collections", "observations", "matches", "datasets", "dataset-errors", "ai-baselines",
           "mind-evaluations"}
 ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks"}
-STAGES = {"collect": INTAKE, "analyze": ANALYSIS, "lm-eval": {"lm-evaluations"}}
+STAGES = {"collect": INTAKE, "analyze": ANALYSIS, "lm-eval": {"lm-evaluations"},
+          "forecast-experiment": {"forecast-experiments"}}
 
 
 def git(*args, cwd=None, env=None, check=True):
