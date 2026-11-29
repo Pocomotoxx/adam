@@ -106,7 +106,10 @@ jobs:
 
   publish-analysis:
     needs: analyze
-    if: needs.analyze.outputs.changed == 'true'
+    # Without a status function the implicit success() also requires the skipped
+    # publish-observations job to have succeeded, so analyses were never published
+    # in runs that collected nothing new.
+    if: ${{ !cancelled() && needs.analyze.result == 'success' && needs.analyze.outputs.changed == 'true' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
