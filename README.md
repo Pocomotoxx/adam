@@ -107,7 +107,9 @@ python -m adam propose-examples --state PATH_TO_LEDGER --examples-output example
 
 Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.
 
-A riport a futások sikerességét, az elkészült elemzések arányát, a hibák okait, az előrejelzések kimeneteit témánként, az `unknown` értékelések arányát, a Brier-pontszámot az alapértékhez képest, a források állapotát és a napló méretét tartalmazza. Szabályalapú észrevételeket is ad. A hétfői futás GitHub Issue-t nyit, a kézi futás ezt kikapcsolhatja. A riport a futás összegzésében és letölthető fájlként is megjelenik.
+A riport a futások sikerességét, az elkészült elemzések arányát, a hibák okait, az előrejelzések kimeneteit témánként, az `unknown` értékelések arányát, a Brier-pontszámot az alapértékhez képest, a források állapotát és a napló méretét tartalmazza. Szabályalapú észrevételeket is ad.
+
+A riport árnyék-referenciát is tartalmaz: egy determinisztikus, modell nélküli előrejelzőt, amely forrásonként és időtávonként a téma alapértékéhez húzott arányt számol. Minden esetnél csak azokat a kimeneteket használja, amelyek a kiadáskor már le voltak zárva, ezért nincs benne adatszivárgás. A riport mellé teszi a modell, az alapérték, a referencia és a kettejük átlagából képzett kevert érték Brier-pontszámát, a különbség 95%-os bootstrap-sávját (rögzített maggal, előrejelzésenként újramintázva), és egy kalibrációs táblát. A számítás csak szabványos Python-könyvtárat használ, nem ír a naplóba, és az ADAM nem olvassa vissza. Legalább 30 eset és 10 előrejelzés alatt a riport kimondja, hogy a különbség még nem értelmezhető. A hétfői futás GitHub Issue-t nyit, a kézi futás ezt kikapcsolhatja. A riport a futás összegzésében és letölthető fájlként is megjelenik.
 
 Helyi próbához a `ledger` ág tartalmát ki kell olvasni egy mappába:
 

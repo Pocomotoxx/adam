@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from . import signals
 from .core import HORIZONS, TOPICS, instant
 
 PENDING = re.compile(r"Analysis pending for (\d{4}-\d{2}-\d{2})-(\w+): (.+?)\s*$")
@@ -162,6 +163,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases):
         "sources": sources, "ledger": {"records": sizes, "bytes": total_bytes},
         "outlook": {"minimum_cases": minimum_cases, "best_scored": best, "days_to_minimum": outlook},
     }
+    try:
+        summary["shadow"] = signals.summarize(signals.walk_forward(forecasts, evaluations))
+    except (KeyError, TypeError, ValueError):
+        summary["shadow"] = None
     summary["flags"] = flags(summary)
     return summary
 
@@ -188,6 +193,15 @@ def flags(summary):
             found.append(f"A(z) {item['source']} forrás {item['error_days']} napon hibás volt.")
         elif item["days_since_publication"] is not None and item["days_since_publication"] > 14:
             found.append(f"A(z) {item['source']} forrásban {item['days_since_publication']} napja nincs új közlés.")
+    shadow = (summary.get("shadow") or {}).get("overall", {})
+    if shadow.get("n", 0) >= signals.MIN_CASES and shadow.get("interval"):
+        low, high = shadow["interval"]
+        if low > 0:
+            found.append("A modell Brier-pontszáma szignifikánsan rosszabb a determinisztikus referenciánál "
+                         f"(különbség {shadow['model_minus_reference']}, 95%: {low}…{high}).")
+        elif high < 0:
+            found.append("A modell Brier-pontszáma szignifikánsan jobb a determinisztikus referenciánál "
+                         f"(különbség {shadow['model_minus_reference']}, 95%: {low}…{high}).")
     minimum = summary["outlook"]["minimum_cases"]
     if max(summary["outlook"]["best_scored"].values(), default=0) < minimum:
         found.append(f"Egyetlen téma-időtáv csoport sem érte el a tanuláshoz szükséges {minimum} pontozott esetet.")
@@ -242,6 +256,28 @@ def render(summary):
         days = outlook["days_to_minimum"][topic]
         lines.append(f"- {TOPICS[topic]}: legjobb csoport {outlook['best_scored'][topic]} eset, "
                      f"{'nincs ütem' if days is None else f'~{days} nap'}")
+
+    shadow = summary.get("shadow")
+    if shadow and shadow["overall"]["n"]:
+        lines += ["", "## Árnyék-referencia (csak riport, az ADAM nem használja)", "",
+                  "A referencia forrásonkénti és időtávonkénti, a téma alapértékéhez húzott arány, "
+                  "amely csak a kiadáskor már lezárt kimenetekből számol. A kevert érték a modell és a referencia "
+                  "átlaga. A Brier-pontszámnál a kisebb a jobb. A különbség a modell mínusz a referencia, "
+                  "a negatív érték a modell javára szól.", "",
+                  "| Időtáv | Eset | Előrejelzés | Modell | Alapérték | Referencia | Kevert | Különbség (95%) |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for label, item in (("összes", shadow["overall"]), *((f"{day} nap", shadow["by_horizon"][day])
+                                                           for day in HORIZONS)):
+            if item["n"]:
+                interval = f" ({item['interval'][0]}…{item['interval'][1]})" if item["interval"] else ""
+                lines.append(f"| {label} | {item['n']} | {item['forecasts']} | {item['model']} | {item['topic_rate']} "
+                             f"| {item['reference']} | {item['blend']} | {item['model_minus_reference']}{interval} |")
+        if shadow["overall"]["n"] < shadow["minimum_cases"] or not shadow["overall"]["interval"]:
+            lines += ["", f"Még kevés az eset (legalább {shadow['minimum_cases']} eset és "
+                      f"{signals.MIN_CLUSTERS} előrejelzés kell), ezért a különbség nem értelmezhető."]
+        lines += ["", "| Modell valószínűsége | Eset | Átlagos becslés | Tényleges arány |", "| --- | --- | --- | --- |"]
+        lines += [f"| {row['range']} | {row['n']} | {row['predicted'] if row['predicted'] is not None else '–'} "
+                  f"| {row['observed'] if row['observed'] is not None else '–'} |" for row in shadow["reliability"]]
 
     lines += ["", "## Források", "", "| Forrás | Megfigyelés | Legújabb közlés | Napja | Hibás napok |", "| --- | --- | --- | --- | --- |"]
     for item in summary["sources"]:
