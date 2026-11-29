@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
+from adam.pipeline import evidence_ids
 from adam.model import ModelClient, ModelError, public_text
 
 SETTINGS = {"provider": "groq", "model": "known-groq", "max_calls": 2,
@@ -127,6 +128,16 @@ class ProvidersTests(unittest.TestCase):
             self.assertIn(reason, str(caught.exception))
             self.assertNotIn("example", str(caught.exception))
             self.assertNotIn("abcdefgh", str(caught.exception))
+
+    def test_evidence_rejection_reports_counts_without_echoing_ids(self):
+        with self.assertRaisesRegex(ValueError, "empty list"):
+            evidence_ids([], {"a"})
+        with self.assertRaises(ValueError) as caught:
+            evidence_ids(["a", "secret-id"], {"a", "b", "c"})
+        message = str(caught.exception)
+        self.assertIn("1 of 2 ids unknown, 3 permitted, unknown id lengths [9]", message)
+        self.assertNotIn("secret", message)
+        self.assertEqual(evidence_ids(["a", "a"], {"a"}), ["a"])
 
 
 if __name__ == "__main__":

@@ -21,8 +21,14 @@ AUTO_REVIEW_DAYS = 7
 
 def evidence_ids(values, permitted):
     result = list(dict.fromkeys(values))
-    if not result or any(key not in permitted for key in result):
-        raise ValueError("Unknown or missing evidence")
+    # Report only counts and id lengths, never the model's text.
+    if not result:
+        raise ValueError("Unknown or missing evidence (empty list)")
+    unknown = [key for key in result if key not in permitted]
+    if unknown:
+        lengths = sorted({len(str(key)) for key in unknown})
+        raise ValueError(f"Unknown or missing evidence ({len(unknown)} of {len(result)} ids unknown, "
+                         f"{len(permitted)} permitted, unknown id lengths {lengths})")
     return result
 
 
