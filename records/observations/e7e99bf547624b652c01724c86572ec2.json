@@ -1,0 +1,11 @@
+{
+  "id": "e7e99bf547624b652c01724c86572ec2",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-23T18:32:59.000000+00:00",
+  "published_through": "2026-11-23T18:32:59.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack"
+}

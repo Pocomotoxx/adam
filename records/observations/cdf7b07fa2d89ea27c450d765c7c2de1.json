@@ -1,0 +1,11 @@
+{
+  "id": "cdf7b07fa2d89ea27c450d765c7c2de1",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-10T10:00:00.000000+00:00",
+  "published_through": "2026-11-10T10:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/introducing-businesses-chatgpt"
+}

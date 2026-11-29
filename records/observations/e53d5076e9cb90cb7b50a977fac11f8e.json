@@ -1,0 +1,11 @@
+{
+  "id": "e53d5076e9cb90cb7b50a977fac11f8e",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-20T20:41:26.000000+00:00",
+  "published_through": "2026-11-20T20:41:26.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://github.blog/changelog/2026-11-20-github-enterprise-server-3-23-release-candidate"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "0df9c64872830ba88762b252d7214321",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-09-16T18:00:00.000000+00:00",
+  "published_through": "2026-09-16T18:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "fed",
+  "topic": "economy",
+  "updated_at": null,
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+}

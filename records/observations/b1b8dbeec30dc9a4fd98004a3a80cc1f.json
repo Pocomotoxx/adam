@@ -1,0 +1,11 @@
+{
+  "id": "b1b8dbeec30dc9a4fd98004a3a80cc1f",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-23T10:29:36.000000+00:00",
+  "published_through": "2026-11-23T10:29:36.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1"
+}

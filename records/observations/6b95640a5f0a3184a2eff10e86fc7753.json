@@ -1,0 +1,11 @@
+{
+  "id": "6b95640a5f0a3184a2eff10e86fc7753",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-20T21:49:29.000000+00:00",
+  "published_through": "2026-11-20T21:49:29.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://github.blog/changelog/2026-11-20-security-advisory-permissions-are-now-generally-available"
+}

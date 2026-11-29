@@ -1,0 +1,11 @@
+{
+  "id": "35d40016646dfd3441172d6204d0bd9b",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-16T06:00:00.000000+00:00",
+  "published_through": "2026-11-16T06:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/advancing-computer-use-for-healthcare-teams"
+}

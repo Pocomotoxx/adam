@@ -1,0 +1,11 @@
+{
+  "id": "ea8a0825fe3c4f5e03889b9f27b0a6bd",
+  "observed_at": "2026-11-29T09:59:11.010591+00:00",
+  "published_from": "2026-11-16T17:00:00.000000+00:00",
+  "published_through": "2026-11-16T17:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/expanding-chatgpt-for-academic-researchers"
+}
