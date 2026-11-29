@@ -1,6 +1,6 @@
 from html import escape
 
-from .core import TOPICS, atomic_text
+from .core import SELF_CHECK_QUESTIONS, TOPICS, atomic_text
 from .evaluation import current_evaluations, scorecard
 
 
@@ -20,8 +20,11 @@ def report(ledger):
     lines = ["# ADAM napló", ""]
     if checks:
         latest = checks[-1]
-        lines += ["## Ki vagyok én?", "", text(latest["answer"]), "",
-                  f"{latest['slot']} UTC · [Önellenőrzés](records/self-checks/{latest['id']}.json)", ""]
+        lines += ["## Napi önellenőrzés", ""]
+        for key, question in SELF_CHECK_QUESTIONS.items():
+            if key in latest:
+                lines += [f"### {question}", "", text(latest[key]), ""]
+        lines += [f"{latest['slot']} UTC · [Önellenőrzés](records/self-checks/{latest['id']}.json)", ""]
     datasets = sorted(ledger.records("datasets"), key=lambda item: (item["handle"], item["version"]))
     if datasets:
         lines += ["## Ellenőrzött Kaggle-adatkészletek", ""]

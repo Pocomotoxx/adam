@@ -7,7 +7,15 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.sax.saxutils import escape
 
-from adam.core import ROOT, Ledger, daily_slot, instant, read_json, timestamp
+from adam.core import (
+    ROOT,
+    SELF_CHECK_QUESTIONS,
+    Ledger,
+    daily_slot,
+    instant,
+    read_json,
+    timestamp,
+)
 from adam.evaluation import current_evaluations, scorecard
 from adam.feeds import govuk_publication, parse_feed, read_sources
 from adam.gitops import apply_delta, git, publish, snapshot
@@ -48,8 +56,13 @@ class FakeModel:
         if self.broken:
             raise ModelError("simulated_outage")
         if role == "self_check":
-            assert data["question"] == "Ki vagyok én?"
-            return {"answer": "Az ADAM vagyok. Evaneszcens próbajelentést adok."}
+            assert tuple(data["questions"].values()) == (
+                "Ki vagyok én?", "Miért ezt az eredményt kaptam meg?",
+                "Miben kell változnom, hogy holnap jobb legyek?",
+            )
+            return {"answer": "Az ADAM vagyok.",
+                    "result_explanation": "Az eredményt a hivatalos közlések alapján állapítottam meg.",
+                    "improvement": "A következő futásban ellenőrzöm a bizonyítékok dátumát."}
         if role == "analyst":
             return {"conclusion": "A fejlesztési tervek pontosabbá váltak.",
                     "uncertainty": "A tényleges megjelenés ideje bizonytalan.",
@@ -101,7 +114,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(forecast["probabilities"], {"3": 0.2, "5": 0.4, "10": 0.6, "20": 0.8})
         self.assertEqual(forecast["baseline"]["3"], 0.5)
         self.assertEqual(forecast["issued_at"], timestamp(START))
-        self.assertEqual(self.model.roles[:4], ["self_check", "analyst", "forecaster", "critic"])
+        self.assertEqual(self.model.roles[:4], ["analyst", "forecaster", "critic", "self_check"])
+        check = self.state.get("self-checks", "2030-01-01-model")
+        self.assertEqual(check["analysis_results"][0]["forecast_status"], "accepted")
+        self.assertEqual(check["analysis_results"][0]["evidence_count"], 1)
+        self.assertEqual(check["due_outcomes"], {"yes": 0, "no": 0, "unknown": 0, "unchecked": 0})
         observation, = self.state.records("observations")
         self.assertNotIn("title", observation)
         self.assertNotIn("excerpt", observation)
@@ -109,6 +126,7 @@ class PipelineTests(unittest.TestCase):
         unknown = current_evaluations(self.state)[(forecast_id, 3)]
         self.assertEqual(unknown["outcome"], "unknown")
         self.assertIsNone(unknown["brier"])
+        self.assertEqual(self.state.get("self-checks", "2030-01-04-model")["due_outcomes"]["unknown"], 1)
         self.decisions.append({
             "forecast_id": forecast_id, "horizon_days": 3, "outcome": "no",
             "evidence_urls": [f"{SITE}/archive"], "reason": "A teljes időszak archívumát átnéztük.",
@@ -129,7 +147,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(self.state.records("self-checks")), 6)
         self.assertEqual(len(self.state.records("forecasts")), 1)
         self.assertEqual(scorecard(self.state)[("technology", 20)]["scored"], 1)
-        self.assertIn("Ki vagyok én?", report(self.state))
+        output = report(self.state)
+        latest = self.state.get("self-checks", "2030-01-21-model")
+        for key, question in SELF_CHECK_QUESTIONS.items():
+            self.assertIn(f"### {question}", output)
+            self.assertIn(latest[key], output)
 
         evaluation_id = outcomes[(forecast_id, 20)]["id"]
         examples = [{"topic": "technology", "purpose": "holdout", "evaluation_id": evaluation_id,
@@ -150,7 +172,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(daily_slot(START - timedelta(seconds=1)), "2029-12-31")
         self.model.broken = True
         self.cycle(0)
-        self.assertEqual(self.state.records("self-checks")[0]["mode"], "fallback")
+        fallback, = self.state.records("self-checks")
+        self.assertEqual(fallback["mode"], "fallback")
+        self.assertTrue(all(fallback[key] for key in SELF_CHECK_QUESTIONS))
+        for question in SELF_CHECK_QUESTIONS.values():
+            self.assertIn(f"### {question}", report(self.state))
         self.assertFalse(self.state.records("forecasts"))
         self.model.broken = False
         self.pipeline.analyze(START + timedelta(hours=1))
@@ -159,6 +185,15 @@ class PipelineTests(unittest.TestCase):
         self.cycle(3)
         latest = self.state.get("self-checks", "2030-01-04-model")
         self.assertEqual(latest["missed_daily_slots"], 2)
+
+    def test_original_self_check_record_remains_readable(self):
+        self.state.put("self-checks", "2030-01-01-model", {
+            "slot": "2030-01-01", "mode": "model", "answer": "Korábbi önellenőrzés.",
+        })
+        output = report(self.state)
+        self.assertIn("### Ki vagyok én?", output)
+        self.assertIn("Korábbi önellenőrzés.", output)
+        self.assertNotIn("### Miért ezt az eredményt kaptam meg?", output)
 
     def test_rejects_future_or_unapproved_manual_resolution(self):
         self.cycle(0)
@@ -231,7 +266,7 @@ class FeedTests(unittest.TestCase):
 
             def read(self, size):
                 return json.dumps({"status": "completed", "output": [
-                    {"type": "message", "content": [{"type": "output_text", "text": '{"answer":42}'}]}
+                    {"type": "message", "content": [{"type": "output_text", "text": '{"answer":"Hiányos válasz."}'}]}
                 ]}).encode()
 
         with patch("adam.model.build_opener") as opener:
@@ -240,6 +275,8 @@ class FeedTests(unittest.TestCase):
                 ModelClient(settings, PROMPTS, api_key="test", runtime=False).call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["text"]["format"]["name"], "self_check")
+            self.assertEqual(json.loads(request.data)["text"]["format"]["schema"]["required"],
+                             list(SELF_CHECK_QUESTIONS))
 
 
 class GitPublicationTests(unittest.TestCase):

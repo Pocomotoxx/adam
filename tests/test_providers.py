@@ -9,6 +9,7 @@ from adam.model import ModelClient, ModelError
 SETTINGS = {"provider": "openai", "model": "known-openai", "max_calls": 2,
             "max_input_bytes": 1000, "max_output_tokens": 15}
 PROMPTS = {"self_check": "Válaszolj."}
+ANSWERS = {"answer": "valid", "result_explanation": "verified", "improvement": "retry"}
 
 
 class Response:
@@ -25,7 +26,9 @@ class Response:
         return json.dumps(self.payload).encode()
 
 
-def completion(content='{"answer":"valid"}', reason="stop", **fields):
+def completion(content=None, reason="stop", **fields):
+    if content is None:
+        content = json.dumps(ANSWERS)
     return Response({"choices": [{"finish_reason": reason, "message": {"content": content, **fields}}]})
 
 
@@ -44,7 +47,7 @@ class ProvidersTests(unittest.TestCase):
                   patch("adam.model.build_opener") as opener):
                 opener.return_value.open.return_value = completion()
                 client = ModelClient(SETTINGS, PROMPTS)
-                self.assertEqual(client.call("self_check", {"evidence": 1}), {"answer": "valid"})
+                self.assertEqual(client.call("self_check", {"evidence": 1}), ANSWERS)
                 request = opener.return_value.open.call_args.args[0]
                 self.assertEqual(request.full_url, endpoint)
                 self.assertEqual(request.get_header("Authorization"), "Bearer selected")

@@ -25,7 +25,13 @@ A [GitHub Actions](.github/workflows/adam.yml) minden óra 23. percében ellenő
 | Kritikus | Külön modellhívásban ellenőrzi, hogy a jelölt jövőbeli, egyértelmű és forrással ellenőrizhető esemény-e. |
 | Értékelő | Programszabályokkal ellenőrzi a határidőket és az elfogadható bizonyítékot, majd kiszámítja a pontszámot. |
 | Hibaanalizáló | A már ellenőrzött kimenetek alapján naplózza a megfigyelt hibát, a lehetséges okot és a kipróbálható javítást. |
-| Önellenőrző | Minden napi ablakban megválaszolja a **„Ki vagyok én?”** kérdést a küldetés, a szerepkörök, a források állapota és a rendelkezésre álló értékelések alapján. Modellhiba esetén a program a futási adatokból ír állapotjelentést, és később újrapróbálja a modellválaszt. |
+| Önellenőrző | Naponta összefoglalja a küldetését, megmagyarázza az eredményt, és a futási adatok alapján mérhető javítást javasol. Modellhiba esetén a program a naplózott adatokból tölti ki mindhárom választ, és később újrapróbálja a modellválaszt. |
+
+A napi elemzés és kiértékelés után az ADAM külön naplózza a három választ.
+
+1. **Ki vagyok én?**
+2. **Miért ezt az eredményt kaptam meg?**
+3. **Miben kell változnom, hogy holnap jobb legyek?**
 
 ## Mit használ?
 

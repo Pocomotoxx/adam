@@ -8,7 +8,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
-from .core import HORIZONS, stable_json
+from .core import HORIZONS, SELF_CHECK_QUESTIONS, stable_json
 
 TEXT = {"type": "string"}
 BOOLEAN = {"type": "boolean"}
@@ -47,7 +47,7 @@ SCHEMAS = {
     ),
     "critic": fields(accept=BOOLEAN, reason=TEXT),
     "reviewer": fields(finding=TEXT, possible_cause=TEXT, suggestion=TEXT, evaluation_ids=IDS),
-    "self_check": fields(answer=TEXT),
+    "self_check": fields(**dict.fromkeys(SELF_CHECK_QUESTIONS, TEXT)),
     "benchmark": fields(abstain=BOOLEAN, probabilities=PROBABILITIES),
     "benchmark_candidate": REPLAY_CANDIDATE,
     "benchmark_alternative": REPLAY_CANDIDATE,

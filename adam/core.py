@@ -17,6 +17,11 @@ TOPICS = {
 }
 ROLES = ("Forrásfigyelő", "Témaszakértők", "Előrejelző", "Kritikus",
          "Értékelő", "Hibaanalizáló", "Önellenőrző")
+SELF_CHECK_QUESTIONS = {
+    "answer": "Ki vagyok én?",
+    "result_explanation": "Miért ezt az eredményt kaptam meg?",
+    "improvement": "Miben kell változnom, hogy holnap jobb legyek?",
+}
 RECORD_TYPES = {
     "collections", "observations", "analyses", "forecasts", "evaluations",
     "reviews", "self-checks", "matches", "datasets", "dataset-errors", "ai-baselines", "lm-evaluations",

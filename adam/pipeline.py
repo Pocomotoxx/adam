@@ -1,6 +1,16 @@
+from collections import Counter
 from datetime import date, timedelta
 
-from .core import HORIZONS, ROLES, TOPICS, daily_slot, identifier, instant, timestamp
+from .core import (
+    HORIZONS,
+    ROLES,
+    SELF_CHECK_QUESTIONS,
+    TOPICS,
+    daily_slot,
+    identifier,
+    instant,
+    timestamp,
+)
 from .datasets import collect_datasets, context_for_topic
 from .epoch import baseline_context, publish_baseline
 from .evaluation import (
@@ -89,7 +99,7 @@ class Pipeline:
         past_slots = sorted({item["slot"] for item in self.ledger.records("self-checks")
                              if item["slot"] < slot})
         collection = self.ledger.get("collections", slot)
-        evaluated = current_evaluations(self.ledger)
+        evaluated = current_evaluations(self.ledger, now)
         forecasts = self.ledger.records("forecasts")
         measured = [item for item in self.ledger.records("lm-evaluations") if
                     item["backend"] == self.model.provider and item["model"] == self.model.name
@@ -98,17 +108,29 @@ class Pipeline:
         latest_measurement = max(measured, key=lambda item: item["started_at"], default=None)
         due = [(item["id"], day) for item in forecasts for day in HORIZONS
                if instant(item["deadlines"][str(day)]) <= now]
-        scoreable = sum(evaluated.get(key, {}).get("outcome") in {"yes", "no"} for key in due)
+        outcomes = Counter(evaluated.get(key, {}).get("outcome", "unchecked") for key in due)
+        forecast_ids = {item["id"] for item in forecasts}
+        analyses = [item for topic in TOPICS
+                    if (item := self.ledger.get("analyses", f"{slot}-{topic}"))
+                    and instant(item["analyzed_at"]) <= now]
         state = {
-            "question": "Ki vagyok én?",
+            "question": SELF_CHECK_QUESTIONS["answer"],
+            "questions": SELF_CHECK_QUESTIONS,
             "mission": self.settings["mission"],
             "roles": ROLES,
             "settings_version": self.settings["version"],
             "prompt_version": self.prompts["version"],
             "model": self.model.name, "model_provider": self.model.provider,
             "source_status": status or (collection["source_status"] if collection else {}),
-            "due_without_verdict": len(due) - scoreable,
-            "overdue_unchecked": sum(key not in evaluated for key in due),
+            "due_without_verdict": len(due) - outcomes["yes"] - outcomes["no"],
+            "overdue_unchecked": outcomes["unchecked"],
+            "due_outcomes": {key: outcomes[key] for key in ("yes", "no", "unknown", "unchecked")},
+            "analysis_results": [{
+                "analysis_id": item["id"], "topic": TOPICS[item["topic"]],
+                "forecast_status": "accepted" if item["forecast_status"] in forecast_ids else item["forecast_status"],
+                "evidence_count": len(item["evidence_ids"]),
+                "conclusion": item["conclusion"][:240], "uncertainty": item["uncertainty"][:240],
+            } for item in analyses],
             "validated_kaggle_datasets": sum(
                 self.ledger.get("datasets", identifier(spec)) is not None for spec in self.datasets
             ),
@@ -117,26 +139,41 @@ class Pipeline:
                                      for key in ("model", "exact_match", "samples", "started_at")}
             if latest_measurement else None,
             "recent_errors": [item["finding"] for item in sorted(
-                self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
+                (item for item in self.ledger.records("reviews") if instant(item["created_at"]) <= now),
+                key=lambda item: item["created_at"], reverse=True,
             )[:3]],
             "missed_daily_slots": max(0, (date.fromisoformat(slot) -
                                           date.fromisoformat(past_slots[-1])).days - 1) if past_slots else 0,
         }
         try:
-            answer = public_text(self.model.call("self_check", state)["answer"], 1300)
+            result = self.model.call("self_check", state)
+            answers = {key: public_text(result[key], 1300) for key in SELF_CHECK_QUESTIONS}
             mode, error = "model", None
         except (ValueError, ModelError) as failure:
             mode, error = "fallback", str(failure)
             unavailable = sum(item["state"] == "error" for item in state["source_status"].values())
-            answer = (f"Az ADAM vagyok. {state['mission']} "
-                      f"Szabályverzióm {state['settings_version']}, promptverzióm {state['prompt_version']}. "
-                      f"{unavailable} forrásnál van hiba, {state['due_without_verdict']} esedékes "
-                      "értékeléshez hiányzik igazolt kimenet. Modellválasz pótlásra vár.")
+            improvement = "A következő önellenőrzésnél újrapróbálom a modellt, és ellenőrzöm mindhárom válasz meglétét."
+            if unavailable:
+                improvement = ("A következő futásnál újraellenőrzöm a hibás forrásokat. "
+                               f"A javulás jele, ha a hibás források száma {unavailable} alá csökken.")
+            elif state["due_without_verdict"]:
+                improvement = ("A következő futásnál a még vizsgálható esetekhez hivatalos bizonyítékot keresek. "
+                               "Ellenőrzöm, hogy nőtt-e az igazolt kimenetek száma.")
+            answers = {
+                "answer": (f"Az ADAM vagyok. {state['mission']} "
+                           f"Szabályverzióm {state['settings_version']}, promptverzióm {state['prompt_version']}."),
+                "result_explanation": (
+                    f"A naplóban {len(analyses)} mai téma állapota szerepel. "
+                    f"{unavailable} forrás jelzett hibát, és {state['due_without_verdict']} esedékes "
+                    "értékeléshez hiányzik igazolt kimenet. Az önellenőrzéshez a naplózott állapotot használom."
+                ),
+                "improvement": improvement,
+            }
         key = f"{slot}-{mode}"
         if not self.ledger.get("self-checks", key):
             self.ledger.put("self-checks", key, {
                 **state, "roles": list(ROLES), "slot": slot, "completed_at": timestamp(now),
-                "mode": mode, "answer": answer, "model_issue": error,
+                "mode": mode, **answers, "model_issue": error,
             })
 
     def analyze(self, now):
@@ -150,11 +187,13 @@ class Pipeline:
         entries, status = read_sources(self.sources.values(), now, self.loader) if feeds_needed else ({}, {})
         entries = {key: entry for key, entry in entries.items() if self.ledger.get("observations", key)}
         self.evaluate(now, entries, status)
-        self.self_check(now, status)
         self.review_scores(now)
-        for pending in sorted(recent_slots, reverse=True):
-            for topic in TOPICS:
-                self.analyze_topic(pending, topic, now, entries, status)
+        for pending in sorted({slot, *recent_slots}, reverse=True):
+            if pending in recent_slots:
+                for topic in TOPICS:
+                    self.analyze_topic(pending, topic, now, entries, status)
+            if pending == slot:
+                self.self_check(now, status)
 
     def analyze_topic(self, slot, topic, now, entries, status):
         key = f"{slot}-{topic}"

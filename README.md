@@ -6,9 +6,11 @@ Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t,
 
 1. A `main` ágon legyen elérhető [az ADAM workflow](.github/workflows/adam.yml).
 2. A **Settings → Secrets and variables → Actions** részen állítsd be a szolgáltatót és a hozzá tartozó repótitkot az alábbi táblázat szerint.
-3. Az **Actions → ADAM → Run workflow** kézi indítással ellenőrizd a négy jobot. Az első sikeres publikáció létrehozza a `ledger` ágat. A naplóban a naprakész kiértékelés és a **Ki vagyok én?** válasz a generált README-ben olvasható.
+3. Az **Actions → ADAM → Run workflow** kézi indítással ellenőrizd a négy jobot. Az első sikeres publikáció létrehozza a `ledger` ágat. A naprakész kiértékelés és a három önellenőrzési válasz a napló generált README-jében olvasható.
 
 Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi ciklus UTC szerint 06:23-kor esedékes. Az ADAM külön commitban menti a megfigyeléseket, majd a napló új állapotából elemzi őket. Egy kihagyott futást a következő indítás pótolhat, és az önellenőrzés naplózza a kihagyott napokat. A GitHub ütemezése késhet vagy kimaradhat. Modellhiba esetén az önellenőrzés a futási adatokból készül, és a következő indítás újrapróbálja a modellválaszt. [A GitHub ütemezési feltételei](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+A napi önellenőrzés a **Ki vagyok én?**, **Miért ezt az eredményt kaptam meg?** és **Miben kell változnom, hogy holnap jobb legyek?** kérdésekre válaszol. Az eredmény magyarázatához felhasználja a napi elemzéseket, a források állapotát és az előrejelzések igazolt kimeneteit. A továbblépést mérhető javaslatként rögzíti.
 
 ### Modell-API az ütemezett futáshoz
 
