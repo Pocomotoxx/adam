@@ -24,7 +24,7 @@ Még nincs közös, élő A–B nap.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-11-29T22:25:43.767870+00:00 (ok), sorok: 10570, dátum nélküli régi sor: 653, érvénytelen: 0
+- Utolsó letöltés: 2026-11-29T22:25:50.608929+00:00 (ok), sorok: 10570, dátum nélküli régi sor: 653, érvénytelen: 0
 - Két napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-11-29T22:25:43.767870+00:00
+Készült: 2026-11-29T22:25:50.608929+00:00
