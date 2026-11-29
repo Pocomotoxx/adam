@@ -118,6 +118,24 @@ A javaslat az ADAM saját ellenőrzésén átmegy, mielőtt PR lesz belőle: a p
 python -m adam propose-examples --state PATH_TO_LEDGER --examples-output examples.proposed.json
 ```
 
+## Időjárás-tesztpad (kísérleti)
+
+A hírekből készült előrejelzések lassan záródnak le, ezért az ADAM tanulási köre (előrejelzés, lezárás, pontozás, tanulság) hónapokig keveset mér. Az időjárás-tesztpad ezt gyorsítja: Budapestre minden nap 16 kérdést állít össze, amelyek automatikusan, adatból záródnak le, modellhívás és emberi döntés nélkül. Ez az első szakasz csak a determinisztikus alapot építi, a nyelvi modell később jöhet be.
+
+- **Kérdések:** a napi maximumhőmérséklet három küszöböt (a klimatológia 25., 50. és 75. percentilise) lépi-e át, és lesz-e legalább 1 mm csapadék, 3, 5, 10 és 20 napra előre.
+- **Klimatológia:** az 1991–2020-as ERA5 napi adatból, a céldátum körüli ±7 napos ablakból számolt küszöb és alapérték.
+- **Numerikus előrejelzés:** az ECMWF IFS 0,25° kimenete az Open-Meteo-n keresztül, 15 napig. A hőmérséklethez normális eloszlású hibát feltételez, amelynek szórása az első 20 lezárt esetig kezdeti becslés (3 napra 1,8 °C, 5 napra 2,4 °C, 10 napra 3,6 °C), utána a legutóbbi 60 nap négyzetes középhibája. A csapadék valószínűsége kalibrálatlan kezdeti becslés, éppen ezt méri a tesztpad. A 20 napos kérdéshez nincs előrejelzés, ott csak a klimatológia szerepel.
+- **Lezárás:** az Open-Meteo archívum ERA5 napi értéke, amely kb. öt nappal késik, ezért egy kérdés a céldátum után 5 nappal zárható le.
+- **Pontozás:** Brier-pontszám a klimatológiára és az előrejelzésre, valamint a javulás a klimatológiához képest.
+
+A rekordok külön `lab` ágon vannak, nem a `ledger` ágon, és az ADAM többi része nem olvassa őket. A modul csak szabványos Python-könyvtárat használ. Az [ADAM Weather Lab workflow](.github/workflows/weather-lab.yml) kézzel mindig indítható. Az ütemezett napi futás addig ki van kapcsolva, amíg az `ADAM_WEATHER_LAB` repóváltozó értéke nem `true`. Az adatforrás ingyenes, nem kereskedelmi használatra szól, és a rekordok megőrzik a válaszok ellenőrzőösszegét. Helyi próbához:
+
+```text
+python -m adam.weather run --state .adam-lab
+```
+
+Időjárási adatok: [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), nem kereskedelmi használat). ERA5 újraelemzés, Copernicus Climate Change Service információ felhasználásával. Kísérleti adat, nem időjárás-előrejelzési szolgáltatás.
+
 ## Heti megfigyelő riport
 
 Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.
