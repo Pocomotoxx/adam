@@ -167,6 +167,18 @@ def summarize(state, runs, failure_text, now, days, minimum_cases):
         summary["shadow"] = signals.summarize(signals.walk_forward(forecasts, evaluations))
     except (KeyError, TypeError, ValueError):
         summary["shadow"] = None
+    checked = [item for item in recent + [row for row in forecasts if instant(row["issued_at"]) >= start]
+               if isinstance(item.get("claim_check"), dict)]
+    flagged = [item for item in checked if item["claim_check"].get("unsupported_count")
+               or item["claim_check"].get("unknown_ids")]
+    summary["claims"] = {
+        "records": len(checked), "flagged": len(flagged),
+        "unsupported": sum(item["claim_check"].get("unsupported_count", 0) for item in checked),
+        "unknown_ids": sum(item["claim_check"].get("unknown_ids", 0) for item in checked),
+        "tokens": dict(Counter(token for item in flagged
+                               for token in item["claim_check"].get("unsupported", [])).most_common(8)),
+        "by_model": dict(Counter(f"{item.get('model_provider')}/{item.get('model')}" for item in flagged)),
+    }
     summary["flags"] = flags(summary)
     return summary
 
@@ -202,6 +214,10 @@ def flags(summary):
         elif high < 0:
             found.append("A modell Brier-pontszáma szignifikánsan jobb a determinisztikus referenciánál "
                          f"(különbség {shadow['model_minus_reference']}, 95%: {low}…{high}).")
+    claims = summary.get("claims") or {}
+    if claims.get("records", 0) >= 10 and claims["flagged"] / claims["records"] > 0.2:
+        found.append(f"A számellenőrző a szövegek {claims['flagged']}/{claims['records']} részénél talált "
+                     "a bemenetben nem szereplő számot vagy azonosítót.")
     minimum = summary["outlook"]["minimum_cases"]
     if max(summary["outlook"]["best_scored"].values(), default=0) < minimum:
         found.append(f"Egyetlen téma-időtáv csoport sem érte el a tanuláshoz szükséges {minimum} pontozott esetet.")
@@ -278,6 +294,22 @@ def render(summary):
         lines += ["", "| Modell valószínűsége | Eset | Átlagos becslés | Tényleges arány |", "| --- | --- | --- | --- |"]
         lines += [f"| {row['range']} | {row['n']} | {row['predicted'] if row['predicted'] is not None else '–'} "
                   f"| {row['observed'] if row['observed'] is not None else '–'} |" for row in shadow["reliability"]]
+
+    claims = summary.get("claims")
+    if claims and claims["records"]:
+        lines += ["", "## Számellenőrző (jelez, nem utasít el)", "",
+                  "A modell szövegében szereplő jelentős számokat, dátumokat és azonosítókat veti össze a modellnek "
+                  "átadott bemenettel. A származtatott értékek (összeg, különbség) nem ismerhetők fel, ezért "
+                  "találat nem jelent feltétlenül hibát.", "",
+                  f"- Ellenőrzött szöveg: {claims['records']}, találattal: {claims['flagged']} "
+                  f"({percent(claims['flagged'], claims['records'])})",
+                  f"- Nem támogatott szám vagy dátum: {claims['unsupported']}, ismeretlen azonosító: {claims['unknown_ids']}"]
+        if claims["tokens"]:
+            lines.append("- Leggyakoribb nem támogatott értékek: " + ", ".join(
+                f"`{token}` ({count})" for token, count in claims["tokens"].items()))
+        if claims["by_model"]:
+            lines.append("- Találatok modellenként: " + ", ".join(
+                f"`{name}` ({count})" for name, count in claims["by_model"].items()))
 
     lines += ["", "## Források", "", "| Forrás | Megfigyelés | Legújabb közlés | Napja | Hibás napok |", "| --- | --- | --- | --- | --- |"]
     for item in summary["sources"]:

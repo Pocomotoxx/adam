@@ -7,6 +7,7 @@
   "max_input_bytes": 30000,
   "max_output_tokens": 2000,
   "minimum_examples": 30,
+  "claim_check": "flag",
   "sources": [
     {"id": "github", "topic": "technology", "url": "https://github.blog/changelog/feed/", "hosts": ["github.blog"], "markers": ["public preview", "generally available", "release candidate", "released"], "timezone": "UTC"},
     {"id": "openai", "topic": "ai", "url": "https://openai.com/news/rss.xml", "hosts": ["openai.com", "www.openai.com"], "markers": ["introducing", "available", "release", "launch"], "timezone": "America/Los_Angeles"},

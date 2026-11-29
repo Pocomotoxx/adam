@@ -11,6 +11,7 @@ from .evaluation import (
     normalize,
     title_matches,
 )
+from .claims import check as check_claims
 from .feeds import fetch, govuk_publication, public_observation, read_sources
 from .learning import verified_cases
 from .mind import MindError, run_mind
@@ -206,6 +207,7 @@ class Pipeline:
             references = evidence_ids(analysis["evidence_ids"], allowed)
             conclusion = public_text(analysis["conclusion"])
             uncertainty = public_text(analysis["uncertainty"])
+            claim_check = self.claim_check([conclusion, uncertainty], context, allowed)
             forecast_status = "historical_only"
             if new_entries:
                 result = self.model.call("forecaster", {
@@ -213,16 +215,27 @@ class Pipeline:
                     "sources": [{"id": source["id"], "markers": source["markers"]} for source in topic_sources],
                     "verified_examples": self.examples(topic),
                 })
-                forecast_status = self.issue_forecast(result, topic, now, entries, recent_ids, data, key)
+                forecast_status = self.issue_forecast(
+                    result, topic, now, entries, recent_ids, data, key,
+                    claim_context={**context, "analysis": analysis})
         except (ValueError, ModelError) as failure:
             print(f"Analysis pending for {key}: {failure}")
             return
         self.ledger.put("analyses", key, {
             **record, "conclusion": conclusion, "uncertainty": uncertainty, "evidence_ids": references,
-            "forecast_status": forecast_status, "dataset_ids": list(data),
+            "forecast_status": forecast_status, "dataset_ids": list(data), "claim_check": claim_check,
         })
 
-    def issue_forecast(self, result, topic, now, entries, recent_ids, data, analysis_id):
+    def claim_check(self, texts, context, known_ids):
+        """Deterministic number and identifier check. It reports by default and only
+        rejects the text when settings["claim_check"] is "reject"."""
+        result = check_claims(texts, context, known_ids)
+        if self.settings.get("claim_check") == "reject" and (result["unsupported_count"] or result["unknown_ids"]):
+            raise ValueError(f"Unsupported claims in model text ({result['unsupported_count']} numbers, "
+                             f"{result['unknown_ids']} identifiers)")
+        return result
+
+    def issue_forecast(self, result, topic, now, entries, recent_ids, data, analysis_id, claim_context=None):
         if result["abstain"]:
             return "abstained"
         source = self.sources.get(result["source_id"])
@@ -243,6 +256,8 @@ class Pipeline:
             return "missing_feed_evidence"
         rationale = public_text(result["rationale"])
         counterargument = public_text(result["counterargument"])
+        claim_check = (self.claim_check([rationale, counterargument], claim_context, recent_ids | data.keys())
+                       if claim_context is not None else None)
         likelihoods = probabilities(result["probabilities"])
         verdict = self.model.call("critic", {
             "event": event, "probabilities": likelihoods, "rationale": rationale,
@@ -259,6 +274,7 @@ class Pipeline:
             "probabilities": likelihoods, "baseline": {
                 str(day): baseline(topic, day, self.ledger, issued) for day in HORIZONS},
             "evidence_ids": refs, "rationale": rationale, "counterargument": counterargument,
+            **({"claim_check": claim_check} if claim_check is not None else {}),
             "critic": public_text(verdict["reason"]), "model": self.model.name,
             "model_provider": self.model.provider,
             "prompt_version": self.prompts["version"], "settings_version": self.settings["version"],

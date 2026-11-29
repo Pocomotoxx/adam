@@ -117,6 +117,7 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(model.roles, ["analyst"])
             self.assertEqual(ledger.records("forecasts"), [])
             self.assertEqual(ledger.records("analyses")[0]["forecast_status"], "historical_only")
+            self.assertEqual(ledger.records("analyses")[0]["claim_check"]["unsupported"], [])
 
 
 if __name__ == "__main__":
