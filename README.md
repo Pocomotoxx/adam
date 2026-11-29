@@ -136,6 +136,24 @@ python -m adam.weather run --state .adam-lab
 
 Időjárási adatok: [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), nem kereskedelmi használat). ERA5 újraelemzés, Copernicus Climate Change Service információ felhasználásával. Kísérleti adat, nem időjárás-előrejelzési szolgáltatás.
 
+## Kenó-labor (negatív kontroll)
+
+A Kenó szabályos, független húzás, ezért minden szám kihúzási valószínűsége pontosan 25%. A kísérlet célja nem a találat, hanem annak mérése, hogy az ADAM megtanul-e kevesebb bizonyíték nélküli eltérést vállalni a 25%-tól, ha a korábbi hibáit visszacsatoljuk. Azonos vagy gyengébb eredmény is teljes értékű kísérleti eredmény. A labor nem fogad, nem ajánl számokat, és nem kapcsolódik a hírek 3/5/10/20 napos szabályaihoz.
+
+- **Forrás:** a [Szerencsejáték Zrt. Kenó-archívuma](https://bet.szerencsejatek.hu/cmsfiles/keno.html), HTML-táblázatként, fejléc alapján azonosítva. Az élő azonosító `keno:YYYY-MM-DD` a hivatalos húzásdátumból. Egy sor érvényes, ha pontosan húsz különböző, 1 és 80 közötti egész szám áll benne. Dátum nélküli régi sorokat az importjelentés összesít, a visszajátszás kihagyja. Azonos dátum eltérő számsorral adathiba, a nap függőben marad. Ha egy ismert nap számsora később változik, hivatkozott eredményrevízió és új, aktív értékelés keletkezik, a régi megmarad.
+- **Időzítés:** a becslést az előző magyar naptári napon adja ki a program (09:17 UTC), a következő esti húzásra. Élőnek csak az a becslés számít, amelynek publikálását a következő rekord (a sikeres push utáni UTC visszaigazolás) a céldátum magyar éjfélig igazolja. Későn indult futás nem adhat vissza dátumozott becslést, az ilyen nap `kihagyott`.
+- **Változatok:** a `reference` mind a 80 számra 25%-ot ad, API nélkül (Brier-pontja minden szabályos húzáson pontosan 0,1875). Az **A** változat ugyanazt a szabályleírást és az utolsó legfeljebb 30 dátumozott húzás gyakoriságait kapja. A **B** változat pontosan ugyanezt, plusz a korábban lezárt saját élő eseteiből kóddal készült rövid összegzést (esetszám, átlagos Brier-különbség a referenciától, átlagos négyzetes eltérés a 25%-tól). A modell súlyai nem változnak. Az A/B külön kapcsolóval kapcsolható be, naponta változatonként egy kérés. A kérést a program tartósan lefoglalja a hívás előtt, és bizonytalan kimenetnél hiányt rögzít, nem küld újra.
+- **Válaszformátum:** 80 egész szám bázispontban (0–10 000), az 1–80 sorrendben, az összeg pontosan 200 000. Hibás válaszra `invalid` jár, a referencia soha nem lép a helyébe.
+- **Pontozás:** egy napi Brier-pont a 80 darab (p − eseményérték)² átlaga. A másik mérőszám a 80 darab (p − 0,25)² átlaga, vagyis a vállalt eltérés. A tíz legmagasabbra rangsorolt szám találatszáma szemléltető adat, a választás kiadáskor rögzített. Az A–B különbség azonos napok párosított pontjaiból számolódik, 30 közös nap alatt működési próba.
+- **Hely és kapcsolók:** a rekordok a `keno-lab` ágon vannak. Az [ADAM Keno Lab workflow](.github/workflows/keno-lab.yml) kézzel mindig indítható. Az ütemezett futások (09:17 és 23:37 UTC) addig ki vannak kapcsolva, amíg az `ADAM_KENO_LAB` repóváltozó `true`. A modellváltozatokhoz az `ADAM_KENO_AB` változót kell `true`-ra állítani, a szolgáltató a hírekével azonos (`ADAM_PROVIDER`, `ADAM_MODEL`). Modell-, prompt- vagy protokollváltáskor új mérési sorozat indul. Egyszerre egy író futhat, és a publikálás soha nem kényszerít felülírást.
+
+```text
+python -m adam.keno replay --html PATH --state DIR   # történeti visszajátszás, nem ír rekordot
+python -m adam.keno run --state DIR --mode issue      # a holnapi becslések kiadása
+python -m adam.keno run --state DIR --mode check      # import, lezárás, pontozás
+python -m adam.keno report --state DIR
+```
+
 ## Heti megfigyelő riport
 
 Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.

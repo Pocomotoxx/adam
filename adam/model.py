@@ -69,6 +69,9 @@ SCHEMAS = {
     "self_check": fields(answer=TEXT),
     "benchmark": fields(abstain=BOOLEAN, probabilities=PROBABILITIES),
     "harness_evidence": fields(answer={"type": "string", "enum": ["A", "B", "C"]}),
+    # Keno lab: 80 probabilities in basis points, number 1 first. The sum of 200000 is checked by the caller.
+    "keno": fields(probabilities_bp={"type": "array", "minItems": 80, "maxItems": 80,
+                                     "items": {"type": "integer", "minimum": 0, "maximum": 10000}}),
 }
 
 POLICY = (
@@ -186,6 +189,8 @@ class ModelClient:
         self.api_key = api_key if api_key is not None else os.environ.get(self.key_name)
         self.calls = 0
         self.paused_reason = None
+        self.response_received = False  # a JSON body arrived on the last call, valid or not
+        self.last_usage = None
 
     @property
     def ready(self):
@@ -219,9 +224,13 @@ class ModelClient:
                      **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})},
         )
         self.calls += 1
+        self.response_received = False
+        self.last_usage = None
         try:
             with build_opener(NoModelRedirects()).open(request, timeout=25) as response:
                 result = json.loads(response.read(1_000_001))
+            self.response_received = True
+            self.last_usage = result.get("usage") if isinstance(result, dict) and isinstance(result.get("usage"), dict) else None
             value = restore_ids(json.loads(self.output_text(result), parse_constant=reject_constant), mapping)
             Draft202012Validator(schema).validate(value)
         except HTTPError as error:
