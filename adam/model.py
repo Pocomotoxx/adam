@@ -3,6 +3,7 @@ import os
 import re
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from jsonschema import Draft202012Validator
@@ -17,14 +18,21 @@ UNSAFE_TEXT = re.compile(
     r"https?://|<[^>]*>|(?:sk-|gsk_|nvapi-)[a-zA-Z0-9_-]{12,}|gh[pousr]_[a-zA-Z0-9_]{12,}",
     re.IGNORECASE,
 )
+# Every provider speaks the same chat-completions wire format, so any compatible
+# service can be used. Entries: endpoint, API-key variable, default output format,
+# default model. The "custom" provider takes its endpoint from ADAM_BASE_URL (or the
+# "base_url" setting) and works with any compatible server, hosted or local.
 PROVIDERS = {
-    "openai": ("https://api.openai.com/v1/responses", "OPENAI_API_KEY", "json_schema", None),
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY",
              "json_schema", "openai/gpt-oss-20b"),
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
                    "json_schema", "openai/gpt-oss-20b"),
     "nvidia-nim": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY", "prompt", None),
+    "custom": (None, "ADAM_API_KEY", "prompt", None),
 }
+DEFAULT_PROVIDER = "groq"
+OUTPUT_FORMATS = {"json_schema", "json_object", "prompt"}
+LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/+-]{0,199}")
 
 
@@ -80,15 +88,30 @@ def probabilities(result):
     return {str(day): round(value, 6) for day, value in zip(HORIZONS, raw, strict=True)}
 
 
+def chat_endpoint(base_url):
+    parts = urlsplit(base_url or "")
+    try:
+        host, port = parts.hostname, parts.port
+    except ValueError:
+        host = port = None
+    secure = parts.scheme == "https" or (parts.scheme == "http" and host in LOOPBACK)
+    if not secure or not host or parts.username or parts.password or parts.query or parts.fragment:
+        raise ModelError("Set ADAM_BASE_URL to an https URL (http only for localhost)")
+    path = parts.path.rstrip("/")
+    if not path.endswith("/chat/completions"):
+        path += "/chat/completions"
+    return parts._replace(path=path).geturl()
+
+
 class ModelClient:
     def __init__(self, settings, prompts, api_key=None, *, provider=None, model=None,
                  output_format=None, runtime=True):
-        base_provider = settings.get("provider", "openai")
+        base_provider = settings.get("provider", DEFAULT_PROVIDER)
         runtime_provider = (os.environ.get("ADAM_PROVIDER") or base_provider) if runtime else base_provider
         self.provider = provider or runtime_provider
         if self.provider not in PROVIDERS:
-            raise ModelError("ADAM_PROVIDER must be openai, groq, openrouter, or nvidia-nim")
-        self.endpoint, self.key_name, default_format, default_model = PROVIDERS[self.provider]
+            raise ModelError(f"ADAM_PROVIDER must be one of: {', '.join(PROVIDERS)}")
+        endpoint, self.key_name, default_format, default_model = PROVIDERS[self.provider]
         same_route = runtime and self.provider == runtime_provider
         configured_model = settings.get("model") if self.provider == base_provider else default_model
         configured_format = settings.get("output_format") if self.provider == base_provider else None
@@ -97,17 +120,27 @@ class ModelClient:
                               or configured_format or default_format)
         if not self.name or not MODEL_ID.fullmatch(self.name) or "://" in self.name:
             raise ModelError(f"Set a valid ADAM_MODEL for {self.provider}")
-        formats = {"json_schema"} if self.provider == "openai" else {"json_schema", "json_object", "prompt"}
-        if self.output_format not in formats:
+        if self.output_format not in OUTPUT_FORMATS:
             raise ModelError(f"Unsupported ADAM_OUTPUT_FORMAT for {self.provider}")
+        self.custom = endpoint is None
+        if self.custom:
+            base_url = (os.environ.get("ADAM_BASE_URL") if runtime else None) or (
+                settings.get("base_url") if self.provider == base_provider else None)
+            endpoint = chat_endpoint(base_url)
+        self.endpoint = endpoint
         self.settings = settings
         self.prompts = prompts
         self.api_key = api_key if api_key is not None else os.environ.get(self.key_name)
         self.calls = 0
         self.paused_reason = None
 
+    @property
+    def ready(self):
+        # Local servers behind a custom endpoint may not need a key.
+        return bool(self.api_key) or self.custom
+
     def call(self, role, data):
-        if not self.api_key:
+        if not self.ready:
             raise ModelError("missing_api_key")
         if self.paused_reason:
             raise ModelError(self.paused_reason)
@@ -128,7 +161,8 @@ class ModelClient:
         request = Request(
             self.endpoint,
             data=stable_json(parameters).encode("utf-8"),
-            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+            headers={"Content-Type": "application/json",
+                     **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})},
         )
         self.calls += 1
         try:
@@ -148,11 +182,6 @@ class ModelClient:
     def parameters(self, role, instructions, payload, schema):
         schema_format = {"name": role, "strict": True, "schema": schema}
         limit = self.settings["max_output_tokens"]
-        if self.provider == "openai":
-            return {
-                "model": self.name, "instructions": instructions, "input": payload, "store": False,
-                "max_output_tokens": limit, "text": {"format": {"type": "json_schema", **schema_format}},
-            }
         if self.output_format != "json_schema":
             instructions += "\nKizárólag a megadott sémának megfelelő JSON objektumot adj vissza.\n"
             instructions += stable_json(schema)
@@ -170,21 +199,13 @@ class ModelClient:
         return result
 
     def output_text(self, result):
-        if self.provider != "openai":
-            choices = result["choices"]
-            if len(choices) != 1 or choices[0]["finish_reason"] != "stop":
-                raise ModelError("incomplete_response")
-            message = choices[0]["message"]
-            if message.get("refusal") or not message.get("content"):
-                raise ModelError("missing_structured_output")
-            return message["content"]
-        if result.get("status") != "completed":
+        choices = result["choices"]
+        if len(choices) != 1 or choices[0]["finish_reason"] != "stop":
             raise ModelError("incomplete_response")
-        content = [part["text"] for item in result["output"] if item["type"] == "message"
-                   for part in item["content"] if part["type"] == "output_text"]
-        if len(content) != 1:
+        message = choices[0]["message"]
+        if message.get("refusal") or not message.get("content"):
             raise ModelError("missing_structured_output")
-        return content[0]
+        return message["content"]
 
 
 def reject_constant(value):

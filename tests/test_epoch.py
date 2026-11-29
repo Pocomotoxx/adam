@@ -83,7 +83,7 @@ class EpochTests(unittest.TestCase):
     def test_ai_analyst_can_cite_snapshot_without_feed_forecast(self):
         class Analyst:
             name = "test-model"
-            provider = "openai"
+            provider = "custom"
 
             def call(self, role, data):
                 if role != "analyst":

@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 
 from adam.model import ModelClient, ModelError
 
-SETTINGS = {"provider": "openai", "model": "known-openai", "max_calls": 2,
+SETTINGS = {"provider": "groq", "model": "known-groq", "max_calls": 2,
             "max_input_bytes": 1000, "max_output_tokens": 15}
 PROMPTS = {"self_check": "Válaszolj."}
 
@@ -39,7 +39,7 @@ class ProvidersTests(unittest.TestCase):
         for provider, token_name, endpoint, cap in expectations:
             with (self.subTest(provider=provider),
                   patch.dict(os.environ, {"ADAM_PROVIDER": provider, "ADAM_MODEL": "example/model",
-                                          "ADAM_OUTPUT_FORMAT": "", "OPENAI_API_KEY": "other",
+                                          "ADAM_OUTPUT_FORMAT": "", "ADAM_API_KEY": "other",
                                           token_name: "selected"}),
                   patch("adam.model.build_opener") as opener):
                 opener.return_value.open.return_value = completion()
@@ -85,10 +85,38 @@ class ProvidersTests(unittest.TestCase):
         with patch.dict(os.environ, {"ADAM_PROVIDER": "nvidia-nim", "ADAM_MODEL": "owner/nim",
                                      "ADAM_OUTPUT_FORMAT": "json_object"}):
             self.assertEqual(ModelClient(SETTINGS, PROMPTS).name, "owner/nim")
-            explicit = ModelClient(SETTINGS, PROMPTS, provider="openai")
-            self.assertEqual((explicit.name, explicit.output_format), ("known-openai", "json_schema"))
+            explicit = ModelClient(SETTINGS, PROMPTS, provider="groq")
+            self.assertEqual((explicit.name, explicit.output_format), ("known-groq", "json_schema"))
         with self.assertRaisesRegex(ModelError, "Set a valid ADAM_MODEL"):
             ModelClient(SETTINGS, PROMPTS, provider="nvidia-nim", runtime=False)
+
+    def test_custom_endpoint_works_with_any_compatible_server_and_optional_key(self):
+        env = {"ADAM_PROVIDER": "custom", "ADAM_MODEL": "local/model", "ADAM_OUTPUT_FORMAT": "",
+               "ADAM_BASE_URL": "http://localhost:11434/v1", "ADAM_API_KEY": ""}
+        with patch.dict(os.environ, env), patch("adam.model.build_opener") as opener:
+            opener.return_value.open.return_value = completion()
+            client = ModelClient(SETTINGS, PROMPTS)
+            self.assertEqual(client.output_format, "prompt")
+            self.assertEqual(client.call("self_check", {}), {"answer": "valid"})
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url, "http://localhost:11434/v1/chat/completions")
+            self.assertIsNone(request.get_header("Authorization"))
+        with patch.dict(os.environ, {**env, "ADAM_BASE_URL": "https://llm.example.org/api/chat/completions",
+                                     "ADAM_API_KEY": "secret"}):
+            client = ModelClient(SETTINGS, PROMPTS)
+            self.assertEqual(client.endpoint, "https://llm.example.org/api/chat/completions")
+
+    def test_custom_endpoint_rejects_missing_insecure_or_credentialed_urls(self):
+        for url in ("", "http://llm.example.org/v1", "ftp://localhost/v1", "https://user:pw@llm.example.org/v1",
+                    "https://llm.example.org/v1?key=1", "not a url"):
+            with self.subTest(url=url), patch.dict(os.environ, {"ADAM_PROVIDER": "custom", "ADAM_MODEL": "m",
+                                                                "ADAM_BASE_URL": url}):
+                with self.assertRaisesRegex(ModelError, "ADAM_BASE_URL"):
+                    ModelClient(SETTINGS, PROMPTS)
+
+    def test_unknown_provider_is_rejected_and_openai_specific_route_is_gone(self):
+        with self.assertRaisesRegex(ModelError, "ADAM_PROVIDER must be one of"):
+            ModelClient(SETTINGS, PROMPTS, provider="openai", runtime=False)
 
 
 if __name__ == "__main__":

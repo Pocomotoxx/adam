@@ -53,11 +53,11 @@ class HarnessTests(unittest.TestCase):
             with self.subTest(result=result), self.assertRaises(HarnessError):
                 summarize_result(result, 18)
 
-    def test_openai_requires_secret_and_does_not_publish_a_placeholder(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
+    def test_provider_requires_secret_and_does_not_publish_a_placeholder(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"GROQ_API_KEY": ""}):
             ledger = Ledger(folder)
-            with self.assertRaisesRegex(HarnessError, "OPENAI_API_KEY"):
-                run_harness(ledger, "openai", {"model": "test"}, {}, NOW)
+            with self.assertRaisesRegex(HarnessError, "GROQ_API_KEY"):
+                run_harness(ledger, "groq", {"model": "test"}, {}, NOW)
             self.assertEqual(ledger.records("lm-evaluations"), [])
 
     def test_benchmark_publication_has_its_own_record_type_and_labels_smoke(self):

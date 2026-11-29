@@ -36,7 +36,7 @@ def forecast_probabilities(values):
 
 class FakeModel:
     name = "test-model"
-    provider = "openai"
+    provider = "custom"
     output_format = "json_schema"
 
     def __init__(self, broken=False):
@@ -220,7 +220,7 @@ class FeedTests(unittest.TestCase):
             with self.subTest(values=values), self.assertRaises(ValueError):
                 probabilities(forecast_probabilities(values))
 
-    def test_openai_contract_rejects_schema_mismatch(self):
+    def test_chat_contract_rejects_schema_mismatch(self):
         settings = read_json(ROOT / "config" / "settings.json")
         class Response:
             def __enter__(self):
@@ -230,8 +230,8 @@ class FeedTests(unittest.TestCase):
                 pass
 
             def read(self, size):
-                return json.dumps({"status": "completed", "output": [
-                    {"type": "message", "content": [{"type": "output_text", "text": '{"answer":42}'}]}
+                return json.dumps({"choices": [
+                    {"finish_reason": "stop", "message": {"content": '{"answer":42}'}}
                 ]}).encode()
 
         with patch("adam.model.build_opener") as opener:
@@ -239,7 +239,7 @@ class FeedTests(unittest.TestCase):
             with self.assertRaisesRegex(ModelError, "invalid_or_unavailable"):
                 ModelClient(settings, PROMPTS, api_key="test", runtime=False).call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
-            self.assertEqual(json.loads(request.data)["text"]["format"]["name"], "self_check")
+            self.assertEqual(json.loads(request.data)["response_format"]["json_schema"]["name"], "self_check")
 
 
 class GitPublicationTests(unittest.TestCase):

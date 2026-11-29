@@ -14,14 +14,16 @@ Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi cik
 
 | `ADAM_PROVIDER` GitHub-változó | Actions-titok | Alapértelmezett `ADAM_MODEL` |
 | --- | --- | --- |
-| `openai` | `OPENAI_API_KEY` | A [beállításokban](config/settings.json) rögzített OpenAI-modell |
-| `groq` | `GROQ_API_KEY` | `openai/gpt-oss-20b` |
+| `groq` (alapértelmezett) | `GROQ_API_KEY` | A [beállításokban](config/settings.json) rögzített modell (`openai/gpt-oss-20b`) |
 | `openrouter` | `OPENROUTER_API_KEY` | `openai/gpt-oss-20b` |
 | `nvidia-nim` | `NVIDIA_API_KEY` | Add meg a fiókodban elérhető NVIDIA API Catalog chatmodell azonosítóját |
+| `custom` | `ADAM_API_KEY` (helyi szervernél elhagyható) | Add meg az `ADAM_MODEL` változóban; a végpontot az `ADAM_BASE_URL` változó adja |
 
-Az `ADAM_MODEL` GitHub-változóval felülírható a modell. Az `ADAM_OUTPUT_FORMAT` opcionális. OpenAI, Groq és OpenRouter alapból `json_schema` módban működik. Az NVIDIA NIM alapból `prompt` módban kapja a JSON-sémát a promptban. A kompatibilis chatmodellekhez `json_object` vagy `json_schema` válaszformátum is választható. Az ADAM minden választ helyben ellenőriz a séma alapján. Az OpenRouter csak olyan útvonalat választhat, amely támogatja a kért paramétereket, és amelynél tiltott az adatgyűjtés. [Groq strukturált válaszok](https://console.groq.com/docs/structured-outputs) · [OpenRouter útválasztás](https://openrouter.ai/docs/guides/routing/provider-selection) · [NVIDIA NIM API](https://build.nvidia.com/)
+Az ADAM nem köti magát egyetlen modellgyártóhoz: minden szolgáltató a szabványos chat-completions végpontot hívja. A `custom` szolgáltatóval bármilyen kompatibilis szerver használható, például OpenAI, Anthropic vagy Gemini kompatibilitási réteggel, vLLM, Ollama vagy LM Studio. Az `ADAM_BASE_URL` értéke `https://` kezdetű legyen, helyi szervernél `http://localhost` is megengedett. Az URL végére az ADAM fűzi hozzá a `/chat/completions` szakaszt. Az URL nem tartalmazhat jelszót vagy lekérdezési paramétert.
 
-Ha az `ADAM_PROVIDER` üres, a futás OpenAI-t választ. A kiválasztott szolgáltató adatai kerülnek az elemzési naplóba. Hitelesítési hiba vagy lekérdezési korlát esetén az adott futás szünetelteti a modellhívásokat, a következő ütemezett futás újrapróbálja őket.
+Az `ADAM_MODEL` GitHub-változóval felülírható a modell. Az `ADAM_OUTPUT_FORMAT` opcionális. A Groq és az OpenRouter alapból `json_schema` módban működik. Az NVIDIA NIM és a `custom` szolgáltató alapból `prompt` módban kapja a JSON-sémát a promptban. A kompatibilis chatmodellekhez `json_object` vagy `json_schema` válaszformátum is választható. Az ADAM minden választ helyben ellenőriz a séma alapján. Az OpenRouter csak olyan útvonalat választhat, amely támogatja a kért paramétereket, és amelynél tiltott az adatgyűjtés. [Groq strukturált válaszok](https://console.groq.com/docs/structured-outputs) · [OpenRouter útválasztás](https://openrouter.ai/docs/guides/routing/provider-selection) · [NVIDIA NIM API](https://build.nvidia.com/)
+
+Ha az `ADAM_PROVIDER` üres, a futás a Groqot választja. A kiválasztott szolgáltató adatai kerülnek az elemzési naplóba. Hitelesítési hiba vagy lekérdezési korlát esetén az adott futás szünetelteti a modellhívásokat, a következő ütemezett futás újrapróbálja őket.
 
 ## Kaggle-adatok
 
@@ -71,9 +73,9 @@ Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek 
 
 Az [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.13) az `adam_evidence` feladatban 18 magyar esetet pontoz. A modell a forrásszöveg alapján igazolt, ellentmondásos vagy nem eldönthető kategóriába sorolja az állítást. A mérőszám a helyes besorolások aránya. A [rögzített feladatok](evals/adam_evidence.jsonl) határidőket, forráshiányt, helyesbítéseket és történeti adatok értelmezését is lefedik.
 
-Az [ADAM LM Evaluation workflow](https://github.com/Pocomotoxx/adam/actions/workflows/lm-eval.yml) kézzel indítható. A `smoke` mód technikai próbafutás az EleutherAI beépített tesztmodelljével. A `configured` mód az óránkénti elemzéshez beállított szolgáltatót és modellt méri. Külön `openai`, `groq`, `openrouter` és `nvidia-nim` futás is indítható, opcionális modellazonosítóval. Ha az `ADAM_AUTO_LM_EVAL` GitHub-változó értéke `true`, a `configured` mérés minden hétfőn 03:41 UTC-kor esedékes. Egy teljes modellmérés 18 API-hívást kezdeményez. A nyilvános napló az összesített eredményt, a szolgáltatót, a modell- és harness-verziót, a mintaszámot és az ellenőrzőösszegeket tartalmazza.
+Az [ADAM LM Evaluation workflow](https://github.com/Pocomotoxx/adam/actions/workflows/lm-eval.yml) kézzel indítható. A `smoke` mód technikai próbafutás az EleutherAI beépített tesztmodelljével. A `configured` mód az óránkénti elemzéshez beállított szolgáltatót és modellt méri. Külön `groq`, `openrouter`, `nvidia-nim` és `custom` futás is indítható, opcionális modellazonosítóval. Ha az `ADAM_AUTO_LM_EVAL` GitHub-változó értéke `true`, a `configured` mérés minden hétfőn 03:41 UTC-kor esedékes. Egy teljes modellmérés 18 API-hívást kezdeményez. A nyilvános napló az összesített eredményt, a szolgáltatót, a modell- és harness-verziót, a mintaszámot és az ellenőrzőösszegeket tartalmazza.
 
-Elkülönített Python-környezetben a következő parancsok futtatják a technikai próbát. Az OpenAI mód a `--backend openai` kapcsolóval indítható.
+Elkülönített Python-környezetben a következő parancsok futtatják a technikai próbát. A tényleges szolgáltatói mód a `--backend <szolgáltató>` kapcsolóval indítható.
 
 ```text
 python -m pip install -r requirements-harness.txt

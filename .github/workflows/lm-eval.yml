@@ -8,7 +8,7 @@ on:
       backend:
         description: Smoke checks the harness. Configured measures the scheduled ADAM model.
         type: choice
-        options: [smoke, configured, openai, groq, openrouter, nvidia-nim]
+        options: [smoke, configured, groq, openrouter, nvidia-nim, custom]
         default: smoke
         required: true
       model:
@@ -45,21 +45,22 @@ jobs:
             *) selected="$ADAM_EVAL_BACKEND" ;;
           esac
           case "$selected" in
-            smoke|openai|groq|openrouter|nvidia-nim) ;;
+            smoke|groq|openrouter|nvidia-nim|custom) ;;
             *) echo "Invalid ADAM evaluation provider"; exit 1 ;;
           esac
           printf 'backend=%s\n' "$selected" >> "$GITHUB_OUTPUT"
         env:
           ADAM_EVAL_BACKEND: ${{ github.event_name == 'schedule' && 'configured' || inputs.backend }}
-          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'openai' }}
+          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
       - run: python -m adam lm-eval --backend "$ADAM_EVAL_BACKEND" --model "$ADAM_EVAL_MODEL" --output "$RUNNER_TEMP/delta"
         env:
           ADAM_EVAL_BACKEND: ${{ steps.route.outputs.backend }}
           ADAM_EVAL_MODEL: ${{ inputs.model }}
-          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'openai' }}
+          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
           ADAM_MODEL: ${{ vars.ADAM_MODEL }}
           ADAM_OUTPUT_FORMAT: ${{ vars.ADAM_OUTPUT_FORMAT }}
-          OPENAI_API_KEY: ${{ steps.route.outputs.backend == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
+          ADAM_API_KEY: ${{ steps.route.outputs.backend == 'custom' && secrets.ADAM_API_KEY || '' }}
           GROQ_API_KEY: ${{ steps.route.outputs.backend == 'groq' && secrets.GROQ_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ steps.route.outputs.backend == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
           NVIDIA_API_KEY: ${{ steps.route.outputs.backend == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}

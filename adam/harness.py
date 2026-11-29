@@ -92,7 +92,7 @@ def run_harness(ledger, backend, settings, prompts, now, dataset=CASES, *, model
         client = ModelClient({**settings, "max_calls": count, "max_output_tokens": OUTPUT_TOKENS},
                              prompts, provider=None if backend == "configured" else backend,
                              model=model, output_format=output_format)
-        if not client.api_key:
+        if not client.ready:
             raise HarnessError(f"{client.key_name} is required for the {client.provider} backend")
     try:
         harness_version = version("lm-eval")
