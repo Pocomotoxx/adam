@@ -40,6 +40,12 @@ USER_AGENT = "adam/1.0"
 DEFAULT_PROVIDER = "groq"
 OUTPUT_FORMATS = {"json_schema", "json_object", "prompt"}
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
+HEX_ID = re.compile(r"\b[0-9a-f]{32}\b")
+ALIAS = re.compile(r"\bev\d+\b")
+ALIAS_NOTE = (
+    "\nAz azonosítók rövid ev<szám> alakúak (például ev3). Hivatkozáskor ezeket az "
+    "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj."
+)
 MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/+-]{0,199}")
 
 
@@ -80,6 +86,37 @@ class ModelError(Exception):
 class NoModelRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+def alias_ids(payload):
+    """Swap long hex identifiers for short ev<n> aliases; models copy those reliably."""
+    taken = set(ALIAS.findall(payload))
+    aliases = {}
+    counter = 0
+
+    def swap(match):
+        nonlocal counter
+        original = match.group(0)
+        if original not in aliases:
+            counter += 1
+            while f"ev{counter}" in taken:
+                counter += 1
+            aliases[original] = f"ev{counter}"
+        return aliases[original]
+
+    return HEX_ID.sub(swap, payload), {alias: original for original, alias in aliases.items()}
+
+
+def restore_ids(value, mapping):
+    if not mapping:
+        return value
+    if isinstance(value, str):
+        return ALIAS.sub(lambda match: mapping.get(match.group(0), match.group(0)), value)
+    if isinstance(value, list):
+        return [restore_ids(item, mapping) for item in value]
+    if isinstance(value, dict):
+        return {key: restore_ids(item, mapping) for key, item in value.items()}
+    return value
 
 
 def public_text(value, limit=900):
@@ -162,7 +199,7 @@ class ModelClient:
             raise ModelError(self.paused_reason)
         if self.calls >= self.settings["max_calls"]:
             raise ModelError("call_budget")
-        payload = stable_json(data)
+        payload, mapping = alias_ids(stable_json(data))
         if len(payload.encode("utf-8")) > self.settings["max_input_bytes"]:
             raise ModelError("input_budget")
         schema = SCHEMAS[role]
@@ -173,7 +210,8 @@ class ModelClient:
                 "Csak a valószínűségeket és a tartózkodást add meg, az as_of időpontban ismert "
                 "bizonyíték alapján."
             )
-        parameters = self.parameters(role, f"{POLICY}\n{instructions}", payload, schema)
+        parameters = self.parameters(
+            role, f"{POLICY}\n{instructions}{ALIAS_NOTE if mapping else ''}", payload, schema)
         request = Request(
             self.endpoint,
             data=stable_json(parameters).encode("utf-8"),
@@ -184,7 +222,7 @@ class ModelClient:
         try:
             with build_opener(NoModelRedirects()).open(request, timeout=25) as response:
                 result = json.loads(response.read(1_000_001))
-            value = json.loads(self.output_text(result), parse_constant=reject_constant)
+            value = restore_ids(json.loads(self.output_text(result), parse_constant=reject_constant), mapping)
             Draft202012Validator(schema).validate(value)
         except HTTPError as error:
             code = f"http_{error.code}"

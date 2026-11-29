@@ -5,7 +5,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from adam.pipeline import evidence_ids
-from adam.model import ModelClient, ModelError, public_text
+from adam.model import ModelClient, ModelError, alias_ids, public_text, restore_ids
 
 SETTINGS = {"provider": "groq", "model": "known-groq", "max_calls": 2,
             "max_input_bytes": 1000, "max_output_tokens": 15}
@@ -138,6 +138,30 @@ class ProvidersTests(unittest.TestCase):
         self.assertIn("1 of 2 ids unknown, 3 permitted, unknown id lengths [9]", message)
         self.assertNotIn("secret", message)
         self.assertEqual(evidence_ids(["a", "a"], {"a"}), ["a"])
+
+    def test_long_ids_become_short_aliases_and_are_restored(self):
+        first, second = "a" * 32, "b" * 32
+        payload, mapping = alias_ids(f'{{"x": "{first}", "y": ["{second}", "{first}"]}}')
+        self.assertEqual(payload, '{"x": "ev1", "y": ["ev2", "ev1"]}')
+        self.assertEqual(restore_ids({"ids": ["ev2"], "text": "see ev1 and ev9"}, mapping),
+                         {"ids": [second], "text": f"see {first} and ev9"})
+        taken, mapping = alias_ids(f"ev1 {first}")
+        self.assertEqual((taken, mapping), ("ev1 ev2", {"ev2": first}))
+
+    def test_model_sees_aliases_but_the_pipeline_gets_the_real_ids(self):
+        real = "0123456789abcdef" * 2
+        settings = {**SETTINGS, "max_input_bytes": 5000}
+        answer = {"conclusion": "Rendben ev1.", "uncertainty": "Nincs.", "evidence_ids": ["ev1"]}
+        client = ModelClient(settings, {"analyst": "Elemezz."}, api_key="test", provider="groq", runtime=False)
+        with patch("adam.model.build_opener") as opener:
+            opener.return_value.open.return_value = completion(json.dumps(answer))
+            value = client.call("analyst", {"observations": [{"id": real}]})
+            sent = json.loads(opener.return_value.open.call_args.args[0].data)
+        self.assertNotIn(real, json.dumps(sent))
+        self.assertIn('"id": "ev1"', sent["messages"][1]["content"])
+        self.assertIn("ev<szám>", sent["messages"][0]["content"])
+        self.assertEqual(value["evidence_ids"], [real])
+        self.assertEqual(value["conclusion"], f"Rendben {real}.")
 
 
 if __name__ == "__main__":
