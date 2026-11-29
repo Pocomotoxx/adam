@@ -19,7 +19,7 @@ ROLES = ("Forrásfigyelő", "Témaszakértők", "Előrejelző", "Kritikus",
          "Értékelő", "Hibaanalizáló", "Önellenőrző")
 RECORD_TYPES = {
     "collections", "observations", "analyses", "forecasts", "evaluations",
-    "reviews", "self-checks", "matches",
+    "reviews", "self-checks", "matches", "datasets", "dataset-errors",
 }
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9-]{0,119}")
 

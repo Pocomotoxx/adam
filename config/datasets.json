@@ -1,0 +1,49 @@
+[
+  {
+    "handle": "theworldbank/world-development-indicators",
+    "version": 46,
+    "published_at": "2019-05-16T20:20:16.697Z",
+    "publisher": "World Bank, World Development Indicators",
+    "license": "World Bank Dataset Terms of Use",
+    "license_url": "https://data.worldbank.org/summary-terms-of-use",
+    "file": "wdi-csv-zip-57-mb-/WDIData.csv",
+    "zip_member": "WDIData.csv",
+    "sha256": "b8db7a90ec36ab17b5f549a53de4e3dcb1545dcb81ef846ef95defc286e264e3",
+    "download_limit": 73400320,
+    "csv_limit": 230686720,
+    "layout": "world-bank-wide",
+    "first_year": 2000,
+    "last_year": 2017,
+    "note": "A 2019-es rögzített kiadás történeti háttéradatai. A GDP-növekedés ellenőrzési tűrése figyelembe veszi a nemzeti számlák későbbi revízióját.",
+    "series": [
+      {"country":"HUN","metric":"IT.NET.USER.ZS","label":"Internethasználók aránya","topic":"technology","unit":"%","provider":"ITU, World Telecommunication/ICT Indicators Database","minimum":0,"maximum":100,"minimum_years":18,"reference":{"year":2010,"value":65,"tolerance":0,"url":"https://api.worldbank.org/v2/country/hun/indicator/IT.NET.USER.ZS?date=2010&format=json"}},
+      {"country":"GBR","metric":"IT.NET.USER.ZS","label":"Internethasználók aránya","topic":"technology","unit":"%","provider":"ITU, World Telecommunication/ICT Indicators Database","minimum":0,"maximum":100,"minimum_years":18,"reference":{"year":2010,"value":85,"tolerance":0,"url":"https://api.worldbank.org/v2/country/gbr/indicator/IT.NET.USER.ZS?date=2010&format=json"}},
+      {"country":"HUN","metric":"SP.POP.TOTL","label":"Népesség","topic":"society","unit":"fő","provider":"World Bank, World Development Indicators","minimum":1,"maximum":100000000,"minimum_years":18,"reference":{"year":2010,"value":10000023,"tolerance":0,"url":"https://api.worldbank.org/v2/country/hun/indicator/SP.POP.TOTL?date=2010&format=json"}},
+      {"country":"GBR","metric":"SP.POP.TOTL","label":"Népesség","topic":"society","unit":"fő","provider":"World Bank, World Development Indicators","minimum":1,"maximum":100000000,"minimum_years":18,"reference":{"year":2010,"value":62766365,"tolerance":0,"url":"https://api.worldbank.org/v2/country/gbr/indicator/SP.POP.TOTL?date=2010&format=json"}},
+      {"country":"HUN","metric":"NY.GDP.MKTP.KD.ZG","label":"Reál-GDP éves növekedése","topic":"economy","unit":"%","provider":"World Bank and OECD national accounts","minimum":-100,"maximum":100,"minimum_years":18,"reference":{"year":2017,"value":4.12418389451805,"tolerance":0.05,"url":"https://api.worldbank.org/v2/country/hun/indicator/NY.GDP.MKTP.KD.ZG?date=2017&format=json"}},
+      {"country":"GBR","metric":"NY.GDP.MKTP.KD.ZG","label":"Reál-GDP éves növekedése","topic":"economy","unit":"%","provider":"World Bank and OECD national accounts","minimum":-100,"maximum":100,"minimum_years":18,"reference":{"year":2015,"value":2.14040560033371,"tolerance":0.25,"url":"https://api.worldbank.org/v2/country/gbr/indicator/NY.GDP.MKTP.KD.ZG?date=2015&format=json"}}
+    ]
+  },
+  {
+    "handle": "marcocoimbra/africa-and-sids-energy-transition-owid-world-bank",
+    "version": 1,
+    "published_at": "2026-07-13T16:49:41.447Z",
+    "publisher": "Marco Coimbra, eredeti források Our World in Data és World Bank",
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "facts.csv",
+    "sha256": "90e5067ad84c688233b7f8d4204608060b1a87e92fac47f1c51524c7370522a4",
+    "download_limit": 1048576,
+    "csv_limit": 1048576,
+    "layout": "country-year",
+    "first_year": 2000,
+    "last_year": 2023,
+    "note": "Kenya és Dél-Afrika történeti részhalmaza. A Kaggle-tükör az áramhoz való hozzáférés egyes hiányait korábbi értékkel tölti ki. Az ellenőrző pontok a Világbank mért 2023-as értékeivel egyeznek.",
+    "series": [
+      {"country":"KEN","metric":"Renewable_Share_pct","label":"Megújulók aránya a villamosenergia-termelésben","topic":"technology","unit":"%","provider":"Our World in Data, Energy","minimum":0,"maximum":100,"minimum_years":24,"reference":{"year":2023,"value":89.766,"tolerance":0,"url":"https://github.com/owid/energy-data/blob/master/owid-energy-data.csv"}},
+      {"country":"ZAF","metric":"Renewable_Share_pct","label":"Megújulók aránya a villamosenergia-termelésben","topic":"technology","unit":"%","provider":"Our World in Data, Energy","minimum":0,"maximum":100,"minimum_years":24,"reference":{"year":2023,"value":12.398,"tolerance":0,"url":"https://github.com/owid/energy-data/blob/master/owid-energy-data.csv"}},
+      {"country":"KEN","metric":"Access_pct","label":"Villamos energiához hozzáférők aránya","topic":"society","unit":"%","provider":"World Bank, World Development Indicators","minimum":0,"maximum":100,"minimum_years":24,"reference":{"year":2023,"value":76.2,"tolerance":0,"url":"https://api.worldbank.org/v2/country/ken/indicator/EG.ELC.ACCS.ZS?date=2023&format=json"}},
+      {"country":"ZAF","metric":"Access_pct","label":"Villamos energiához hozzáférők aránya","topic":"society","unit":"%","provider":"World Bank, World Development Indicators","minimum":0,"maximum":100,"minimum_years":24,"reference":{"year":2023,"value":87.7,"tolerance":0,"url":"https://api.worldbank.org/v2/country/zaf/indicator/EG.ELC.ACCS.ZS?date=2023&format=json"}}
+    ]
+  }
+]

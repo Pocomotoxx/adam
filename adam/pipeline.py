@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 
 from .core import HORIZONS, ROLES, TOPICS, daily_slot, identifier, instant, timestamp
+from .datasets import collect_datasets, context_for_topic
 from .evaluation import (
     baseline,
     capture_matches,
@@ -47,8 +48,10 @@ class Pipeline:
         self.loader = loader
         self.clock = clock
         self.sources = {source["id"]: source for source in settings["sources"]}
+        self.datasets = settings.get("datasets", [])
 
     def collect(self, now):
+        collect_datasets(self.ledger, self.datasets, now)
         slot = daily_slot(now)
         active = active_forecasts(self.ledger, now)
         if self.ledger.get("collections", slot) and not (needs_analysis(self.ledger, slot) or active):
@@ -91,6 +94,9 @@ class Pipeline:
             "source_status": status or (collection["source_status"] if collection else {}),
             "due_without_verdict": len(due) - scoreable,
             "overdue_unchecked": sum(key not in evaluated for key in due),
+            "validated_kaggle_datasets": sum(
+                self.ledger.get("datasets", identifier(spec)) is not None for spec in self.datasets
+            ),
             "recent_errors": [item["finding"] for item in sorted(
                 self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
             )[:3]],
@@ -136,8 +142,8 @@ class Pipeline:
         if self.ledger.get("analyses", key):
             return
         topic_sources = [source for source in self.sources.values() if source["topic"] == topic]
-        if not any(status.get(source["id"], {}).get("state") == "ok" for source in topic_sources):
-            return
+        feeds_available = any(status.get(source["id"], {}).get("state") == "ok" for source in topic_sources)
+        data = {entry["id"]: entry for entry in context_for_topic(self.ledger, self.datasets, topic, now)}
         recent = sorted(
             (entry for entry in entries.values() if entry["topic"] == topic and
              self.ledger.get("observations", entry["id"])["observed_at"] >= timestamp(now - timedelta(days=2))),
@@ -147,17 +153,22 @@ class Pipeline:
                        key=lambda item: item["analyzed_at"], reverse=True)[:3]
         used = {key for item in prior for key in item["evidence_ids"]}
         new_entries = [entry for entry in recent if entry["id"] not in used]
+        known_datasets = {key for item in prior for key in item.get("dataset_ids", [])}
+        if not feeds_available and not (data.keys() - known_datasets):
+            return
         record = {"slot": slot, "topic": topic, "analyzed_at": timestamp(now), "evidence_ids": [],
                   "model": self.model.name, "prompt_version": self.prompts["version"]}
-        if not new_entries:
+        if not new_entries and not (data.keys() - known_datasets):
             self.ledger.put("analyses", key, {
                 **record, "conclusion": "Nincs új, elemezhető megfigyelés.",
                 "uncertainty": "Az értékelés az elérhető hírfolyamokra korlátozódik.",
-                "forecast_status": "no_new_evidence",
+                "forecast_status": "no_new_evidence", "dataset_ids": list(data),
             })
             return
-        allowed = {entry["id"] for entry in recent}
+        recent_ids = {entry["id"] for entry in recent}
+        allowed = recent_ids | data.keys()
         context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior,
+                   "historical_kaggle_statistics": list(data.values()),
                    "as_of": timestamp(now), "source_status": {
                        source["id"]: status.get(source["id"], {}) for source in topic_sources}}
         try:
@@ -165,21 +176,23 @@ class Pipeline:
             references = evidence_ids(analysis["evidence_ids"], allowed)
             conclusion = public_text(analysis["conclusion"])
             uncertainty = public_text(analysis["uncertainty"])
-            result = self.model.call("forecaster", {
-                **context, "analysis": {**analysis, "evidence_ids": references},
-                "sources": [{"id": source["id"], "markers": source["markers"]} for source in topic_sources],
-                "verified_examples": self.examples(topic),
-            })
-            forecast_status = self.issue_forecast(result, topic, now, entries, allowed, key)
+            forecast_status = "historical_only"
+            if new_entries:
+                result = self.model.call("forecaster", {
+                    **context, "analysis": {**analysis, "evidence_ids": references},
+                    "sources": [{"id": source["id"], "markers": source["markers"]} for source in topic_sources],
+                    "verified_examples": self.examples(topic),
+                })
+                forecast_status = self.issue_forecast(result, topic, now, entries, recent_ids, data, key)
         except (ValueError, ModelError) as failure:
             print(f"Analysis pending for {key}: {failure}")
             return
         self.ledger.put("analyses", key, {
             **record, "conclusion": conclusion, "uncertainty": uncertainty, "evidence_ids": references,
-            "forecast_status": forecast_status,
+            "forecast_status": forecast_status, "dataset_ids": list(data),
         })
 
-    def issue_forecast(self, result, topic, now, entries, allowed, analysis_id):
+    def issue_forecast(self, result, topic, now, entries, recent_ids, data, analysis_id):
         if result["abstain"]:
             return "abstained"
         source = self.sources.get(result["source_id"])
@@ -195,13 +208,16 @@ class Pipeline:
         if any(entry["source_id"] == source["id"] and title_matches(entry["title"], event)
                for entry in entries.values()):
             return "already_observed"
-        refs = evidence_ids(result["evidence_ids"], allowed)
+        refs = evidence_ids(result["evidence_ids"], recent_ids | data.keys())
+        if not recent_ids.intersection(refs):
+            return "missing_feed_evidence"
         rationale = public_text(result["rationale"])
         counterargument = public_text(result["counterargument"])
         likelihoods = probabilities(result["probabilities"])
         verdict = self.model.call("critic", {
             "event": event, "probabilities": likelihoods, "rationale": rationale,
-            "counterargument": counterargument, "evidence": [entries[ref] for ref in refs],
+            "counterargument": counterargument, "evidence": [entries[ref] for ref in refs if ref in recent_ids],
+            "historical_kaggle_statistics": [data[ref] for ref in refs if ref in data],
         })
         if not verdict["accept"]:
             return "critic_rejected"

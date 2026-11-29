@@ -10,6 +10,17 @@ Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t,
 
 Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi ciklus UTC szerint 06:23-kor esedékes. Az ADAM külön commitban menti a megfigyeléseket, majd a napló új állapotából elemzi őket. Egy kihagyott futást a következő indítás pótolhat, és az önellenőrzés naplózza a kihagyott napokat. A GitHub ütemezése késhet vagy kimaradhat. Modellhiba esetén az önellenőrzés a futási adatokból készül, és a következő indítás újrapróbálja a modellválaszt. [A GitHub ütemezési feltételei](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
+## Kaggle-adatok
+
+Az óránkénti workflow forrásgyűjtő szakasza beolvassa a [rögzített Kaggle-verziókat](config/datasets.json). Helyi futtatáshoz a `python -m adam collect-datasets` parancs használható. A két kezdő adatkészlet nyilvános, a letöltéshez nem kell külön Kaggle-kulcs.
+
+- A World Development Indicators 46. verziójából magyar és brit internethasználati, népesség- és GDP-növekedési idősorok kerülnek be 2000–2017-re. [Kaggle](https://www.kaggle.com/datasets/theworldbank/world-development-indicators) · [World Bank Data Catalog](https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators)
+- Az Africa & SIDS Energy Transition első verziójából Kenya és Dél-Afrika áramhozzáférési és megújuló villamosenergia-termelési adatai kerülnek be 2000–2023-ra. [Kaggle](https://www.kaggle.com/datasets/marcocoimbra/africa-and-sids-energy-transition-owid-world-bank) · [Our World in Data](https://github.com/owid/energy-data)
+
+A gyűjtő ellenőrzi a közzétevőt, a verziót, a licencet, a CSV SHA-256 ellenőrzőösszegét, a kiválasztott oszlopokat és az idősorok lefedettségét. Idősoronként összevet egy rögzített pontot az eredeti forrásból ellenőrzött értékkel. A nyilvános naplóban az összesítés, a verzió és a referenciahivatkozás jelenik meg. A sikertelen ellenőrzés hibarekordot ír, és a következő napi időablakban újra próbálkozik.
+
+A statisztika történeti háttér az elemző agenteknek. Új, rövid távú előrejelzéshez dátumozott hírfolyam-bejegyzés is kell, a lezárást továbbra is a kijelölt hivatalos hírforrás bizonyítéka alapján kell elvégezni.
+
 ## Az előrejelzések értelmezése
 
 Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.

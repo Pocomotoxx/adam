@@ -22,6 +22,16 @@ def report(ledger):
         latest = checks[-1]
         lines += ["## Ki vagyok én?", "", text(latest["answer"]), "",
                   f"{latest['slot']} UTC · [Önellenőrzés](records/self-checks/{latest['id']}.json)", ""]
+    datasets = sorted(ledger.records("datasets"), key=lambda item: (item["handle"], item["version"]))
+    if datasets:
+        lines += ["## Ellenőrzött Kaggle-adatkészletek", ""]
+        for item in datasets:
+            first = min(series["first_year"] for series in item["statistics"])
+            last = max(series["last_year"] for series in item["statistics"])
+            lines.append(f"- {text(item['handle'])} · v{item['version']} · {first}–{last} · "
+                         f"{len(item['statistics'])} idősor "
+                         f"[Ellenőrzési jegyzőkönyv](records/datasets/{item['id']}.json)")
+        lines.append("")
     lines += ["## Következtetések", ""]
     for item in analyses[:8]:
         lines.append(f"- **{TOPICS[item['topic']]}** · {text(item['conclusion'])} "

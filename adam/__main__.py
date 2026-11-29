@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .core import ROOT, Ledger, instant, read_json, stable_json
+from .datasets import collect_datasets, validate_registry
 from .evaluation import resolution_decisions
 from .learning import benchmark, verified_cases
 from .model import OpenAIModel
@@ -16,7 +17,7 @@ def clock():
 
 def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
-    parser.add_argument("command", choices=("collect", "analyze", "evaluate", "self-check",
+    parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
                                             "report", "validate", "benchmark"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
@@ -27,6 +28,8 @@ def main():
     settings = read_json(ROOT / "config" / "settings.json")
     prompts = read_json(ROOT / "config" / "prompts.json")
     settings["examples"] = read_json(ROOT / "reviews" / "examples.json")
+    settings["datasets"] = read_json(ROOT / "config" / "datasets.json")
+    validate_registry(settings["datasets"])
     decisions = read_json(ROOT / "reviews" / "resolutions.json")
     ledger = Ledger(args.state, args.output)
     model = OpenAIModel(settings, prompts)
@@ -36,6 +39,8 @@ def main():
                 "evaluate": pipeline.evaluate, "self-check": pipeline.self_check}
     if args.command == "report":
         write_report(ledger)
+    elif args.command == "collect-datasets":
+        collect_datasets(ledger, settings["datasets"], now)
     elif args.command in {"validate", "benchmark"}:
         forecasts = {item["id"]: item for item in ledger.records("forecasts")}
         resolution_decisions(decisions, forecasts, settings, now)

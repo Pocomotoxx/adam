@@ -11,7 +11,7 @@ from .evaluation import baseline
 from .report import write_report
 
 REF = "refs/heads/ledger"
-INTAKE = {"collections", "observations", "matches"}
+INTAKE = {"collections", "observations", "matches", "datasets", "dataset-errors"}
 ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks"}
 
 
