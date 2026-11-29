@@ -12,7 +12,7 @@ from adam.evaluation import current_evaluations, scorecard
 from adam.feeds import govuk_publication, parse_feed, read_sources
 from adam.gitops import apply_delta, git, publish, snapshot
 from adam.learning import benchmark, verified_cases
-from adam.model import ModelError, OpenAIModel, probabilities
+from adam.model import ModelClient, ModelError, probabilities
 from adam.pipeline import Pipeline
 from adam.report import report
 
@@ -36,6 +36,8 @@ def forecast_probabilities(values):
 
 class FakeModel:
     name = "test-model"
+    provider = "openai"
+    output_format = "json_schema"
 
     def __init__(self, broken=False):
         self.broken = broken
@@ -235,7 +237,7 @@ class FeedTests(unittest.TestCase):
         with patch("adam.model.build_opener") as opener:
             opener.return_value.open.return_value = Response()
             with self.assertRaisesRegex(ModelError, "invalid_or_unavailable"):
-                OpenAIModel(settings, PROMPTS, api_key="test").call("self_check", {})
+                ModelClient(settings, PROMPTS, api_key="test", runtime=False).call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["text"]["format"]["name"], "self_check")
 

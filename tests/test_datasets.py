@@ -97,6 +97,7 @@ class DatasetTests(unittest.TestCase):
     def test_historical_data_can_support_analysis_without_issuing_forecast(self):
         class Analyst:
             name = "test-model"
+            provider = "openai"
 
             def __init__(self):
                 self.roles = []

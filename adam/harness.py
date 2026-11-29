@@ -6,13 +6,13 @@ from collections import Counter
 from importlib.metadata import PackageNotFoundError, version
 
 from .core import ROOT, identifier, stable_json, timestamp
-from .model import POLICY, OpenAIModel
+from .model import POLICY, PROVIDERS, ModelClient
 
 TASK = "adam_evidence"
 CASES = ROOT / "evals" / f"{TASK}.jsonl"
 LABELS = {"A", "B", "C"}
 MAX_CASES = 24
-OUTPUT_TOKENS = 128
+OUTPUT_TOKENS = 512
 TASK_VERSION = 1
 SEED = 42
 TEMPLATE = "Bizonyíték:\n{{evidence}}\n\nÁllítás:\n{{claim}}"
@@ -52,10 +52,10 @@ def task_config(path):
     }
 
 
-def responses_backend(client):
+def provider_backend(client):
     from lm_eval.api.model import LM
 
-    class ADAMResponses(LM):
+    class ADAMProvider(LM):
         def generate_until(self, requests):
             return [client.call("harness_evidence", {"case": request.args[0]})["answer"]
                     for request in requests]
@@ -66,7 +66,7 @@ def responses_backend(client):
         def loglikelihood_rolling(self, requests):
             raise NotImplementedError("The ADAM evidence task uses generated labels")
 
-    return ADAMResponses()
+    return ADAMProvider()
 
 
 def summarize_result(results, expected):
@@ -83,14 +83,17 @@ def summarize_result(results, expected):
     return {"exact_match": score, "samples": expected}
 
 
-def run_harness(ledger, backend, settings, prompts, now, dataset=CASES):
-    if backend not in {"smoke", "openai"}:
+def run_harness(ledger, backend, settings, prompts, now, dataset=CASES, *, model=None, output_format=None):
+    if backend not in {"smoke", "configured", *PROVIDERS}:
         raise HarnessError("Unknown model backend")
     checksum, count = load_cases(dataset)
-    if backend == "openai":
-        client = OpenAIModel({**settings, "max_calls": count, "max_output_tokens": OUTPUT_TOKENS}, prompts)
+    client = None
+    if backend != "smoke":
+        client = ModelClient({**settings, "max_calls": count, "max_output_tokens": OUTPUT_TOKENS},
+                             prompts, provider=None if backend == "configured" else backend,
+                             model=model, output_format=output_format)
         if not client.api_key:
-            raise HarnessError("OPENAI_API_KEY is required for the OpenAI backend")
+            raise HarnessError(f"{client.key_name} is required for the {client.provider} backend")
     try:
         harness_version = version("lm-eval")
     except PackageNotFoundError:
@@ -98,21 +101,22 @@ def run_harness(ledger, backend, settings, prompts, now, dataset=CASES):
     from lm_eval import simple_evaluate
     from lm_eval.tasks import TaskManager
 
-    model = responses_backend(client) if backend == "openai" else "dummy"
+    engine = provider_backend(client) if client else "dummy"
     config = task_config(dataset)
     results = simple_evaluate(
-        model=model, tasks=[config], task_manager=TaskManager(include_defaults=False),
+        model=engine, tasks=[config], task_manager=TaskManager(include_defaults=False),
         num_fewshot=0, batch_size=1, log_samples=False, bootstrap_iters=0,
         random_seed=SEED, numpy_random_seed=SEED, torch_random_seed=SEED, fewshot_random_seed=SEED,
     )
     protocol = [TASK_VERSION, TEMPLATE, config["metric_list"]]
-    if backend == "openai":
-        protocol.extend([POLICY, prompts["harness_evidence"], OUTPUT_TOKENS])
+    if client:
+        protocol.extend([POLICY, prompts["harness_evidence"], OUTPUT_TOKENS, client.output_format])
     record = {
         **summarize_result(results, count), "task": TASK, "task_version": TASK_VERSION,
         "dataset_sha256": checksum, "protocol_sha256": hashlib.sha256(stable_json(protocol).encode()).hexdigest(),
-        "harness_version": harness_version, "backend": backend,
-        "model": client.name if backend == "openai" else "lm-eval dummy",
+        "harness_version": harness_version, "backend": client.provider if client else "smoke",
+        "model": client.name if client else "lm-eval dummy",
+        "output_format": client.output_format if client else None,
         "started_at": timestamp(now), "seed": SEED, "fewshot": 0,
         "source_commit": os.environ.get("GITHUB_SHA"), "workflow_run": os.environ.get("GITHUB_RUN_ID"),
     }

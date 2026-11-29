@@ -81,10 +81,22 @@ def report(ledger):
             if item["backend"] == "smoke":
                 summary = f"Technikai próbafutás · {item['samples']} feldolgozott eset"
             else:
-                summary = (f"{text(item['model'])} · {item['exact_match']:.1%} pontos egyezés "
+                summary = (f"{text(item['backend'])} · {text(item['model'])} · {item['exact_match']:.1%} pontos egyezés "
                            f"· {item['samples']} eset")
             lines.append(f"- {summary} · lm-eval {text(item['harness_version'])} "
                          f"[Eredmény](records/lm-evaluations/{item['id']}.json)")
+    mind_runs = ledger.records("mind-evaluations")
+    if mind_runs:
+        latest = max(mind_runs, key=lambda item: item["checked_at"])
+        lines += [
+            "", "## MIND-small hírrangsorolás", "",
+            (f"{latest['evaluated_impressions']} értékelt megjelenés "
+             f"[Eredmény](records/mind-evaluations/{latest['id']}.json)"),
+            "", "| Rangsor | MRR | nDCG@10 |", "| --- | --- | --- |",
+        ]
+        for key, label in (("popularity", "Népszerűség"), ("category_history", "Korábbi kategóriaérdeklődés")):
+            metrics = latest["metrics"][key]
+            lines.append(f"| {label} | {metrics['mrr']:.4f} | {metrics['ndcg_at_10']:.4f} |")
     return "\n".join(lines) + "\n"
 
 

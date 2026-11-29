@@ -1,4 +1,5 @@
 import argparse
+import os
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -8,7 +9,8 @@ from .epoch import build_baseline
 from .evaluation import resolution_decisions
 from .harness import HarnessError, load_cases, run_harness
 from .learning import benchmark, verified_cases
-from .model import ModelError, OpenAIModel
+from .mind import MindError, run_mind
+from .model import PROVIDERS, ModelClient, ModelError
 from .pipeline import Pipeline
 from .report import write_report
 
@@ -20,7 +22,8 @@ def clock():
 def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
-                                            "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval"))
+                                            "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval",
+                                            "mind-eval"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
@@ -29,7 +32,11 @@ def main():
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--snapshot-date", type=date.fromisoformat)
     parser.add_argument("--baseline-output", type=Path)
-    parser.add_argument("--backend", choices=("smoke", "openai"), default="smoke")
+    parser.add_argument("--backend", choices=("smoke", "configured", *PROVIDERS), default="smoke")
+    parser.add_argument("--model", help="Override the model ID for lm-eval")
+    parser.add_argument("--output-format", choices=("json_schema", "json_object", "prompt"))
+    parser.add_argument("--mind-train", type=Path)
+    parser.add_argument("--mind-dev", type=Path)
     args = parser.parse_args()
     if args.command == "build-epoch-baseline":
         if args.source_dir is None or args.snapshot_date is None:
@@ -45,19 +52,35 @@ def main():
     settings["examples"] = read_json(ROOT / "reviews" / "examples.json")
     settings["datasets"] = read_json(ROOT / "config" / "datasets.json")
     settings["epoch_ai_baseline"] = read_json(ROOT / "config" / "epoch_ai_baseline.json")
+    train = args.mind_train or os.environ.get("ADAM_MIND_TRAIN")
+    dev = args.mind_dev or os.environ.get("ADAM_MIND_DEV")
+    if train and dev:
+        settings["mind_archives"] = (Path(train), Path(dev))
+    elif args.command == "mind-eval" or (args.command == "collect" and (train or dev)):
+        parser.error("Provide both MIND-small archives with ADAM_MIND_TRAIN and ADAM_MIND_DEV")
     validate_registry(settings["datasets"])
     decisions = read_json(ROOT / "reviews" / "resolutions.json")
     ledger = Ledger(args.state, args.output)
-    model = OpenAIModel(settings, prompts)
+    try:
+        model = ModelClient(settings, prompts) if args.command in {"analyze", "self-check"} else None
+    except ModelError as error:
+        parser.exit(1, f"ADAM: {error}\n")
     now = args.at or clock()
     pipeline = Pipeline(ledger, settings, prompts, model, decisions, clock=None if args.at else clock)
     commands = {"collect": pipeline.collect, "analyze": pipeline.analyze,
                 "evaluate": pipeline.evaluate, "self-check": pipeline.self_check}
     if args.command == "report":
         write_report(ledger)
+    elif args.command == "mind-eval":
+        try:
+            result = run_mind(ledger, *settings["mind_archives"], now)
+        except MindError as error:
+            parser.exit(1, f"MIND: {error}\n")
+        print(stable_json(result), end="")
     elif args.command == "lm-eval":
         try:
-            result = run_harness(ledger, args.backend, settings, prompts, now)
+            result = run_harness(ledger, args.backend, settings, prompts, now,
+                                 model=args.model, output_format=args.output_format)
         except (HarnessError, ModelError) as error:
             parser.exit(1, f"lm-eval: {error}\n")
         print(stable_json(result), end="")
@@ -81,8 +104,12 @@ def main():
             candidate_prompts = read_json(args.candidate_prompts) if args.candidate_prompts else prompts
             model_settings = {**settings, "max_calls": len(cases)}
             candidate_settings = {**candidate_settings, "max_calls": len(cases)}
-            result = benchmark(cases, OpenAIModel(model_settings, prompts),
-                               OpenAIModel(candidate_settings, candidate_prompts), settings["minimum_examples"])
+            try:
+                current = ModelClient(model_settings, prompts)
+                candidate = ModelClient(candidate_settings, candidate_prompts, runtime=args.candidate_settings is None)
+            except ModelError as error:
+                parser.exit(1, f"benchmark: {error}\n")
+            result = benchmark(cases, current, candidate, settings["minimum_examples"])
             print(stable_json(result), end="")
             return 0 if result["candidate_passes"] else 1
     else:

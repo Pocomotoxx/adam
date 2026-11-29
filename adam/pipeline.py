@@ -13,6 +13,7 @@ from .evaluation import (
 )
 from .feeds import fetch, govuk_publication, public_observation, read_sources
 from .learning import verified_cases
+from .mind import MindError, run_mind
 from .model import ModelError, probabilities, public_text
 
 AUTO_REVIEW_DAYS = 7
@@ -55,6 +56,11 @@ class Pipeline:
     def collect(self, now):
         collect_datasets(self.ledger, self.datasets, now)
         publish_baseline(self.ledger, self.epoch_ai_baseline, now)
+        if self.settings.get("mind_archives"):
+            try:
+                run_mind(self.ledger, *self.settings["mind_archives"], now)
+            except MindError as error:
+                print(f"MIND mérés függőben: {error}")
         slot = daily_slot(now)
         active = active_forecasts(self.ledger, now)
         if self.ledger.get("collections", slot) and not (needs_analysis(self.ledger, slot) or active):
@@ -86,7 +92,8 @@ class Pipeline:
         evaluated = current_evaluations(self.ledger)
         forecasts = self.ledger.records("forecasts")
         measured = [item for item in self.ledger.records("lm-evaluations") if
-                    item["backend"] == "openai" and item["model"] == self.model.name
+                    item["backend"] == self.model.provider and item["model"] == self.model.name
+                    and item.get("output_format", "json_schema") == self.model.output_format
                     and instant(item["started_at"]) <= now]
         latest_measurement = max(measured, key=lambda item: item["started_at"], default=None)
         due = [(item["id"], day) for item in forecasts for day in HORIZONS
@@ -98,6 +105,7 @@ class Pipeline:
             "roles": ROLES,
             "settings_version": self.settings["version"],
             "prompt_version": self.prompts["version"],
+            "model": self.model.name, "model_provider": self.model.provider,
             "source_status": status or (collection["source_status"] if collection else {}),
             "due_without_verdict": len(due) - scoreable,
             "overdue_unchecked": sum(key not in evaluated for key in due),
@@ -172,7 +180,8 @@ class Pipeline:
         if not feeds_available and not (data.keys() - known_datasets):
             return
         record = {"slot": slot, "topic": topic, "analyzed_at": timestamp(now), "evidence_ids": [],
-                  "model": self.model.name, "prompt_version": self.prompts["version"]}
+                  "model": self.model.name, "model_provider": self.model.provider,
+                  "prompt_version": self.prompts["version"]}
         if not new_entries and not (data.keys() - known_datasets):
             self.ledger.put("analyses", key, {
                 **record, "conclusion": "Nincs új, elemezhető megfigyelés.",
@@ -245,6 +254,7 @@ class Pipeline:
                 str(day): baseline(topic, day, self.ledger, issued) for day in HORIZONS},
             "evidence_ids": refs, "rationale": rationale, "counterargument": counterargument,
             "critic": public_text(verdict["reason"]), "model": self.model.name,
+            "model_provider": self.model.provider,
             "prompt_version": self.prompts["version"], "settings_version": self.settings["version"],
         })
         return key
@@ -266,6 +276,7 @@ class Pipeline:
                 raise ValueError("Review must address every evaluation in its batch")
             self.ledger.put("reviews", key, {
                 "created_at": timestamp(now), "evaluation_ids": refs, "model": self.model.name,
+                "model_provider": self.model.provider,
                 "prompt_version": self.prompts["version"], "finding": public_text(result["finding"]),
                 "possible_cause": public_text(result["possible_cause"]),
                 "suggestion": public_text(result["suggestion"]),

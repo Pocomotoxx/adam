@@ -5,10 +5,23 @@ Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t,
 ## GitHub Actions
 
 1. A `main` ágon legyen elérhető [az ADAM workflow](.github/workflows/adam.yml).
-2. A **Settings → Secrets and variables → Actions** részen add hozzá az `OPENAI_API_KEY` repótitkot. A modellverziót és a hívási keretet a [beállításokban](config/settings.json) lehet módosítani.
+2. A **Settings → Secrets and variables → Actions** részen állítsd be a szolgáltatót és a hozzá tartozó repótitkot az alábbi táblázat szerint.
 3. Az **Actions → ADAM → Run workflow** kézi indítással ellenőrizd a négy jobot. Az első sikeres publikáció létrehozza a `ledger` ágat. A naplóban a naprakész kiértékelés és a **Ki vagyok én?** válasz a generált README-ben olvasható.
 
 Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi ciklus UTC szerint 06:23-kor esedékes. Az ADAM külön commitban menti a megfigyeléseket, majd a napló új állapotából elemzi őket. Egy kihagyott futást a következő indítás pótolhat, és az önellenőrzés naplózza a kihagyott napokat. A GitHub ütemezése késhet vagy kimaradhat. Modellhiba esetén az önellenőrzés a futási adatokból készül, és a következő indítás újrapróbálja a modellválaszt. [A GitHub ütemezési feltételei](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+### Modell-API az ütemezett futáshoz
+
+| `ADAM_PROVIDER` GitHub-változó | Actions-titok | Alapértelmezett `ADAM_MODEL` |
+| --- | --- | --- |
+| `openai` | `OPENAI_API_KEY` | A [beállításokban](config/settings.json) rögzített OpenAI-modell |
+| `groq` | `GROQ_API_KEY` | `openai/gpt-oss-20b` |
+| `openrouter` | `OPENROUTER_API_KEY` | `openai/gpt-oss-20b` |
+| `nvidia-nim` | `NVIDIA_API_KEY` | Add meg a fiókodban elérhető NVIDIA API Catalog chatmodell azonosítóját |
+
+Az `ADAM_MODEL` GitHub-változóval felülírható a modell. Az `ADAM_OUTPUT_FORMAT` opcionális. OpenAI, Groq és OpenRouter alapból `json_schema` módban működik. Az NVIDIA NIM alapból `prompt` módban kapja a JSON-sémát a promptban. A kompatibilis chatmodellekhez `json_object` vagy `json_schema` válaszformátum is választható. Az ADAM minden választ helyben ellenőriz a séma alapján. Az OpenRouter csak olyan útvonalat választhat, amely támogatja a kért paramétereket, és amelynél tiltott az adatgyűjtés. [Groq strukturált válaszok](https://console.groq.com/docs/structured-outputs) · [OpenRouter útválasztás](https://openrouter.ai/docs/guides/routing/provider-selection) · [NVIDIA NIM API](https://build.nvidia.com/)
+
+Ha az `ADAM_PROVIDER` üres, a futás OpenAI-t választ. A kiválasztott szolgáltató adatai kerülnek az elemzési naplóba. Hitelesítési hiba vagy lekérdezési korlát esetén az adott futás szünetelteti a modellhívásokat, a következő ütemezett futás újrapróbálja őket.
 
 ## Kaggle-adatok
 
@@ -39,6 +52,12 @@ Egy új, áttekintett exportból a pillanatkép frissíthető. A parancsban a d�
 python -m adam build-epoch-baseline --source-dir ai_models --snapshot-date 2026-11-29 --baseline-output config/epoch_ai_baseline.json
 ```
 
+## MIND-small automatikus hírrangsorolás
+
+Kutatási futtatón a feltételek szerint beszerzett `MINDsmall_train.zip` és `MINDsmall_dev.zip` helyi elérési útját az `ADAM_MIND_TRAIN` és `ADAM_MIND_DEV` környezeti változó adja meg. Az ütemezett `python -m adam collect` a megadott archívumpárt feldolgozza, és az ellenőrzőösszeg alapján felismeri a már kiértékelt párt. Az eredmény önállóan a `python -m adam mind-eval` paranccsal is előállítható. [MIND dokumentáció](https://msnews.github.io/) · [Microsoft kutatási licenc](https://github.com/msnews/MIND/blob/master/MSR%20License_Data.pdf)
+
+Az ADAM a tanító rész kattintási népszerűségét használja alapnak. A második rangsor az adott megjelenés előtti kattintási előzményekből kategóriaérdeklődést is számol. A két rangsort az elkülönített validációs részen MRR és nDCG@10 alapján méri. A helyi archívumokat a futtató kezeli. A naplóba csak összesített mutatók, darabszámok és az archívumok ellenőrzőösszege kerül. [Hivatalos MIND-metrikák](https://msnews.github.io/#leaderboard)
+
 ## Az előrejelzések értelmezése
 
 Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.
@@ -52,7 +71,7 @@ Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek 
 
 Az [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.13) az `adam_evidence` feladatban 18 magyar esetet pontoz. A modell a forrásszöveg alapján igazolt, ellentmondásos vagy nem eldönthető kategóriába sorolja az állítást. A mérőszám a helyes besorolások aránya. A [rögzített feladatok](evals/adam_evidence.jsonl) határidőket, forráshiányt, helyesbítéseket és történeti adatok értelmezését is lefedik.
 
-Az [ADAM LM Evaluation workflow](https://github.com/Pocomotoxx/adam/actions/workflows/lm-eval.yml) kézzel indítható. A `smoke` mód technikai próbafutás az EleutherAI beépített tesztmodelljével. Az `openai` mód a beállított ADAM-modellt az OpenAI Responses API-n méri, és az `OPENAI_API_KEY` repótitkot használja. Egy teljes mérés 18 API-hívást kezdeményez. A nyilvános napló az összesített eredményt, a modell- és harness-verziót, a mintaszámot, valamint az adatkészlet és a mérési beállítások ellenőrzőösszegét tartalmazza.
+Az [ADAM LM Evaluation workflow](https://github.com/Pocomotoxx/adam/actions/workflows/lm-eval.yml) kézzel indítható. A `smoke` mód technikai próbafutás az EleutherAI beépített tesztmodelljével. A `configured` mód az óránkénti elemzéshez beállított szolgáltatót és modellt méri. Külön `openai`, `groq`, `openrouter` és `nvidia-nim` futás is indítható, opcionális modellazonosítóval. Ha az `ADAM_AUTO_LM_EVAL` GitHub-változó értéke `true`, a `configured` mérés minden hétfőn 03:41 UTC-kor esedékes. Egy teljes modellmérés 18 API-hívást kezdeményez. A nyilvános napló az összesített eredményt, a szolgáltatót, a modell- és harness-verziót, a mintaszámot és az ellenőrzőösszegeket tartalmazza.
 
 Elkülönített Python-környezetben a következő parancsok futtatják a technikai próbát. Az OpenAI mód a `--backend openai` kapcsolóval indítható.
 

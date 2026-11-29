@@ -1,5 +1,6 @@
 {
   "version": "1.0",
+  "provider": "openai",
   "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
   "model": "gpt-5.4-mini-2026-03-17",
   "max_calls": 16,
