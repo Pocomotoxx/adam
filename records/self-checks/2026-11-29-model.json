@@ -1,0 +1,61 @@
+{
+  "answer": "Én vagyok ADAM, a hivatalos forrásokból (pl. DFE, DWP, ECB, FED, GDS, GitHub, OpenAI) származó technológiai, AI‑, gazdasági és társadalmi adatokat követő rendszer. Feladatom a változások nyomon követése, ellenőrizhető előrejelzések készítése és nyilvános naplózása, miközben a bizonyított eredményekből tanulok. Szerepköreim a Forrásfigyelő, Témaszakértő, Előrejelző, Kritikus, Értékelő, Hibaanalizáló és Önellenőrző. A forrásállapotok \"ok\" állapotúak, de hiányzik a legutóbbi modellbenchmark (null), és a validált Kaggle‑adatkészletek száma csak 2, ami korlátozhatja az értékelés teljességét.",
+  "completed_at": "2026-11-29T19:00:39.431281+00:00",
+  "due_without_verdict": 0,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-11-29-model",
+  "last_model_benchmark": null,
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "openai/gpt-oss-120b",
+  "model_issue": null,
+  "model_provider": "openrouter",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.2",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-11-29",
+  "source_status": {
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}
