@@ -14,6 +14,11 @@ from .core import HORIZONS, stable_json
 TEXT = {"type": "string"}
 BOOLEAN = {"type": "boolean"}
 IDS = {"type": "array", "items": TEXT}
+UNSAFE_PARTS = {
+    "url": re.compile(r"https?://", re.IGNORECASE),
+    "html": re.compile(r"<[^>]*>"),
+    "key_pattern": re.compile(r"(?:sk-|gsk_|nvapi-)[a-zA-Z0-9_-]{12,}|gh[pousr]_[a-zA-Z0-9_]{12,}", re.IGNORECASE),
+}
 UNSAFE_TEXT = re.compile(
     r"https?://|<[^>]*>|(?:sk-|gsk_|nvapi-)[a-zA-Z0-9_-]{12,}|gh[pousr]_[a-zA-Z0-9_]{12,}",
     re.IGNORECASE,
@@ -78,9 +83,17 @@ class NoModelRedirects(HTTPRedirectHandler):
 
 def public_text(value, limit=900):
     value = " ".join(value.split())
-    if not value or len(value) > limit or UNSAFE_TEXT.search(value):
-        raise ValueError("Model text failed publication rules")
-    return value
+    # Report only why the text was refused, never the text itself.
+    if not value:
+        reason = "empty"
+    elif len(value) > limit:
+        reason = f"too_long {len(value)}>{limit}"
+    elif UNSAFE_TEXT.search(value):
+        reason = "unsafe_pattern: " + ", ".join(sorted({
+            name for name, pattern in UNSAFE_PARTS.items() if pattern.search(value)}))
+    else:
+        return value
+    raise ValueError(f"Model text failed publication rules ({reason})")
 
 
 def probabilities(result):

@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from adam.model import ModelClient, ModelError
+from adam.model import ModelClient, ModelError, public_text
 
 SETTINGS = {"provider": "groq", "model": "known-groq", "max_calls": 2,
             "max_input_bytes": 1000, "max_output_tokens": 15}
@@ -118,6 +118,15 @@ class ProvidersTests(unittest.TestCase):
     def test_unknown_provider_is_rejected_and_openai_specific_route_is_gone(self):
         with self.assertRaisesRegex(ModelError, "ADAM_PROVIDER must be one of"):
             ModelClient(SETTINGS, PROMPTS, provider="openai", runtime=False)
+
+    def test_publication_rejection_names_the_reason_without_echoing_the_text(self):
+        for text, reason in (("", "empty"), ("a" * 10, "too_long"), ("see https://x.example", "url"),
+                             ("<b>x</b>", "html"), ("token gsk_abcdefghijklmnop", "key_pattern")):
+            with self.subTest(reason=reason), self.assertRaises(ValueError) as caught:
+                public_text(text, 5 if reason == "too_long" else 900)
+            self.assertIn(reason, str(caught.exception))
+            self.assertNotIn("example", str(caught.exception))
+            self.assertNotIn("abcdefgh", str(caught.exception))
 
 
 if __name__ == "__main__":
