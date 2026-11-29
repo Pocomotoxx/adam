@@ -74,7 +74,7 @@ def forecast_outcome(status):
     return "issued" if HEX_ID.fullmatch(status or "") else (status or "unknown")
 
 
-def summarize(state, runs, failure_text, now, days, minimum_cases):
+def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None):
     start = now - timedelta(days=days)
     analyses = load(state, "analyses")
     forecasts = load(state, "forecasts")
@@ -179,6 +179,7 @@ def summarize(state, runs, failure_text, now, days, minimum_cases):
                                for token in item["claim_check"].get("unsupported", [])).most_common(8)),
         "by_model": dict(Counter(f"{item.get('model_provider')}/{item.get('model')}" for item in flagged)),
     }
+    summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
 
@@ -214,6 +215,10 @@ def flags(summary):
         elif high < 0:
             found.append("A modell Brier-pontszáma szignifikánsan jobb a determinisztikus referenciánál "
                          f"(különbség {shadow['model_minus_reference']}, 95%: {low}…{high}).")
+    for item in (summary.get("cadence") or {}).get("sources", []):
+        if item.get("silent"):
+            found.append(f"A(z) {item['source']} forrás {item['days_since_last']} napja csendes, a megfigyelt "
+                         f"leghosszabb szünete {item['longest_gap_days']} nap volt.")
     claims = summary.get("claims") or {}
     if claims.get("records", 0) >= 10 and claims["flagged"] / claims["records"] > 0.2:
         found.append(f"A számellenőrző a szövegek {claims['flagged']}/{claims['records']} részénél talált "
@@ -311,6 +316,36 @@ def render(summary):
             lines.append("- Találatok modellenként: " + ", ".join(
                 f"`{name}` ({count})" for name, count in claims["by_model"].items()))
 
+    cadence = summary.get("cadence")
+    if cadence:
+        lines += ["", "## Ütemmodell a hírfolyamokra (csak riport, az ADAM nem használja)", "",
+                  "A modell az élő hírfolyamok ismétlődő közléseit sorozatokba rendezi, és a megjelenések közti "
+                  "időközökből becsüli, mekkora az esély a következő megjelenésre az utolsó óta eltelt idő "
+                  "ismeretében. A valószínűségek kisminta miatt simítottak. A forrás akkor csendes, ha az "
+                  "eddigi leghosszabb szünete másfélszeresénél is régebben nem közölt.", "",
+                  "| Forrás | Dátumozott elem | Leghosszabb szünet (nap) | Utolsó óta (nap) | Állapot |",
+                  "| --- | --- | --- | --- | --- |"]
+        for item in cadence["sources"]:
+            state = ("csendes" if item.get("silent") else "rendben") if "silent" in item else "kevés adat"
+            lines.append(f"| {item['source']} | {item['dated']}/{item['items']} | {item.get('longest_gap_days', '–')} "
+                         f"| {item.get('days_since_last', '–')} | {state} |")
+        if cadence.get("markers"):
+            lines += ["", "| Forrás | Jelölő | Sorozat | Előfordulás | Medián időköz | Utolsó óta | 3 nap | 5 nap | 10 nap | 20 nap |",
+                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+            for item in cadence["markers"]:
+                chances = " | ".join(f"{item['probability'][day]:.0%}" if item["probability"][day] is not None else "–"
+                                     for day in ("3", "5", "10", "20"))
+                lines.append(f"| {item['source']} | {item['marker']} | {item['label']} | {item['occurrences']} "
+                             f"| {item['median_gap_days']} nap | {item['days_since_last']} nap | {chances} |")
+        else:
+            lines += ["", "Egyik beállított jelölőhöz sem tartozik még legalább négy közlésből álló sorozat."]
+        if cadence.get("backtest"):
+            lines += ["", "Visszamenőleges teszt a hírfolyam saját történetén (minden közlést az előzők alapján becsül):", "",
+                      "| Időtáv | Eset | Ütemmodell Brier | Állandó 50% Brier |", "| --- | --- | --- | --- |"]
+            lines += [f"| {day} nap | {row['n']} | {row['model_brier']} | {row['constant_brier']} |"
+                      for day, row in cadence["backtest"].items()]
+            lines.append("Nagyon kevés eset, ezért csak tájékoztató.")
+
     lines += ["", "## Források", "", "| Forrás | Megfigyelés | Legújabb közlés | Napja | Hibás napok |", "| --- | --- | --- | --- | --- |"]
     for item in summary["sources"]:
         lines.append(f"| {item['source']} | {item['observations']} | {item['newest_publication'] or '–'} "
@@ -330,12 +365,19 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--now", type=instant)
     parser.add_argument("--min-cases", type=int, default=30)
+    parser.add_argument("--cadence", type=Path, help="Az adam.cadence által írt JSON (nem kötelező)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     runs = json.loads(args.runs.read_text(encoding="utf-8")) if args.runs else []
     failure_text = args.failures.read_text(encoding="utf-8", errors="replace") if args.failures else ""
+    cadence = None
+    if args.cadence and args.cadence.is_file():
+        try:
+            cadence = json.loads(args.cadence.read_text(encoding="utf-8"))
+        except ValueError:
+            cadence = None
     report = render(summarize(args.state, runs, failure_text, args.now or datetime.now(UTC),
-                              args.days, args.min_cases))
+                              args.days, args.min_cases, cadence))
     if args.output:
         args.output.write_text(report, encoding="utf-8", newline="\n")
     else:
