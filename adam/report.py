@@ -32,6 +32,24 @@ def report(ledger):
                          f"{len(item['statistics'])} idősor "
                          f"[Ellenőrzési jegyzőkönyv](records/datasets/{item['id']}.json)")
         lines.append("")
+    baselines = ledger.records("ai-baselines")
+    if baselines:
+        item = max(baselines, key=lambda row: (row["snapshot_date"], row["validated_at"]))
+        lines += [
+            "## Epoch AI modelladatok", "",
+            (f"{item['distinct_records_across_files']} különálló modellrekord a négy CSV-ben. "
+             f"A történeti pillanatkép dátuma {item['snapshot_date']}. "
+             f"[Összesítés](records/ai-baselines/{item['id']}.json)"),
+            "", "| Epoch AI kategória | Rekord | Legutolsó közlési dátum |", "| --- | --- | --- |",
+        ]
+        for label, name in (("all", "Teljes tábla"), ("notable", "Figyelemre méltó"),
+                            ("frontier", "Élvonalbeli"), ("large_scale", "Nagy léptékű")):
+            stats = item["cohorts"][label]
+            lines.append(f"| {name} | {stats['models']} | {stats['last_publication_date'] or '–'} |")
+        lines += [
+            "", ("[Epoch AI, Data on AI models](https://epoch.ai/data/ai-models) · "
+                 "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"), "",
+        ]
     lines += ["## Következtetések", ""]
     for item in analyses[:8]:
         lines.append(f"- **{TOPICS[item['topic']]}** · {text(item['conclusion'])} "

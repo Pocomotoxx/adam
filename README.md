@@ -21,6 +21,24 @@ A gyűjtő ellenőrzi a közzétevőt, a verziót, a licencet, a CSV SHA-256 ell
 
 A statisztika történeti háttér az elemző agenteknek. Új, rövid távú előrejelzéshez dátumozott hírfolyam-bejegyzés is kell, a lezárást továbbra is a kijelölt hivatalos hírforrás bizonyítéka alapján kell elvégezni.
 
+## Epoch AI modelladatok
+
+A GitHub Actions az Epoch AI négy CSV-exportjából készült [történeti pillanatképet](config/epoch_ai_baseline.json) is közzéteszi. Az AI-témaszakértő és az előrejelző az éves közlési darabszámokat, a kategóriákat és az adatlefedettséget háttérként kapja meg. A FLOP- és paraméterszám-mediánokhoz csak az Epoch AI `Confident` jelölésű, számszerű rekordjait használjuk. [Epoch AI, Data on AI models](https://epoch.ai/data/ai-models) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+A modellrekordot a normalizált név, szervezet és közlési dátum azonosítja. A táblák átfedhetnek. Az összesítés megőrzi a kategóriánkénti darabszámot, a forrásfájlok SHA-256 ellenőrzőösszegét és az eltérések számát. A hiányzó dátumú rekordok a teljes darabszámban szerepelnek, éves bontásuk nincs. A legutolsó év részleges, és a számok az Epoch AI adatbázisának lefedettségét tükrözik.
+
+A négy eredeti CSV az `ai_models` mappából dolgozható fel. A jelenlegi pillanatkép egyezését ez a parancs ellenőrzi.
+
+```text
+python -m adam validate --source-dir ai_models
+```
+
+Egy új, áttekintett exportból a pillanatkép frissíthető. A parancsban a dátumot az új pillanatkép napjára kell állítani.
+
+```text
+python -m adam build-epoch-baseline --source-dir ai_models --snapshot-date 2026-11-29 --baseline-output config/epoch_ai_baseline.json
+```
+
 ## Az előrejelzések értelmezése
 
 Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.

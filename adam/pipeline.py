@@ -2,6 +2,7 @@ from datetime import date, timedelta
 
 from .core import HORIZONS, ROLES, TOPICS, daily_slot, identifier, instant, timestamp
 from .datasets import collect_datasets, context_for_topic
+from .epoch import baseline_context, publish_baseline
 from .evaluation import (
     baseline,
     capture_matches,
@@ -49,9 +50,11 @@ class Pipeline:
         self.clock = clock
         self.sources = {source["id"]: source for source in settings["sources"]}
         self.datasets = settings.get("datasets", [])
+        self.epoch_ai_baseline = settings.get("epoch_ai_baseline")
 
     def collect(self, now):
         collect_datasets(self.ledger, self.datasets, now)
+        publish_baseline(self.ledger, self.epoch_ai_baseline, now)
         slot = daily_slot(now)
         active = active_forecasts(self.ledger, now)
         if self.ledger.get("collections", slot) and not (needs_analysis(self.ledger, slot) or active):
@@ -97,6 +100,7 @@ class Pipeline:
             "validated_kaggle_datasets": sum(
                 self.ledger.get("datasets", identifier(spec)) is not None for spec in self.datasets
             ),
+            "epoch_ai_baseline_available": bool(baseline_context(self.ledger, self.epoch_ai_baseline, now)),
             "recent_errors": [item["finding"] for item in sorted(
                 self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
             )[:3]],
@@ -143,7 +147,11 @@ class Pipeline:
             return
         topic_sources = [source for source in self.sources.values() if source["topic"] == topic]
         feeds_available = any(status.get(source["id"], {}).get("state") == "ok" for source in topic_sources)
-        data = {entry["id"]: entry for entry in context_for_topic(self.ledger, self.datasets, topic, now)}
+        kaggle = list(context_for_topic(self.ledger, self.datasets, topic, now))
+        epoch = baseline_context(self.ledger, self.epoch_ai_baseline, now) if topic == "ai" else None
+        data = {entry["id"]: entry for entry in kaggle}
+        if epoch:
+            data[epoch["id"]] = epoch
         recent = sorted(
             (entry for entry in entries.values() if entry["topic"] == topic and
              self.ledger.get("observations", entry["id"])["observed_at"] >= timestamp(now - timedelta(days=2))),
@@ -168,7 +176,7 @@ class Pipeline:
         recent_ids = {entry["id"] for entry in recent}
         allowed = recent_ids | data.keys()
         context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior,
-                   "historical_kaggle_statistics": list(data.values()),
+                   "historical_kaggle_statistics": kaggle, "epoch_ai_baseline": epoch,
                    "as_of": timestamp(now), "source_status": {
                        source["id"]: status.get(source["id"], {}) for source in topic_sources}}
         try:
@@ -217,7 +225,7 @@ class Pipeline:
         verdict = self.model.call("critic", {
             "event": event, "probabilities": likelihoods, "rationale": rationale,
             "counterargument": counterargument, "evidence": [entries[ref] for ref in refs if ref in recent_ids],
-            "historical_kaggle_statistics": [data[ref] for ref in refs if ref in data],
+            "historical_datasets": [data[ref] for ref in refs if ref in data],
         })
         if not verdict["accept"]:
             return "critic_rejected"

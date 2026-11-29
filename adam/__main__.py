@@ -1,9 +1,10 @@
 import argparse
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
-from .core import ROOT, Ledger, instant, read_json, stable_json
+from .core import ROOT, Ledger, atomic_text, instant, read_json, stable_json
 from .datasets import collect_datasets, validate_registry
+from .epoch import build_baseline
 from .evaluation import resolution_decisions
 from .learning import benchmark, verified_cases
 from .model import OpenAIModel
@@ -18,17 +19,30 @@ def clock():
 def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
-                                            "report", "validate", "benchmark"))
+                                            "report", "validate", "benchmark", "build-epoch-baseline"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--at", type=instant, help="Szimulált idő (ISO 8601 időzónával)")
     parser.add_argument("--candidate-prompts", type=Path)
     parser.add_argument("--candidate-settings", type=Path)
+    parser.add_argument("--source-dir", type=Path)
+    parser.add_argument("--snapshot-date", type=date.fromisoformat)
+    parser.add_argument("--baseline-output", type=Path)
     args = parser.parse_args()
+    if args.command == "build-epoch-baseline":
+        if args.source_dir is None or args.snapshot_date is None:
+            parser.error("build-epoch-baseline requires --source-dir and --snapshot-date")
+        serialized = stable_json(build_baseline(args.source_dir, args.snapshot_date))
+        if args.baseline_output:
+            atomic_text(args.baseline_output, serialized)
+        else:
+            print(serialized, end="")
+        return 0
     settings = read_json(ROOT / "config" / "settings.json")
     prompts = read_json(ROOT / "config" / "prompts.json")
     settings["examples"] = read_json(ROOT / "reviews" / "examples.json")
     settings["datasets"] = read_json(ROOT / "config" / "datasets.json")
+    settings["epoch_ai_baseline"] = read_json(ROOT / "config" / "epoch_ai_baseline.json")
     validate_registry(settings["datasets"])
     decisions = read_json(ROOT / "reviews" / "resolutions.json")
     ledger = Ledger(args.state, args.output)
@@ -42,6 +56,11 @@ def main():
     elif args.command == "collect-datasets":
         collect_datasets(ledger, settings["datasets"], now)
     elif args.command in {"validate", "benchmark"}:
+        if args.command == "validate" and args.source_dir:
+            saved = settings["epoch_ai_baseline"]
+            reproduced = build_baseline(args.source_dir, date.fromisoformat(saved["snapshot_date"]))
+            if saved != reproduced:
+                raise ValueError("Epoch AI snapshot differs from the supplied CSVs")
         forecasts = {item["id"]: item for item in ledger.records("forecasts")}
         resolution_decisions(decisions, forecasts, settings, now)
         cases = verified_cases(ledger, settings["examples"])
