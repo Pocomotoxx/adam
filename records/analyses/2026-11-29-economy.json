@@ -1,0 +1,27 @@
+{
+  "analyzed_at": "2026-11-29T19:20:46.609083+00:00",
+  "conclusion": "Nincs értelmezhető változás az előzményekhez képest. A jelentés gazdasági témájú forrásokat tartalmaz, de ezek kizárólag az Európai Központi Bank és a Federal Reserve 2026. novemberi kommunikációjára vonatkoznak (azonosítók: 3e4ab83469c2d300bb6821194d3b65bd, 6ecbecc38fc8a396c8e1e742533cd7b1, 8ca702355f581eabc4d3f7f42c50b9ab, d3691401e3c6d2759a80a638c2a7195a, e47f36defe3d375375cd96e8f7767add, 5dbfd518d68cfbb5a4c35fb1601d1181, c18f56c9810f201cd0e111e8350d6fe6, 365b472b721a51585f857cc60bbb8bd4). A történelmi Kaggle-statisztika (d8225f4e236a14f2be74b72375857cde) 2017-ig terjedő GDP-adatokat mutat Magyarországról és az Egyesült Királyságról, de ezek nem kapcsolódnak időben a jelenlegi megfigyelésekhez. Az Epoch AI alapadatok hiányoznak. A források tartalma nem értelmezhető a kivonatok hiánya miatt.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde"
+  ],
+  "evidence_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "3e4ab83469c2d300bb6821194d3b65bd",
+    "6ecbecc38fc8a396c8e1e742533cd7b1",
+    "8ca702355f581eabc4d3f7f42c50b9ab",
+    "d3691401e3c6d2759a80a638c2a7195a",
+    "e47f36defe3d375375cd96e8f7767add",
+    "5dbfd518d68cfbb5a4c35fb1601d1181",
+    "c18f56c9810f201cd0e111e8350d6fe6",
+    "365b472b721a51585f857cc60bbb8bd4"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-11-29-economy",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "prompt_version": "1.2",
+  "schema_version": 1,
+  "slot": "2026-11-29",
+  "topic": "economy",
+  "uncertainty": "A források konkrét gazdasági tartalma ismeretlen, mivel a kivonatok üresek. Nem állapítható meg, hogy a jelenlegi EKB és Fed közlemények változást jeleznének a történelmi GDP-adatokhoz képest."
+}

@@ -1,0 +1,27 @@
+{
+  "analyzed_at": "2026-11-29T19:20:46.609083+00:00",
+  "conclusion": "A GitHub platformon számos új funkció és szabályozási változás jelent meg 2026 novemberében, amelyek főként a számlázás, értesítések és biztonsági eszközök terén mutatnak fejlesztést. A történelmi Kaggle-adatok (d8225f4e236a14f2be74b72375857cde, 5fb49e94e326885ac5cd3dfe2f1846fd) technológiai trendeket mutatnak, de ezek nem kapcsolódnak közvetlenül a jelenlegi megfigyelésekhez. Az Epoch AI alapvonal hiányában nem értékelhető a mesterséges intelligencia terén bekövetkezett változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "3e50853f6b7b5edf1808ae05b5038c9d",
+    "f2495895cb20753ecc6982125b1bac5e",
+    "a72cc9f927d3a66056316a42692ac41a",
+    "e7e99bf547624b652c01724c86572ec2",
+    "221e4d5085a4760bddf6809e47cda411",
+    "b1b8dbeec30dc9a4fd98004a3a80cc1f",
+    "6b95640a5f0a3184a2eff10e86fc7753",
+    "e53d5076e9cb90cb7b50a977fac11f8e"
+  ],
+  "forecast_status": "d2fa4fa59f8a22c2fa8d7d46e590c27b",
+  "id": "2026-11-29-technology",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "prompt_version": "1.2",
+  "schema_version": 1,
+  "slot": "2026-11-29",
+  "topic": "technology",
+  "uncertainty": "Nem ismert, hogy ezen GitHub-változások milyen hatással lesznek a felhasználói élményre vagy a platform használati mutatóira. A történelmi adatok frissítése hiányzik, így a hosszú távú technológiai trendek értékelése nem lehetséges."
+}

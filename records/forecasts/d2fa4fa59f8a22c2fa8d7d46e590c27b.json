@@ -1,0 +1,44 @@
+{
+  "analysis_id": "2026-11-29-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "counterargument": "A GitHub funkciófrissítései rutinszintű technikai fejlesztések, nem stratégiai váltások. A korábbi Kaggle-adatok (d8225f4e236a14f2be74b72375857cde, 5fb49e94e326885ac5cd3dfe2f1846fd) technológiai trendeket mutatnak, de nem kapcsolódnak közvetlenül a GitHub specifikus változásaihoz. A 2026. november 29-i megfigyelések szerint ezek inkrementális fejlesztések, nem meghatározó platformváltások.",
+  "critic": "A jelenség egyértelmű, jövőbeli (2026. december 30.), ellenőrizhető a GitHub hivatalos közleménye alapján (3e50853f6b7b5edf1808ae05b5038c9d), és a számlázási változás konkrét esemény, nem spekuláció vagy általános trend.",
+  "deadlines": {
+    "10": "2026-12-09T19:21:44.759168+00:00",
+    "20": "2026-12-19T19:21:44.759168+00:00",
+    "3": "2026-12-02T19:21:44.759168+00:00",
+    "5": "2026-12-04T19:21:44.759168+00:00"
+  },
+  "event": {
+    "marker": "released",
+    "source_id": "github",
+    "subject": "Copilot code review billing"
+  },
+  "evidence_ids": [
+    "3e50853f6b7b5edf1808ae05b5038c9d"
+  ],
+  "id": "d2fa4fa59f8a22c2fa8d7d46e590c27b",
+  "issued_at": "2026-11-29T19:21:44.759168+00:00",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "probabilities": {
+    "10": 0.4,
+    "20": 0.6,
+    "3": 0.2,
+    "5": 0.3
+  },
+  "prompt_version": "1.2",
+  "proposal_at": "2026-11-29T19:21:15.353077+00:00",
+  "rationale": "A GitHub Blog 2026. november 25-i bejegyzése (3e50853f6b7b5edf1808ae05b5038c9d) konkrét határidőt szab a Copilot code review számlázási változására: 2026. december 30. A téma technológiai jellegű, a forrás engedélyezett jelölői közül a 'released' illeszkedik, mivel számlázási rendszer bevezetésről szól. A dátum egyértelmű, de a megvalósítás szervezeti beállításoktól is függ, ezért a valószínűség mérsékelt.",
+  "resolution_hosts": [
+    "github.blog"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}
