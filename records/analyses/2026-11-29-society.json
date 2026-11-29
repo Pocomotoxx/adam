@@ -1,0 +1,29 @@
+{
+  "analyzed_at": "2026-11-29T19:55:23.841196+00:00",
+  "conclusion": "Nincs korábbi elemzés, így változás nem mérhető. A jelentés társadalmi rendszerekre fókuszál, főként kormányzati irányelvekre és statisztikákra.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd",
+    "fbfd7a6c6459ac3898aa2493fcee77be",
+    "fb6110dc409edc7d86c853e8592454e4",
+    "f654dc340d72072eda1d8d1674eb7452",
+    "f0728b177baba65bad788a935143544e",
+    "ec39745869b2a05b2615cfdf760aa389",
+    "e6271d0ee6a00b840fd7b675b2774e18",
+    "e13a47e16bac2f448352a5e4a5e54ac4",
+    "dc8f7407daffda876b6be027c4376672"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-11-29-society",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "prompt_version": "1.2",
+  "schema_version": 1,
+  "slot": "2026-11-29",
+  "topic": "society",
+  "uncertainty": "A Kaggle-statisztikák 2019-es és korábbi adatok, a kormányzati dokumentumok frissessége és hatékonysága bizonytalan. Az Epoch AI hiánya miatt mesterséges intelligencia trendek nem értékelhetők."
+}
