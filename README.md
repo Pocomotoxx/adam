@@ -93,6 +93,18 @@ Az összehasonlítás mindkét változattal visszajátssza ugyanazokat a holdout
 python -m adam benchmark --state PATH_TO_LEDGER --candidate-prompts PATH_TO_CANDIDATE_JSON
 ```
 
+## Heti megfigyelő riport
+
+Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.
+
+A riport a futások sikerességét, az elkészült elemzések arányát, a hibák okait, az előrejelzések kimeneteit témánként, az `unknown` értékelések arányát, a Brier-pontszámot az alapértékhez képest, a források állapotát és a napló méretét tartalmazza. Szabályalapú észrevételeket is ad. A hétfői futás GitHub Issue-t nyit, a kézi futás ezt kikapcsolhatja. A riport a futás összegzésében és letölthető fájlként is megjelenik.
+
+Helyi próbához a `ledger` ág tartalmát ki kell olvasni egy mappába:
+
+```text
+python -m adam.observer --state PATH_TO_LEDGER --days 7
+```
+
 ## Helyi futtatás
 
 Python 3.13 környezetből, a repó gyökerében

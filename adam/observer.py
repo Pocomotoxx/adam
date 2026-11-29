@@ -1,0 +1,280 @@
+"""Read-only health report for ADAM.
+
+The observer only reads a checked-out ledger and run history. It never writes to the
+ledger, never calls a model, and nothing in the pipeline imports it, so it cannot
+influence what ADAM learns. Run it with:
+
+    python -m adam.observer --state LEDGER_DIR [--runs runs.json] [--failures log.txt]
+"""
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from .core import HORIZONS, TOPICS, instant
+
+PENDING = re.compile(r"Analysis pending for (\d{4}-\d{2}-\d{2})-(\w+): (.+?)\s*$")
+REVIEW_PENDING = re.compile(r"Hibaanalízis pótlásra vár: (.+?)\s*$")
+HEX_ID = re.compile(r"[0-9a-f]{32}")
+
+
+def load(state, kind):
+    records = []
+    for path in sorted((Path(state) / "records" / kind).glob("*.json")):
+        try:
+            records.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    return records
+
+
+def reason_code(text):
+    text = text.strip()
+    detail = text[text.index("(") + 1:].split()[0].strip(":,)") if "(" in text else ""
+    if text.startswith("Model text failed publication rules"):
+        return f"publication_rules:{detail}" if detail else "publication_rules"
+    if text.startswith("Unknown or missing evidence"):
+        return "evidence_ids:empty" if detail == "empty" else "evidence_ids:unknown"
+    return text[:60]
+
+
+def parse_failures(log_text):
+    """Count distinct (slot, topic, reason) failures and every attempt from workflow logs."""
+    attempts = []
+    for line in log_text.splitlines():
+        match = PENDING.search(line)
+        if match and match.group(2) in TOPICS:
+            attempts.append((match.group(1), match.group(2), reason_code(match.group(3))))
+        elif REVIEW_PENDING.search(line):
+            attempts.append(("review", "review", reason_code(REVIEW_PENDING.search(line).group(1))))
+    return attempts
+
+
+def summarize_runs(runs, start):
+    window = [run for run in runs if instant(run["createdAt"].replace("Z", "+00:00")) >= start]
+    return {
+        "total": len(window),
+        "success": sum(run.get("conclusion") == "success" for run in window),
+        "failed": sum(run.get("conclusion") in {"failure", "timed_out"} for run in window),
+        "by_event": dict(Counter(run.get("event", "?") for run in window)),
+    }
+
+
+def current_evaluations(records):
+    replaced = {item.get("supersedes") for item in records}
+    return {(item["forecast_id"], item["horizon_days"]): item
+            for item in records if item["id"] not in replaced}
+
+
+def forecast_outcome(status):
+    return "issued" if HEX_ID.fullmatch(status or "") else (status or "unknown")
+
+
+def summarize(state, runs, failure_text, now, days, minimum_cases):
+    start = now - timedelta(days=days)
+    analyses = load(state, "analyses")
+    forecasts = load(state, "forecasts")
+    collections = load(state, "collections")
+    observations = load(state, "observations")
+    recent = [item for item in analyses if instant(item["analyzed_at"]) >= start]
+    slots = sorted({item["id"] for item in collections if item["id"] >= start.date().isoformat()})
+    expected = len(slots) * len(TOPICS)
+    done = {(item["slot"], item["topic"]) for item in analyses if item["slot"] in slots}
+
+    topics = {}
+    for topic in TOPICS:
+        rows = [item for item in recent if item["topic"] == topic]
+        topics[topic] = {
+            "analyses": len(rows),
+            "funnel": dict(Counter(forecast_outcome(item["forecast_status"]) for item in rows)),
+            "forecasts": sum(item["topic"] == topic and instant(item["issued_at"]) >= start
+                             for item in forecasts),
+        }
+
+    topic_of = {item["id"]: item["topic"] for item in forecasts}
+    evaluations = [item for item in current_evaluations(load(state, "evaluations"))
+                   .values() if item["forecast_id"] in topic_of]
+    outcomes = Counter(item["outcome"] for item in evaluations)
+    unknown_reasons = Counter(item["evidence"].get("reason", "?")
+                              for item in evaluations if item["outcome"] == "unknown")
+    groups = defaultdict(list)
+    for item in evaluations:
+        groups[(topic_of[item["forecast_id"]], item["horizon_days"])].append(item)
+    scorecard = []
+    for topic in TOPICS:
+        for day in HORIZONS:
+            rows = groups.get((topic, day), [])
+            scored = [item for item in rows if item["brier"] is not None]
+            scorecard.append({
+                "topic": topic, "horizon": day, "due": len(rows), "scored": len(scored),
+                "brier": round(sum(item["brier"] for item in scored) / len(scored), 4) if scored else None,
+                "baseline": round(sum(item["baseline_brier"] for item in scored) / len(scored), 4)
+                if scored else None,
+            })
+
+    last_seen, newest_publication = {}, {}
+    for item in observations:
+        source = item["source_id"]
+        last_seen[source] = max(last_seen.get(source, item["observed_at"]), item["observed_at"])
+        if item.get("published_through"):
+            newest_publication[source] = max(newest_publication.get(source, ""), item["published_through"])
+    error_days = Counter()
+    for item in collections:
+        if item["id"] in slots:
+            for source, status in item.get("source_status", {}).items():
+                error_days[source] += status.get("state") == "error"
+    sources = []
+    for source in sorted(last_seen):
+        newest = newest_publication.get(source)
+        sources.append({
+            "source": source, "observations": sum(item["source_id"] == source for item in observations),
+            "newest_publication": newest[:10] if newest else None,
+            "days_since_publication": (now - instant(newest)).days if newest else None,
+            "error_days": error_days[source],
+        })
+
+    attempts = parse_failures(failure_text)
+    distinct = {(slot, topic, reason) for slot, topic, reason in attempts}
+    records_dir = Path(state) / "records"
+    sizes = {kind.name: len(list(kind.glob("*.json"))) for kind in sorted(records_dir.iterdir())
+             if kind.is_dir()} if records_dir.is_dir() else {}
+    total_bytes = sum(path.stat().st_size for path in records_dir.rglob("*.json")) if records_dir.is_dir() else 0
+
+    rate = {topic: topics[topic]["forecasts"] / days for topic in TOPICS}
+    best = {topic: max((row["scored"] for row in scorecard if row["topic"] == topic), default=0)
+            for topic in TOPICS}
+    outlook = {topic: (None if rate[topic] == 0 else max(0, round((minimum_cases - best[topic]) / rate[topic])))
+               for topic in TOPICS}
+
+    summary = {
+        "window_days": days, "generated_at": now.isoformat(timespec="seconds"),
+        "runs": summarize_runs(runs, start) if runs else None,
+        "completeness": {"expected": expected, "done": len(done), "slots": slots},
+        "topics": topics, "outcomes": dict(outcomes), "unknown_reasons": dict(unknown_reasons),
+        "scorecard": scorecard,
+        "failures": {"attempts": len(attempts), "distinct": len(distinct),
+                     "by_reason": dict(Counter(reason for _, _, reason in distinct)),
+                     "by_topic": dict(Counter(topic for _, topic, _ in distinct))},
+        "models": dict(Counter(f"{item['model_provider']}/{item['model']}" for item in recent)),
+        "sources": sources, "ledger": {"records": sizes, "bytes": total_bytes},
+        "outlook": {"minimum_cases": minimum_cases, "best_scored": best, "days_to_minimum": outlook},
+    }
+    summary["flags"] = flags(summary)
+    return summary
+
+
+def flags(summary):
+    found = []
+    runs = summary["runs"]
+    if runs and runs["total"] and runs["success"] / runs["total"] < 0.95:
+        found.append(f"A futások csak {runs['success']}/{runs['total']} arányban sikeresek.")
+    complete = summary["completeness"]
+    if complete["expected"] and complete["done"] / complete["expected"] < 0.9:
+        found.append(f"Az elemzések {complete['done']}/{complete['expected']} része készült el.")
+    blocked = [reason for reason in summary["failures"]["by_reason"]
+               if reason.startswith("http_4") or reason == "missing_api_key"]
+    if blocked:
+        found.append("Szolgáltatói hibakód vagy hiányzó kulcs a naplóban: " + ", ".join(sorted(blocked)) + ".")
+    due = sum(summary["outcomes"].values())
+    if due and summary["outcomes"].get("unknown", 0) / due > 0.5:
+        found.append("Az esedékes értékelések több mint fele `unknown`, a pontozás ezért még kevés.")
+    if not sum(item["forecasts"] for item in summary["topics"].values()):
+        found.append("Az időszakban nem készült előrejelzés.")
+    for item in summary["sources"]:
+        if item["error_days"]:
+            found.append(f"A(z) {item['source']} forrás {item['error_days']} napon hibás volt.")
+        elif item["days_since_publication"] is not None and item["days_since_publication"] > 14:
+            found.append(f"A(z) {item['source']} forrásban {item['days_since_publication']} napja nincs új közlés.")
+    minimum = summary["outlook"]["minimum_cases"]
+    if max(summary["outlook"]["best_scored"].values(), default=0) < minimum:
+        found.append(f"Egyetlen téma-időtáv csoport sem érte el a tanuláshoz szükséges {minimum} pontozott esetet.")
+    return found
+
+
+def percent(part, whole):
+    return f"{part / whole:.0%}" if whole else "–"
+
+
+def render(summary):
+    lines = [f"# ADAM heti riport ({summary['generated_at'][:10]}, {summary['window_days']} nap)", "",
+             "Ez a riport csak olvassa a naplót és a futástörténetet. Nem ír a naplóba, nem hív modellt, "
+             "és az ADAM nem olvassa vissza.", "", "## Észrevételek", ""]
+    lines += [f"- {item}" for item in summary["flags"]] or ["- Nincs kiemelendő eltérés."]
+    runs = summary["runs"]
+    complete = summary["completeness"]
+    lines += ["", "## Működés", ""]
+    if runs:
+        lines.append(f"- Futások: {runs['success']} sikeres / {runs['failed']} sikertelen / {runs['total']} összesen "
+                     f"({percent(runs['success'], runs['total'])}) · {runs['by_event']}")
+    lines.append(f"- Elkészült elemzések: {complete['done']} / {complete['expected']} "
+                 f"({percent(complete['done'], complete['expected'])})")
+    failures = summary["failures"]
+    lines.append(f"- Elemzési hiba a naplókban: {failures['distinct']} különböző ({failures['attempts']} próbálkozás)")
+    for reason, count in sorted(failures["by_reason"].items(), key=lambda row: -row[1]):
+        lines.append(f"  - `{reason}`: {count}")
+    lines.append("- Modellek: " + (", ".join(f"`{name}` ({count})" for name, count in summary["models"].items()) or "–"))
+
+    lines += ["", "## Előrejelzések témánként", "", "| Téma | Elemzés | Kiadott | Kimenetek |", "| --- | --- | --- | --- |"]
+    for topic, item in summary["topics"].items():
+        funnel = ", ".join(f"{name} {count}" for name, count in sorted(item["funnel"].items())) or "–"
+        lines.append(f"| {TOPICS[topic]} | {item['analyses']} | {item['forecasts']} | {funnel} |")
+
+    lines += ["", "## Kiértékelés", ""]
+    if summary["outcomes"]:
+        lines.append("- Kimenetek: " + ", ".join(f"{name} {count}" for name, count in sorted(summary["outcomes"].items())))
+        if summary["unknown_reasons"]:
+            lines.append("- `unknown` okai: " + ", ".join(f"{name} {count}" for name, count in summary["unknown_reasons"].items()))
+        lines += ["", "| Téma | Időtáv | Esedékes | Pontozott | Brier | Alapérték |", "| --- | --- | --- | --- | --- | --- |"]
+        for row in summary["scorecard"]:
+            if row["due"]:
+                lines.append(f"| {TOPICS[row['topic']]} | {row['horizon']} nap | {row['due']} | {row['scored']} "
+                             f"| {row['brier'] if row['brier'] is not None else '–'} "
+                             f"| {row['baseline'] if row['baseline'] is not None else '–'} |")
+    else:
+        lines.append("Még nincs esedékes értékelés.")
+    outlook = summary["outlook"]
+    lines += ["", f"A tanulási kapu csoportonként {outlook['minimum_cases']} pontozott esetet kér. "
+              "Becsült napok az eléréshez a mostani ütem alapján (alsó becslés):", ""]
+    for topic in TOPICS:
+        days = outlook["days_to_minimum"][topic]
+        lines.append(f"- {TOPICS[topic]}: legjobb csoport {outlook['best_scored'][topic]} eset, "
+                     f"{'nincs ütem' if days is None else f'~{days} nap'}")
+
+    lines += ["", "## Források", "", "| Forrás | Megfigyelés | Legújabb közlés | Napja | Hibás napok |", "| --- | --- | --- | --- | --- |"]
+    for item in summary["sources"]:
+        lines.append(f"| {item['source']} | {item['observations']} | {item['newest_publication'] or '–'} "
+                     f"| {item['days_since_publication'] if item['days_since_publication'] is not None else '–'} "
+                     f"| {item['error_days']} |")
+    ledger = summary["ledger"]
+    lines += ["", "## Napló mérete", "", f"- {sum(ledger['records'].values())} rekord, {ledger['bytes'] / 1024:.0f} KiB",
+              "- " + ", ".join(f"{name} {count}" for name, count in sorted(ledger["records"].items()))]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="ADAM heti, csak olvasó riport")
+    parser.add_argument("--state", type=Path, required=True, help="Kiolvasott napló (a records mappa szülője)")
+    parser.add_argument("--runs", type=Path, help="gh run list --json createdAt,conclusion,event kimenete")
+    parser.add_argument("--failures", type=Path, help="Workflow-naplókból kigyűjtött sorok")
+    parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--now", type=instant)
+    parser.add_argument("--min-cases", type=int, default=30)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    runs = json.loads(args.runs.read_text(encoding="utf-8")) if args.runs else []
+    failure_text = args.failures.read_text(encoding="utf-8", errors="replace") if args.failures else ""
+    report = render(summarize(args.state, runs, failure_text, args.now or datetime.now(UTC),
+                              args.days, args.min_cases))
+    if args.output:
+        args.output.write_text(report, encoding="utf-8", newline="\n")
+    else:
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(report, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
