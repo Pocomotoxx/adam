@@ -4,7 +4,7 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 0, lezárt élő értékelés (nap és változat párok): 0
+- Esedékes (kiadott és lejárt) nap: 1, lezárt élő értékelés (nap és változat párok): 0
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
 - Hibás modellválasz: 0, hiányzó modellválasz: 0
@@ -24,7 +24,7 @@ Még nincs közös, élő A–B nap.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-11-29T22:25:50.608929+00:00 (ok), sorok: 10570, dátum nélküli régi sor: 653, érvénytelen: 0
+- Utolsó letöltés: 2026-11-30T04:28:41.525113+00:00 (ok), sorok: 10571, dátum nélküli régi sor: 653, érvénytelen: 0
 - Két napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-11-29T22:25:50.608929+00:00
+Készült: 2026-11-30T04:28:41.525113+00:00
