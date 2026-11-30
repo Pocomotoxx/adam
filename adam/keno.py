@@ -42,7 +42,9 @@ from .core import ROOT, Ledger, atomic_text, identifier, instant, read_json, sta
 SOURCE_URL = "https://bet.szerencsejatek.hu/cmsfiles/keno.html"
 SOURCE_HOST = "bet.szerencsejatek.hu"
 PARSER_VERSION = 1
-MEMORY_VERSION = 1
+MEMORY_VERSION = 2  # 2: the memory also carries the ten-number hit counts
+EXPECTED_TOP_HITS = 2.5  # ten numbers out of 80, twenty drawn: 10 * 20 / 80
+RECENT_HITS = 7
 MAX_BYTES = 8_000_000
 TIMEOUT = 60
 DEADLINE_SECONDS = 120
@@ -359,14 +361,20 @@ def build_memory(ledger, cutoff):
                      key=lambda item: (item["date"], item["id"]))[-WINDOW:]
     if not current:
         text = "Még nincs lezárt saját eset, ezért nincs visszacsatolt hiba."
-        stats = {"cases": 0, "mean_excess_brier": None, "mean_deviation": None}
+        stats = {"cases": 0, "mean_excess_brier": None, "mean_deviation": None, "mean_top10_hits": None,
+                 "recent_top10_hits": []}
     else:
         stats = {"cases": len(current),
                  "mean_excess_brier": round(sum(item["excess_brier"] for item in current) / len(current), 8),
-                 "mean_deviation": round(sum(item["deviation"] for item in current) / len(current), 8)}
+                 "mean_deviation": round(sum(item["deviation"] for item in current) / len(current), 8),
+                 "mean_top10_hits": round(sum(item["top10_hits"] for item in current) / len(current), 4),
+                 "recent_top10_hits": [item["top10_hits"] for item in current[-RECENT_HITS:]]}
         text = (f"Az utolsó {stats['cases']} lezárt saját előrejelzés átlagos Brier-különbsége a 25%-os referenciához "
                 f"képest {stats['mean_excess_brier']:+.6f} (a pozitív érték rosszabb). A 25%-tól vállalt átlagos "
-                f"négyzetes eltérés {stats['mean_deviation']:.6f}. Szabályos húzásnál a helyes alapbecslés minden számra 25%.")
+                f"négyzetes eltérés {stats['mean_deviation']:.6f}. A tíz legmagasabbra rangsorolt számod átlagos találatszáma "
+                f"{stats['mean_top10_hits']:.2f}, véletlenül is ennyi várható (2,50, napi szórás kb. 1,3). Az utolsó napok "
+                f"találatszámai: {', '.join(str(hits) for hits in stats['recent_top10_hits'])}. Szabályos húzásnál a helyes "
+                "alapbecslés minden számra 25%, a találatszám ingadozása pedig szerencse.")
     memory = {"version": MEMORY_VERSION, **stats, "text": text, "evaluation_ids": [item["id"] for item in current]}
     return {**memory, "sha256": sha(memory)}
 
@@ -428,7 +436,7 @@ def series_id(variant, model=None):
     if variant == "reference" or not model:
         return "reference"
     return identifier([variant, model["provider"], model["model"], model["output_format"],
-                       model["prompt_sha256"], MEMORY_VERSION])[:16]
+                       model["prompt_sha256"], MEMORY_VERSION if variant == "b" else 1])[:16]
 
 
 def issue_reference(ledger, now, target, run_id=None, input_sha=None, closed_at=None, draw_count=0):

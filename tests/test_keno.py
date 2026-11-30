@@ -433,6 +433,31 @@ class VariantTests(KenoCase):
         self.assertIn("| reference | `reference` | 1 | 0.187500 | +0.000000 |", text)
 
 
+class MemoryHitCountTests(KenoCase):
+    def test_the_b_memory_carries_the_ten_number_hit_counts_and_the_random_expectation(self):
+        self.load_history()
+        client = FakeClient([[2500] * 80, tilted(100)])
+        self.issue(NOW, client=client, ab=True)
+        self.publish(NOW + timedelta(minutes=3))
+        self.result_day(TARGET, numbers_for(70), now=NOW + timedelta(days=1, hours=1))
+        hits = next(item["top10_hits"] for item in self.ledger.records("keno-evaluations") if item["variant"] == "b")
+        memory = keno.build_memory(self.ledger, NOW + timedelta(days=2))
+        self.assertEqual((memory["cases"], memory["mean_top10_hits"], memory["recent_top10_hits"]),
+                         (1, float(hits), [hits]))
+        self.assertEqual(memory["version"], 2)
+        self.assertIn("2,50", memory["text"])
+        self.assertIn(f"találatszámai: {hits}", memory["text"])
+        empty = keno.build_memory(keno.KenoLedger(Path(self.folder.name) / "other"), NOW)
+        self.assertEqual((empty["cases"], empty["mean_top10_hits"], empty["recent_top10_hits"]), (0, None, []))
+
+    def test_a_keeps_its_series_while_b_starts_a_new_one_when_the_memory_changes(self):
+        model = {"provider": "p", "model": "m", "output_format": "json_object", "prompt_sha256": "x"}
+        self.assertEqual(keno.series_id("a", model), identifier(["a", "p", "m", "json_object", "x", 1])[:16])
+        self.assertEqual(keno.series_id("b", model),
+                         identifier(["b", "p", "m", "json_object", "x", keno.MEMORY_VERSION])[:16])
+        self.assertNotEqual(keno.series_id("b", model), identifier(["b", "p", "m", "json_object", "x", 1])[:16])
+
+
 class RepeatedAttemptTests(KenoCase):
     def test_three_daily_attempts_publish_one_forecast_per_variant_and_call_the_model_once(self):
         self.load_history()
