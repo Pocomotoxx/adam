@@ -1,0 +1,50 @@
+{
+  "analysis_id": "2026-11-30-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A jelentésben szereplő kormányzati dokumentumok (fbfd7a6c6459ac3898aa2493fcee77be-e13a47e16bac2f448352a5e4a5e54ac4) elsősorban útmutatók, konzultációk és kutatási jelentések, nem konkrét bejelentések vagy bevezetések. A DWP online szolgáltatások megszakadása (f0728b177baba65bad788a935143544e) ideiglenes jellegű, nem stratégiai változás. A statisztikai adatok (d8225f4e236a14f2be74b72375857cde-5fb49e94e326885ac5cd3dfe2f1846fd) történelmi trendeket mutatnak, nem jelenlegi eseményeket.",
+  "critic": "Az ec39745869b2a05b2615cfdf760aa389 forrás 2026-os frissítéssel konkrét, jövőbeli tantervi reformot ír le, amely beágyazott digitális műveltséget és új kötelező tantárgyat jelent. Az esemény ellenőrizhető, időhöz kötött és a társadalmi rendszerre vonatkozik.",
+  "deadlines": {
+    "10": "2026-12-10T11:52:59.083039+00:00",
+    "20": "2026-12-20T11:52:59.083039+00:00",
+    "3": "2026-12-03T11:52:59.083039+00:00",
+    "5": "2026-12-05T11:52:59.083039+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dfe",
+    "subject": "nemzeti tanterv átfogalmazás"
+  },
+  "evidence_ids": [
+    "ec39745869b2a05b2615cfdf760aa389"
+  ],
+  "id": "968b9ebb53a640b1a9642240ac83d07a",
+  "issued_at": "2026-11-30T11:52:59.083039+00:00",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "probabilities": {
+    "10": 0.4,
+    "20": 0.6,
+    "3": 0.2,
+    "5": 0.3
+  },
+  "prompt_version": "1.3",
+  "proposal_at": "2026-11-30T11:52:50.173179+00:00",
+  "rationale": "Az ec39745869b2a05b2615cfdf760aa389 forrás 2026. november 29-én frissült, és jelentős nemzeti tantervi átfogalmazást ír le, amely digitális, médiaismereti és pénzügyi műveltséget ágyaz be, valamint új, kötelező állampolgársági oktatást vezet be általános iskolától. Ez társadalmi rendszerreformnak tekinthető, bár a pontos végrehajtási időpont és hatékonyság még bizonytalan.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}
