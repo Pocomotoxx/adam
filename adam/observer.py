@@ -179,6 +179,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None)
                                for token in item["claim_check"].get("unsupported", [])).most_common(8)),
         "by_model": dict(Counter(f"{item.get('model_provider')}/{item.get('model')}" for item in flagged)),
     }
+    try:
+        summary["content"] = readable(recent, forecasts, evaluations, now, start)
+    except (KeyError, TypeError, ValueError):
+        summary["content"] = None
     summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
@@ -233,11 +237,105 @@ def percent(part, whole):
     return f"{part / whole:.0%}" if whole else "–"
 
 
-def render(summary):
+ANALYSES_PER_TOPIC = 2
+FORECASTS_SHOWN = 10
+ISSUE_LIMIT = 60_000  # GitHub allows 65536 characters in an issue body
+OUTCOME_WORDS = {"yes": "igen", "no": "nem", "unknown": "ismeretlen"}
+
+
+def short_ids(text):
+    """Long hex identifiers make prose unreadable; show the first eight characters."""
+    return re.sub(r"\b[0-9a-f]{32}\b", lambda match: f"#{match.group(0)[:8]}", text)
+
+
+def readable(recent, forecasts, evaluations, now, start):
+    """What the model concluded and forecast, assembled by code from the ledger records."""
+    analyses = {topic: [] for topic in TOPICS}
+    quiet = 0
+    for item in sorted(recent, key=lambda row: (row["slot"], row["analyzed_at"]), reverse=True):
+        if item.get("forecast_status") == "no_new_evidence" or item["topic"] not in analyses:
+            quiet += item.get("forecast_status") == "no_new_evidence"
+            continue
+        analyses[item["topic"]].append({
+            "slot": item["slot"], "model": str(item.get("model", "")).split("/")[-1],
+            "status": forecast_outcome(item.get("forecast_status")),
+            "conclusion": item.get("conclusion", ""), "uncertainty": item.get("uncertainty", "")})
+    scored = {(item["forecast_id"], item["horizon_days"]): item for item in evaluations}
+    shown = []
+    for item in sorted(forecasts, key=lambda row: row["issued_at"], reverse=True):
+        rows, open_horizons = [], 0
+        for day in HORIZONS:
+            deadline = instant(item["deadlines"][str(day)])
+            result = scored.get((item["id"], day))
+            if result:
+                outcome = OUTCOME_WORDS.get(result["outcome"], result["outcome"])
+                if result.get("brier") is not None:
+                    outcome += f" (Brier {result['brier']:.3f})"
+            elif deadline > now:
+                outcome = f"nyitott, {max(0, (deadline - now).days)} nap van hátra"
+                open_horizons += 1
+            else:
+                outcome = "lezárásra vár"
+                open_horizons += 1
+            rows.append({"horizon": day, "probability": item["probabilities"][str(day)],
+                         "deadline": deadline.date().isoformat(), "outcome": outcome})
+        if instant(item["issued_at"]) >= start or open_horizons:
+            event = item["event"]
+            shown.append({
+                "topic": item["topic"], "issued": item["issued_at"][:10], "source": event["source_id"],
+                "subject": event["subject"], "marker": event["marker"], "rows": rows,
+                "rationale": item.get("rationale", ""), "counterargument": item.get("counterargument", ""),
+                "critic": item.get("critic", ""), "model": str(item.get("model", "")).split("/")[-1]})
+    return {"analyses": analyses, "quiet_analyses": quiet, "forecasts": shown}
+
+
+def render_content(content, compact=False):
+    per_topic = 1 if compact else ANALYSES_PER_TOPIC
+    limit = FORECASTS_SHOWN // 2 if compact else FORECASTS_SHOWN
+    lines = ["## Elemzések témánként (a modell következtetései)", ""]
+    written = False
+    for topic, items in content["analyses"].items():
+        if not items:
+            continue
+        written = True
+        lines += [f"### {TOPICS[topic]}", ""]
+        for item in items[:per_topic]:
+            status = {"issued": "előrejelzés kiadva", "abstained": "tartózkodott"}.get(item["status"], item["status"])
+            lines += [f"**{item['slot']}** · {item['model']} · {status}", "",
+                      f"> {short_ids(item['conclusion'])}", ">",
+                      f"> *Bizonytalanság:* {short_ids(item['uncertainty'])}", ""]
+        if len(items) > per_topic:
+            lines += [f"({len(items) - per_topic} korábbi elemzés ebben az időszakban nem szerepel itt.)", ""]
+    if not written:
+        lines += ["Ebben az időszakban nem készült érdemi elemzés.", ""]
+    if content["quiet_analyses"]:
+        lines += [f"{content['quiet_analyses']} elemzés azt rögzítette, hogy nincs új, elemezhető megfigyelés.", ""]
+    lines += ["## Előrejelzések és állásuk", ""]
+    if not content["forecasts"]:
+        lines += ["Ebben az időszakban nincs kiadott vagy nyitott előrejelzés.", ""]
+    for item in content["forecasts"][:limit]:
+        lines += [f"### {item['subject']} + `{item['marker']}` ({item['source']}, {TOPICS.get(item['topic'], item['topic'])})", "",
+                  f"Kiadva: {item['issued']} · {item['model']}", "",
+                  "| Időtáv | Valószínűség | Határidő | Kimenet |", "| --- | --- | --- | --- |"]
+        lines += [f"| {row['horizon']} nap | {row['probability']:.0%} | {row['deadline']} | {row['outcome']} |"
+                  for row in item["rows"]]
+        lines += ["", f"*Indoklás:* {short_ids(item['rationale'])}", "",
+                  f"*Ellenérv:* {short_ids(item['counterargument'])}", ""]
+        if item["critic"]:
+            lines += [f"*Kritikus:* {short_ids(item['critic'])}", ""]
+    if len(content["forecasts"]) > limit:
+        lines += [f"({len(content['forecasts']) - limit} további előrejelzés nem szerepel itt.)", ""]
+    return lines
+
+
+def render(summary, compact=False):
     lines = [f"# ADAM heti riport ({summary['generated_at'][:10]}, {summary['window_days']} nap)", "",
              "Ez a riport csak olvassa a naplót és a futástörténetet. Nem ír a naplóba, nem hív modellt, "
              "és az ADAM nem olvassa vissza.", "", "## Észrevételek", ""]
     lines += [f"- {item}" for item in summary["flags"]] or ["- Nincs kiemelendő eltérés."]
+    content = summary.get("content")
+    if content:
+        lines += [""] + render_content(content, compact)
     runs = summary["runs"]
     complete = summary["completeness"]
     lines += ["", "## Működés", ""]
@@ -354,7 +452,12 @@ def render(summary):
     ledger = summary["ledger"]
     lines += ["", "## Napló mérete", "", f"- {sum(ledger['records'].values())} rekord, {ledger['bytes'] / 1024:.0f} KiB",
               "- " + ", ".join(f"{name} {count}" for name, count in sorted(ledger["records"].items()))]
-    return "\n".join(lines) + "\n"
+    text = chr(10).join(lines) + chr(10)
+    if len(text) > ISSUE_LIMIT and content and not compact:
+        return render(summary, compact=True)  # fewer analyses and forecasts, so it still fits in an issue
+    if len(text) > ISSUE_LIMIT:
+        text = text[:ISSUE_LIMIT].rsplit(chr(10), 1)[0] + chr(10) + "(A riport itt le lett vágva.)" + chr(10)
+    return text
 
 
 def main():

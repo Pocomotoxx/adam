@@ -69,6 +69,13 @@ jobs:
           retention-days: 30
       - if: github.event_name == 'schedule' || inputs.issue
         continue-on-error: true
-        run: gh issue create --title "ADAM heti riport $(date -u +%G-W%V)" --body-file "$RUNNER_TEMP/report.md"
+        run: |
+          title="ADAM heti riport $(date -u +%G-W%V)"
+          existing=$(gh issue list --state all --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if test -n "$existing"; then
+            gh issue edit "$existing" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
