@@ -112,5 +112,61 @@ class ContentTests(unittest.TestCase):
         self.assertIn("## Észrevételek", observer.render(summary))
 
 
+def question(lab, key, variable, horizon, target, probability, nwp=None, issued="2026-12-04", threshold=5.0):
+    write(lab, "weather-questions", key, {
+        "variable": variable, "horizon": horizon, "threshold": threshold, "target_date": target,
+        "issued_on": issued, "climatology_probability": probability,
+        "nwp": None if nwp is None else {"value": nwp[0], "probability": nwp[1]}})
+
+
+def resolution(lab, key, outcome):
+    write(lab, "weather-resolutions", key, {"question_id": key, "outcome": outcome})
+
+
+class WeatherSectionTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.state = Path(directory.name) / "ledger"
+        self.lab = Path(directory.name) / "lab"
+        self.state.mkdir()
+
+    def report(self, lab="default"):
+        lab = self.lab if lab == "default" else lab
+        return observer.render(observer.summarize(str(self.state), [], "", NOW, 7, 30, None, lab))
+
+    def test_the_section_lists_the_latest_issue_and_scores_resolved_questions(self):
+        for index, (outcome, nwp) in enumerate(((1, 0.9), (1, 0.8), (0, 0.1), (0, 0.2))):
+            question(self.lab, f"q{index}", "tmax", 3, "2026-12-07", 0.5, (6.5, nwp), issued="2026-12-01")
+            resolution(self.lab, f"q{index}", outcome)
+        question(self.lab, "open-near", "tmax", 5, "2026-12-09", 0.5, (3.4, 0.32))
+        question(self.lab, "open-far", "rain", 20, "2026-12-24", 0.27, threshold=1.0)
+        text = self.report()
+        self.assertIn("## Időjárás-tesztpad (Budapest, kísérleti)", text)
+        self.assertIn("Kiadott kérdés: 6 (2 napon), lezárt: 4, függőben: 2, a következő lezárás 2026-12-14 körül.", text)
+        self.assertIn("| 2026-12-09 (5 nap) | napi maximum > 5.0 °C | 3.4 °C | 32% | 50% |", text)
+        self.assertIn("| 2026-12-24 (20 nap) | csapadék ≥ 1.0 mm | nincs (16 napnál messzebb) | – | 27% |", text)
+        self.assertIn("| napi maximum | 3 nap | 4 | 0.25 | 0.025 | +90.0% |", text)
+        self.assertNotIn("q0", text)
+        self.assertIn("Open-Meteo.com (CC BY 4.0)", text)
+
+    def test_no_lab_an_empty_lab_or_a_broken_record_leaves_the_rest_of_the_report_intact(self):
+        for lab in (None, self.lab):
+            self.assertNotIn("Időjárás-tesztpad", self.report(lab))
+        write(self.lab, "weather-questions", "broken", {"variable": "tmax"})
+        summary = observer.summarize(str(self.state), [], "", NOW, 7, 30, None, self.lab)
+        self.assertIsNone(summary["weather"])
+        self.assertIn("## Észrevételek", observer.render(summary))
+
+    def test_without_resolutions_the_section_says_results_are_still_to_come(self):
+        question(self.lab, "only", "tmax", 3, "2026-12-07", 0.5, (6.5, 0.4))
+        self.assertIn("Még nincs lezárt kérdés", self.report())
+
+    def test_the_observer_still_imports_nothing_from_the_lab_module(self):
+        source = (Path(observer.__file__)).read_text(encoding="utf-8")
+        self.assertNotIn("from .weather", source)
+        self.assertNotIn("import weather", source)
+
+
 if __name__ == "__main__":
     unittest.main()

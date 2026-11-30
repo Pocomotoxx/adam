@@ -11,7 +11,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from . import signals
@@ -74,7 +74,7 @@ def forecast_outcome(status):
     return "issued" if HEX_ID.fullmatch(status or "") else (status or "unknown")
 
 
-def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None):
+def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None, lab=None):
     start = now - timedelta(days=days)
     analyses = load(state, "analyses")
     forecasts = load(state, "forecasts")
@@ -183,6 +183,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None)
         summary["content"] = readable(recent, forecasts, evaluations, now, start)
     except (KeyError, TypeError, ValueError):
         summary["content"] = None
+    try:
+        summary["weather"] = weather_summary(lab, now) if lab else None
+    except (KeyError, TypeError, ValueError):
+        summary["weather"] = None
     summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
@@ -289,6 +293,77 @@ def readable(recent, forecasts, evaluations, now, start):
     return {"analyses": analyses, "quiet_analyses": quiet, "forecasts": shown}
 
 
+ARCHIVE_DELAY_DAYS = 5  # the ERA5 data the lab resolves against appears about five days late
+
+
+def weather_summary(lab_state, now):
+    """The weather lab as seen from its own records. It only reads files and imports nothing from the lab."""
+    questions = load(lab_state, "weather-questions")
+    if not questions:
+        return None
+    outcomes = {item["id"]: item for item in load(lab_state, "weather-resolutions")}
+    pending = [item for item in questions if item["id"] not in outcomes]
+    latest_day = max(item["issued_on"] for item in questions)
+    latest = sorted((item for item in questions if item["issued_on"] == latest_day),
+                    key=lambda item: (item["horizon"], item["variable"], item["threshold"]))
+    scored = defaultdict(lambda: {"n": 0, "paired": 0, "climatology": 0.0, "paired_climatology": 0.0, "nwp": 0.0})
+    for item in questions:
+        result = outcomes.get(item["id"])
+        if not result:
+            continue
+        row = scored[(item["variable"], item["horizon"])]
+        row["n"] += 1
+        row["climatology"] += (item["climatology_probability"] - result["outcome"]) ** 2
+        if item.get("nwp"):
+            row["paired"] += 1
+            row["paired_climatology"] += (item["climatology_probability"] - result["outcome"]) ** 2
+            row["nwp"] += (item["nwp"]["probability"] - result["outcome"]) ** 2
+    table = []
+    for (variable, horizon), row in sorted(scored.items()):
+        table.append({
+            "variable": variable, "horizon": horizon, "resolved": row["n"],
+            "climatology": round(row["climatology"] / row["n"], 4),
+            "nwp": round(row["nwp"] / row["paired"], 4) if row["paired"] else None,
+            "skill": round(1 - row["nwp"] / row["paired_climatology"], 3)
+            if row["paired"] and row["paired_climatology"] else None})
+    next_due = min((date.fromisoformat(item["target_date"]) for item in pending), default=None)
+    return {
+        "issued": len(questions), "resolved": len(outcomes), "pending": len(pending),
+        "days_issued": len({item["issued_on"] for item in questions}),
+        "next_resolution": (next_due + timedelta(days=ARCHIVE_DELAY_DAYS)).isoformat() if next_due else None,
+        "latest_day": latest_day, "latest": latest, "scores": table}
+
+
+def render_weather(weather):
+    lines = ["## Időjárás-tesztpad (Budapest, kísérleti)", "",
+             f"Kiadott kérdés: {weather['issued']} ({weather['days_issued']} napon), lezárt: {weather['resolved']}, "
+             f"függőben: {weather['pending']}"
+             + (f", a következő lezárás {weather['next_resolution']} körül" if weather["next_resolution"] else "") + ".", ""]
+    lines += [f"Legutóbbi kiadás ({weather['latest_day']}): a napi maximumhőmérséklet és a csapadék valószínűsége. "
+              "Az NWP az ECMWF-előrejelzés, a klimatológia az 1991–2020-as átlag.", "",
+              "| Céldátum | Kérdés | NWP-előrejelzés | NWP valószínűség | Klimatológia |", "| --- | --- | --- | --- | --- |"]
+    for item in weather["latest"]:
+        nwp = item.get("nwp")
+        question = (f"napi maximum > {item['threshold']} °C" if item["variable"] == "tmax"
+                    else f"csapadék ≥ {item['threshold']} mm")
+        value = f"{nwp['value']} {'°C' if item['variable'] == 'tmax' else 'mm'}" if nwp else "nincs (16 napnál messzebb)"
+        lines.append(f"| {item['target_date']} ({item['horizon']} nap) | {question} | {value} | "
+                     f"{f'{nwp['probability']:.0%}' if nwp else '–'} | {item['climatology_probability']:.0%} |")
+    lines += [""]
+    if weather["scores"]:
+        lines += ["| Változó | Időtáv | Lezárt | Klimatológia Brier | NWP Brier | NWP javulása |", "| --- | --- | --- | --- | --- | --- |"]
+        for row in weather["scores"]:
+            skill = f"{row['skill']:+.1%}" if row["skill"] is not None else "–"
+            lines.append(f"| {'napi maximum' if row['variable'] == 'tmax' else 'csapadék ≥ 1 mm'} | {row['horizon']} nap "
+                         f"| {row['resolved']} | {row['climatology']} | {row['nwp'] if row['nwp'] is not None else '–'} | {skill} |")
+        lines += ["", "A Brier-pontszámnál a kisebb a jobb, a javulás pozitív, ha az NWP pontosabb a klimatológiánál. "
+                  "Kevés lezárt esetnél a különbség még nem értelmezhető."]
+    else:
+        lines += ["Még nincs lezárt kérdés, az első eredmények a következő lezárás után jönnek."]
+    lines += ["", "Időjárási adatok: Open-Meteo.com (CC BY 4.0), ERA5: Copernicus Climate Change Service információ.", ""]
+    return lines
+
+
 def render_content(content, compact=False):
     per_topic = 1 if compact else ANALYSES_PER_TOPIC
     limit = FORECASTS_SHOWN // 2 if compact else FORECASTS_SHOWN
@@ -336,6 +411,8 @@ def render(summary, compact=False):
     content = summary.get("content")
     if content:
         lines += [""] + render_content(content, compact)
+    if summary.get("weather"):
+        lines += render_weather(summary["weather"])
     runs = summary["runs"]
     complete = summary["completeness"]
     lines += ["", "## Működés", ""]
@@ -469,6 +546,7 @@ def main():
     parser.add_argument("--now", type=instant)
     parser.add_argument("--min-cases", type=int, default=30)
     parser.add_argument("--cadence", type=Path, help="Az adam.cadence által írt JSON (nem kötelező)")
+    parser.add_argument("--lab", type=Path, help="Az időjárás-tesztpad (lab ág) kiolvasott mappája (nem kötelező)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     runs = json.loads(args.runs.read_text(encoding="utf-8")) if args.runs else []
@@ -480,7 +558,7 @@ def main():
         except ValueError:
             cadence = None
     report = render(summarize(args.state, runs, failure_text, args.now or datetime.now(UTC),
-                              args.days, args.min_cases, cadence))
+                              args.days, args.min_cases, cadence, args.lab))
     if args.output:
         args.output.write_text(report, encoding="utf-8", newline="\n")
     else:
