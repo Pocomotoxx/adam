@@ -433,6 +433,33 @@ class VariantTests(KenoCase):
         self.assertIn("| reference | `reference` | 1 | 0.187500 | +0.000000 |", text)
 
 
+class RepeatedAttemptTests(KenoCase):
+    def test_three_daily_attempts_publish_one_forecast_per_variant_and_call_the_model_once(self):
+        self.load_history()
+        client = FakeClient([[2500] * 80, tilted()])
+        for hour in (9, 13, 18):
+            self.issue(datetime(2026, 12, 1, hour, 17, tzinfo=UTC), client=client, ab=True, run_id=f"run{hour}")
+        self.assertEqual(client.calls, 2)
+        self.assertEqual(len(self.ledger.records("keno-forecasts")), 3)
+        self.assertEqual(len(self.ledger.records("keno-requests")), 2)
+
+    def test_a_repeated_import_without_news_leaves_no_extra_report_on_the_same_day(self):
+        draws = history(date(2026, 11, 1), 30)
+        keno.ingest(self.ledger, html_for(draws), {}, NOW)
+        keno.ingest(self.ledger, html_for(draws), {}, NOW + timedelta(hours=4))
+        self.assertEqual(len(self.ledger.records("keno-imports")), 1)
+        keno.ingest(self.ledger, html_for({**draws, "2026-12-01": numbers_for(9)}), {}, NOW + timedelta(hours=5))
+        self.assertEqual(len(self.ledger.records("keno-imports")), 2)  # a new draw is news
+
+    def test_the_report_file_is_rewritten_only_when_more_than_the_timestamp_changes(self):
+        path = Path(self.folder.name) / "README.md"
+        keno.write_if_changed(path, "# A\n\nKészült: 1\n")
+        keno.write_if_changed(path, "# A\n\nKészült: 2\n")
+        self.assertIn("Készült: 1", path.read_text(encoding="utf-8"))
+        keno.write_if_changed(path, "# B\n\nKészült: 3\n")
+        self.assertIn("# B", path.read_text(encoding="utf-8"))
+
+
 class ReplayTests(KenoCase):
     def test_replay_sees_only_earlier_dated_rows_and_is_labelled_historical(self):
         draws = history(date(2026, 1, 1), 40)

@@ -5,7 +5,11 @@ name: ADAM Weather Lab
 # ADAM_WEATHER_LAB is set to true; a manual run always works.
 on:
   schedule:
+    # Three attempts a day because GitHub may delay or skip a scheduled run. The run is idempotent:
+    # today's questions are issued once, and resolving only touches what is due.
     - cron: "17 8 * * *"
+    - cron: "47 12 * * *"
+    - cron: "47 17 * * *"
   workflow_dispatch:
 
 permissions:

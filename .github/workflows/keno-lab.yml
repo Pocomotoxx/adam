@@ -6,7 +6,12 @@ name: ADAM Keno Lab
 # off until the repository variable ADAM_KENO_LAB is true; a manual run always works.
 on:
   schedule:
-    - cron: "17 9 * * *"   # issue tomorrow's forecasts
+    # GitHub may delay or skip scheduled runs, so tomorrow's forecasts are attempted three times a day.
+    # Issuing is idempotent: a day and variant gets at most one official forecast, and the later
+    # attempts only fill what is missing. All of them finish well before the 22:00 UTC deadline.
+    - cron: "17 9 * * *"
+    - cron: "17 13 * * *"
+    - cron: "17 18 * * *"
     - cron: "37 23 * * *"  # import the result and score
   workflow_dispatch:
     inputs:
@@ -36,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 9 * * *' && 'issue' || 'check') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["17 9 * * *", "17 13 * * *", "17 18 * * *"]'), github.event.schedule) && 'issue' || 'check') }}
       ADAM_KENO_AB: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.ab) || format('{0}', vars.ADAM_KENO_AB == 'true') }}
       ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
       ADAM_MODEL: ${{ vars.ADAM_MODEL }}

@@ -411,7 +411,10 @@ def ingest(ledger, body, meta, now, source_url=SOURCE_URL):
             "source_url": source_url, "first_seen_at": timestamp(now), "row_sha256": draw["row_sha256"],
             "source_row": draw["source_row"], "parser_version": PARSER_VERSION, "download_sha256": download})
         report["revisions" if known else "new_results"].append(key)
-    ledger.put("keno-imports", f"keno-import-{stamp}-{download[:8]}", report)
+    informative = bool(report["new_results"] or report["revisions"] or report["conflict_dates"] or report["invalid_rows"])
+    first_today = not any(local_today(instant(item["downloaded_at"])) == today for item in ledger.records("keno-imports"))
+    if informative or first_today:  # repeated attempts on the same day leave no empty reports behind
+        ledger.put("keno-imports", f"keno-import-{stamp}-{download[:8]}", report)
     return report
 
 
@@ -722,6 +725,13 @@ def report(ledger, now):
     return "\n".join(lines) + "\n"
 
 
+def write_if_changed(path, text):
+    """Write the report unless only its last line (the timestamp) differs, to avoid empty commits."""
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    if old.rsplit(chr(10), 2)[0] != text.rsplit(chr(10), 2)[0]:
+        atomic_text(path, text)
+
+
 # ---------------------------------------------------------------- command line
 
 def verify_remote(state, commit):
@@ -813,7 +823,7 @@ def main():
             print("evaluations:", evaluate(ledger, now))
     text = report(ledger, now)
     args.state.mkdir(parents=True, exist_ok=True)
-    atomic_text(args.state / "README.md", text)
+    write_if_changed(args.state / "README.md", text)
     if args.command == "report":
         print(text, end="")
     return 1 if failed else 0

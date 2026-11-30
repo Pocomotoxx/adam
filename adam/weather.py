@@ -311,6 +311,13 @@ def report(ledger, now):
     return "\n".join(lines) + "\n"
 
 
+def write_if_changed(path, text):
+    """Write the report unless only its last line (the timestamp) differs, to avoid empty commits."""
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    if old.rsplit(chr(10), 2)[0] != text.rsplit(chr(10), 2)[0]:
+        atomic_text(path, text)
+
+
 def main():
     parser = argparse.ArgumentParser(description="ADAM időjárás-tesztpad")
     parser.add_argument("command", choices=("run", "report"))
@@ -327,7 +334,7 @@ def main():
             except (URLError, HTTPError, OSError, ValueError, KeyError, TypeError) as error:
                 failed = True
                 print(f"{name} failed: {type(error).__name__}: {error}", file=sys.stderr)
-    atomic_text(args.state / "README.md", report(ledger, now))
+    write_if_changed(args.state / "README.md", report(ledger, now))
     return 1 if failed else 0
 
 

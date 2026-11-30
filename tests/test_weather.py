@@ -135,6 +135,14 @@ class WeatherTests(unittest.TestCase):
         self.assertAlmostEqual(weather.normal_cdf(0), 0.5)
         self.assertLess(weather.rain_probability_from_forecast(0), weather.rain_probability_from_forecast(5))
 
+    def test_the_report_file_is_rewritten_only_when_more_than_the_timestamp_changes(self):
+        path = Path(self.folder.name) / "README.md"
+        weather.write_if_changed(path, "# A\n\nKészült: 1\n")
+        weather.write_if_changed(path, "# A\n\nKészült: 2\n")
+        self.assertIn("Készült: 1", path.read_text(encoding="utf-8"))
+        weather.write_if_changed(path, "# B\n\nKészült: 3\n")
+        self.assertIn("# B", path.read_text(encoding="utf-8"))
+
     def test_module_is_standard_library_only_and_isolated_from_the_pipeline(self):
         source = (ROOT / "adam" / "weather.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
