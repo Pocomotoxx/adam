@@ -1,0 +1,293 @@
+{
+  "cases_digest": "3b2087ac708f78b916005923d607934d",
+  "checked_at": "2026-11-30T20:44:22.441754+00:00",
+  "evaluated_queries": 9,
+  "id": "05ac0b8913c76b7e3bef1588127e1ba5",
+  "implementation": "stdlib-char_wb-3-5-tfidf-1",
+  "k": 6,
+  "metrics": {
+    "tfidf": {
+      "mrr_at_k": 1.0,
+      "recall_at_k": 1.0
+    },
+    "word_overlap": {
+      "mrr_at_k": 0.722222,
+      "recall_at_k": 0.777778
+    }
+  },
+  "protocol_version": 1,
+  "queries": [
+    {
+      "available_records": 100,
+      "id": "ai-codex-holiday-extras",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "7c9520481cf7410443be56c9264d3be2",
+            "528a2ced3d805c19aaae4583b9bc1270",
+            "6c0149749fe19323728f20411558ebbd",
+            "447dc19638385930dac7c1cbf6d49611",
+            "805ea1daa9a6f5fcc80100af25860fae",
+            "092e7167fa82cf987aedb6a66cd2dfe2"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "7c9520481cf7410443be56c9264d3be2",
+            "6c0149749fe19323728f20411558ebbd",
+            "528a2ced3d805c19aaae4583b9bc1270",
+            "d397d3808647dfcb7650aa68722f8e68",
+            "ba066658c85bd7df47bb6ff0cdae6fa0",
+            "805ea1daa9a6f5fcc80100af25860fae"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 100,
+      "id": "ai-vistaprint-advertising",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "7b371dbfdfe15595a617f32ff5e38c5f",
+            "345d13d43837a8c23d2921791dd40174",
+            "8c408ed8011f8180c7d0f99effe1c658",
+            "2e1b2107440088fd3f69a4af131b5015",
+            "66ba7c726e06fd44af321aa864cca3df",
+            "7a5ae2de79821e9d691a8e30e8e6c930"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "returned_ids": [
+            "8c408ed8011f8180c7d0f99effe1c658",
+            "7b371dbfdfe15595a617f32ff5e38c5f",
+            "345d13d43837a8c23d2921791dd40174",
+            "ff3e4c1bdfd0d5b19497a905e32b95da",
+            "feeb99ccba9c2ff22633aa34050015c8",
+            "fe43efc3ca31359e3f62b5078aa18b12"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 100,
+      "id": "ai-codex-plugin-demo",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "0e394231222f5e9768dab6dcf8e0a5be",
+            "092e7167fa82cf987aedb6a66cd2dfe2",
+            "ff3e4c1bdfd0d5b19497a905e32b95da",
+            "ab0aca42f1bb9fa25d67eeb72bdc80fb",
+            "934f3577efc57add2acbaf563e6c0de5",
+            "1628a20ea61fa695f0178a5b9c268f97"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "0e394231222f5e9768dab6dcf8e0a5be",
+            "1628a20ea61fa695f0178a5b9c268f97",
+            "092e7167fa82cf987aedb6a66cd2dfe2",
+            "ff3e4c1bdfd0d5b19497a905e32b95da",
+            "ab0aca42f1bb9fa25d67eeb72bdc80fb",
+            "aa780a06b7f4e3f8012004adbc8171e7"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 30,
+      "id": "economy-ecb-accounts",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "d3691401e3c6d2759a80a638c2a7195a",
+            "8ca702355f581eabc4d3f7f42c50b9ab",
+            "401542ee15bfe2c544ba90f97a28af53",
+            "4d4285fc7fb2b79a1ae35d241ad563fb",
+            "5dbfd518d68cfbb5a4c35fb1601d1181",
+            "979124af75d5f7d0c4bafaef39e5c3d3"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "d3691401e3c6d2759a80a638c2a7195a",
+            "e47f36defe3d375375cd96e8f7767add",
+            "db223f0acd4c84d59254c2e7bbe07fa2",
+            "cd06e9e5a7868f7b6efa5953484c1681",
+            "ca2a70b84e13cd1f7591e5fb584cb39d",
+            "979124af75d5f7d0c4bafaef39e5c3d3"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 30,
+      "id": "economy-ecb-other-decisions",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "6ecbecc38fc8a396c8e1e742533cd7b1",
+            "d3691401e3c6d2759a80a638c2a7195a",
+            "3e4ab83469c2d300bb6821194d3b65bd",
+            "3913d016d0217b615d97871e43d7aa17",
+            "8ca702355f581eabc4d3f7f42c50b9ab",
+            "401542ee15bfe2c544ba90f97a28af53"
+          ]
+        },
+        "word_overlap": {
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_ids": [
+            "e47f36defe3d375375cd96e8f7767add",
+            "db223f0acd4c84d59254c2e7bbe07fa2",
+            "d3691401e3c6d2759a80a638c2a7195a",
+            "cd06e9e5a7868f7b6efa5953484c1681",
+            "ca2a70b84e13cd1f7591e5fb584cb39d",
+            "979124af75d5f7d0c4bafaef39e5c3d3"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 30,
+      "id": "economy-fed-october",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "7e8670f8192b93a8f3443a63fd719bad",
+            "75d3d95a9c3bdc6049fa270c99b1f221",
+            "3ee712c4a2d3d446bce5f40ff67327b0",
+            "102e663cd7eeda270ca8b0aac1271435",
+            "c18f56c9810f201cd0e111e8350d6fe6",
+            "1b12eae282a5e9487e019621eba84d20"
+          ]
+        },
+        "word_overlap": {
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "returned_ids": [
+            "f764a5c0c50b9e896e884b32fdfe1c6a",
+            "e5d17c62fc4bcf5f38252f074883bbad",
+            "c18f56c9810f201cd0e111e8350d6fe6",
+            "a5fe1132272b564729d9f2ea3f228125",
+            "a4e3a9bde7ad019d7801a64d2d8a6cd9",
+            "9ad1784048806203d4ede92b2510361a"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 10,
+      "id": "technology-enterprise-release",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "e53d5076e9cb90cb7b50a977fac11f8e",
+            "f2495895cb20753ecc6982125b1bac5e",
+            "18d873b5c6c906675617fde8d9da67b1",
+            "e7e99bf547624b652c01724c86572ec2",
+            "b1b8dbeec30dc9a4fd98004a3a80cc1f",
+            "221e4d5085a4760bddf6809e47cda411"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "e53d5076e9cb90cb7b50a977fac11f8e",
+            "f2495895cb20753ecc6982125b1bac5e",
+            "18d873b5c6c906675617fde8d9da67b1",
+            "e7e99bf547624b652c01724c86572ec2",
+            "d1d33fea74d8efb9b9f8036544b0dfd7",
+            "b1b8dbeec30dc9a4fd98004a3a80cc1f"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 10,
+      "id": "technology-pinned-repos",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "d1d33fea74d8efb9b9f8036544b0dfd7",
+            "3e50853f6b7b5edf1808ae05b5038c9d",
+            "e7e99bf547624b652c01724c86572ec2",
+            "a72cc9f927d3a66056316a42692ac41a",
+            "b1b8dbeec30dc9a4fd98004a3a80cc1f",
+            "221e4d5085a4760bddf6809e47cda411"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "d1d33fea74d8efb9b9f8036544b0dfd7",
+            "3e50853f6b7b5edf1808ae05b5038c9d",
+            "f2495895cb20753ecc6982125b1bac5e",
+            "e7e99bf547624b652c01724c86572ec2",
+            "e53d5076e9cb90cb7b50a977fac11f8e",
+            "b1b8dbeec30dc9a4fd98004a3a80cc1f"
+          ]
+        }
+      }
+    },
+    {
+      "available_records": 10,
+      "id": "technology-desktop-accounts",
+      "methods": {
+        "tfidf": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "18d873b5c6c906675617fde8d9da67b1",
+            "e53d5076e9cb90cb7b50a977fac11f8e",
+            "f2495895cb20753ecc6982125b1bac5e",
+            "3e50853f6b7b5edf1808ae05b5038c9d",
+            "a72cc9f927d3a66056316a42692ac41a",
+            "b1b8dbeec30dc9a4fd98004a3a80cc1f"
+          ]
+        },
+        "word_overlap": {
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "returned_ids": [
+            "18d873b5c6c906675617fde8d9da67b1",
+            "f2495895cb20753ecc6982125b1bac5e",
+            "e53d5076e9cb90cb7b50a977fac11f8e",
+            "3e50853f6b7b5edf1808ae05b5038c9d",
+            "e7e99bf547624b652c01724c86572ec2",
+            "d1d33fea74d8efb9b9f8036544b0dfd7"
+          ]
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "skipped": []
+}

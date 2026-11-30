@@ -51,3 +51,12 @@ Az ADAM mesterséges intelligencia rendszer vagyok, amely hivatalos forrásokbó
 
 - Technikai próbafutás · 18 feldolgozott eset · lm-eval 0.4.13 [Eredmény](records/lm-evaluations/241c93099f683260d85db2a3bef7986d.json)
 - Technikai próbafutás · 18 feldolgozott eset · lm-eval 0.4.13 [Eredmény](records/lm-evaluations/13a2fe0a0daae6d905e5be1acd677fd3.json)
+
+## Naplómemória keresési mérése
+
+9 pontozott és 0 kihagyott keresés · [Eredmény](records/memory-evaluations/05ac0b8913c76b7e3bef1588127e1ba5.json)
+
+| Rangsor | Recall@6 | MRR@6 |
+| --- | --- | --- |
+| Szóegyezés | 0.778 | 0.722 |
+| TF-IDF | 1.000 | 1.000 |
