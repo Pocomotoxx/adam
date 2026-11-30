@@ -85,6 +85,31 @@ def report(ledger):
                            f"· {item['samples']} eset")
             lines.append(f"- {summary} · lm-eval {text(item['harness_version'])} "
                          f"[Eredmény](records/lm-evaluations/{item['id']}.json)")
+    experiments = {}
+    for item in sorted(ledger.records("forecast-experiments"), key=lambda entry: entry["started_at"]):
+        experiments[item["experiment"]] = item
+    if experiments:
+        lines += ["", "## Előrejelzési kísérletek", ""]
+        status = {"no_holdout": "minta hiányzik", "missing_api_key": "API-kulcs hiányzik",
+                  "partial": "modellhibák a mérés során", "complete": "futtatás befejezve"}
+        for mode, label in (("lightning", "Nemotron Lightning"), ("memory", "Naplómemória"),
+                            ("memory-tfidf", "TF-IDF naplómemória"), ("pair", "Két jelölt ellenőrzése")):
+            if item := experiments.get(mode):
+                lines.append(f"- {label} · {status[item['state']]} · {item['events']} esemény · "
+                             f"{item.get('api_calls', {}).get('total', 0)} API-hívás "
+                             f"[Eredmény](records/forecast-experiments/{item['id']}.json)")
+    memory_runs = ledger.records("memory-evaluations")
+    if memory_runs:
+        item = max(memory_runs, key=lambda row: (row["checked_at"], row["id"]))
+        lines += ["", "## Naplómemória keresési mérése", "",
+                  (f"{item['evaluated_queries']} pontozott és {len(item['skipped'])} kihagyott keresés · "
+                   f"[Eredmény](records/memory-evaluations/{item['id']}.json)")]
+        if item["metrics"]:
+            k = item["k"]
+            lines += ["", f"| Rangsor | Recall@{k} | MRR@{k} |", "| --- | --- | --- |"]
+            for method, label in (("word_overlap", "Szóegyezés"), ("tfidf", "TF-IDF")):
+                metrics = item["metrics"][method]
+                lines.append(f"| {label} | {metrics['recall_at_k']:.3f} | {metrics['mrr_at_k']:.3f} |")
     mind_runs = ledger.records("mind-evaluations")
     if mind_runs:
         latest = max(mind_runs, key=lambda item: item["checked_at"])

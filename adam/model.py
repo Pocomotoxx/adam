@@ -57,6 +57,10 @@ def fields(**properties):
 
 
 PROBABILITIES = fields(**{f"day_{day}": {"type": "number"} for day in HORIZONS})
+REPLAY_CANDIDATE = fields(abstain=BOOLEAN, probabilities=PROBABILITIES, rationale=TEXT, counterargument=TEXT)
+# A reasoning model that answers directly when its thinking is switched off. It is only used as an
+# explicit test candidate, never as the default.
+LIGHTNING_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 SCHEMAS = {
     "analyst": fields(conclusion=TEXT, uncertainty=TEXT, evidence_ids=IDS),
     "forecaster": fields(
@@ -68,6 +72,10 @@ SCHEMAS = {
     "reviewer": fields(finding=TEXT, possible_cause=TEXT, suggestion=TEXT, evaluation_ids=IDS),
     "self_check": fields(answer=TEXT),
     "benchmark": fields(abstain=BOOLEAN, probabilities=PROBABILITIES),
+    # Replay roles of the forecast experiments: two independent candidates and a judge.
+    "benchmark_candidate": REPLAY_CANDIDATE,
+    "benchmark_alternative": REPLAY_CANDIDATE,
+    "benchmark_judge": fields(winner={"type": "string", "enum": ["A", "B", "abstain"]}),
     "harness_evidence": fields(answer={"type": "string", "enum": ["A", "B", "C"]}),
     # Keno lab: 80 probabilities in basis points, number 1 first. The sum of 200000 is checked by the caller.
     "keno": fields(probabilities_bp={"type": "array", "minItems": 80, "maxItems": 80,
@@ -215,6 +223,12 @@ class ModelClient:
                 "Csak a valószínűségeket és a tartózkodást add meg, az as_of időpontban ismert "
                 "bizonyíték alapján."
             )
+            if "deadlines" in data:
+                instructions += (
+                    "\nA deadlines mező rögzíti a négy határidőt. A korábbi elemzések és a naplómemória "
+                    "történeti háttér. Egy régebbi esemény kimenete nem dönti el a mostani eseményt. "
+                    "A megfigyelési URL önmagában nem igazolja az oldal tartalmát."
+                )
         parameters = self.parameters(
             role, f"{POLICY}\n{instructions}{ALIAS_NOTE if mapping else ''}", payload, schema)
         request = Request(
@@ -259,6 +273,9 @@ class ModelClient:
             result["response_format"] = {"type": "json_object"}
         if self.provider == "openrouter":
             result["provider"] = {"require_parameters": True, "data_collection": "deny"}
+        if (self.provider == "nvidia-nim" and self.name == LIGHTNING_MODEL
+                and (role == "harness_evidence" or role.startswith("benchmark"))):
+            result["chat_template_kwargs"] = {"enable_thinking": False}
         return result
 
     def output_text(self, result):

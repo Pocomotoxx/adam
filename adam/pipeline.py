@@ -98,7 +98,7 @@ class Pipeline:
         past_slots = sorted({item["slot"] for item in self.ledger.records("self-checks")
                              if item["slot"] < slot})
         collection = self.ledger.get("collections", slot)
-        evaluated = current_evaluations(self.ledger)
+        evaluated = current_evaluations(self.ledger, now)
         forecasts = self.ledger.records("forecasts")
         measured = [item for item in self.ledger.records("lm-evaluations") if
                     item["backend"] == self.model.provider and item["model"] == self.model.name
@@ -126,7 +126,8 @@ class Pipeline:
                                      for key in ("model", "exact_match", "samples", "started_at")}
             if latest_measurement else None,
             "recent_errors": [item["finding"] for item in sorted(
-                self.ledger.records("reviews"), key=lambda item: item["created_at"], reverse=True
+                (item for item in self.ledger.records("reviews") if instant(item["created_at"]) <= now),
+                key=lambda item: item["created_at"], reverse=True,
             )[:3]],
             "missed_daily_slots": max(0, (date.fromisoformat(slot) -
                                           date.fromisoformat(past_slots[-1])).days - 1) if past_slots else 0,

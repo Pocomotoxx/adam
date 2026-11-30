@@ -6,7 +6,7 @@ from collections import Counter
 from importlib.metadata import PackageNotFoundError, version
 
 from .core import ROOT, identifier, stable_json, timestamp
-from .model import POLICY, PROVIDERS, ModelClient
+from .model import LIGHTNING_MODEL, POLICY, PROVIDERS, SCHEMAS, ModelClient
 
 TASK = "adam_evidence"
 CASES = ROOT / "evals" / f"{TASK}.jsonl"
@@ -16,6 +16,7 @@ OUTPUT_TOKENS = 512
 TASK_VERSION = 1
 SEED = 42
 TEMPLATE = "Bizonyíték:\n{{evidence}}\n\nÁllítás:\n{{claim}}"
+BACKENDS = ("smoke", "configured", "lightning", *PROVIDERS)
 
 
 class HarnessError(ValueError):
@@ -84,8 +85,12 @@ def summarize_result(results, expected):
 
 
 def run_harness(ledger, backend, settings, prompts, now, dataset=CASES, *, model=None, output_format=None):
-    if backend not in {"smoke", "configured", *PROVIDERS}:
+    if backend not in BACKENDS:
         raise HarnessError("Unknown model backend")
+    if backend == "lightning":
+        if model or output_format:
+            raise HarnessError("Use the nvidia-nim backend to override the Lightning preset")
+        backend, model, output_format = "nvidia-nim", LIGHTNING_MODEL, "prompt"
     checksum, count = load_cases(dataset)
     client = None
     if backend != "smoke":
@@ -111,6 +116,9 @@ def run_harness(ledger, backend, settings, prompts, now, dataset=CASES, *, model
     protocol = [TASK_VERSION, TEMPLATE, config["metric_list"]]
     if client:
         protocol.extend([POLICY, prompts["harness_evidence"], OUTPUT_TOKENS, client.output_format])
+        params = client.parameters("harness_evidence", "", "", SCHEMAS["harness_evidence"])
+        if "chat_template_kwargs" in params:
+            protocol.append(params["chat_template_kwargs"])
     record = {
         **summarize_result(results, count), "task": TASK, "task_version": TASK_VERSION,
         "dataset_sha256": checksum, "protocol_sha256": hashlib.sha256(stable_json(protocol).encode()).hexdigest(),

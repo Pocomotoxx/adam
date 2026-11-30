@@ -154,6 +154,22 @@ python -m adam.keno run --state DIR --mode check      # import, lezárás, ponto
 python -m adam.keno report --state DIR
 ```
 
+## Előrejelzési kísérletek és naplómemória
+
+A kísérletek a [példatár](reviews/examples.json) lezárt `holdout` eseteiből indulnak, és a döntéshozatalba nem szólnak bele: csak naplózzák, mit érne egy másik modell, egy naplómemória vagy egy kétjelöltes ellenőrzés. Amíg a példatár üres, az eredmény `no_holdout`. Az `evidence_at_issue` összefoglaló a javaslat elkészítésekor már hozzáférhető tényeket tartalmazza, a határidők az eredeti előrejelzésből jönnek, a jövőbeli adat és a helyesbítések a kiadás utáni időhöz kötöttek.
+
+1. **`lightning`.** A Nemotron 3.5 Lightning (`nvidia/nemotron-3.5-lightning-30b-a3b`) gondolkodás nélküli módban (`enable_thinking: false`) a beállított modellel mérhető össze. Az **ADAM LM Evaluation** workflow `lightning` módban a 18 magyar forrásértékelési feladaton is kipróbálja. Ehhez `NVIDIA_API_KEY` kell.
+2. **`memory`.** Azonos modellel hasonlítja össze a három korábbi összefoglalót és a Git-naplóból visszakeresett, legfeljebb hat bejegyzést. A bejegyzések dátumozott forráshoz vagy igazolt kimenethez tartoznak, a visszakeresés szóegyezéssel történik.
+3. **`memory-tfidf`.** Ugyanez karakter-n-gram TF-IDF rangsorolással. A rangsorolás standard Python-könyvtárral készül, nincs külső függőség.
+4. **`pair`.** Két önálló becslést kér, és a bíró mindkét sorrendben megkapja ugyanazt a két jelöltet. A kísérlet csak akkor fogad el becslést, ha a bíró mindkétszer ugyanazt a jelöltet választja.
+
+Az **ADAM Forecast Experiment** workflow kézzel mindig indítható. Az `ADAM_AUTO_FORECAST_EXPERIMENT` GitHub-változóba írt `lightning`, `memory`, `memory-tfidf` vagy `pair` mód hétfőnként 04:11 UTC-kor fut. Az **ADAM Memory Evaluation** workflow a két rangsorolót azonos címkézett kereséseken hasonlítja össze (Recall@6 és MRR@6), modell és API-kulcs nélkül. Az ütemezett futás addig ki van kapcsolva, amíg az `ADAM_AUTO_MEMORY_EVAL` változó értéke `true` (hétfő 04:51 UTC). Helyi próbához:
+
+```text
+python -m adam forecast-experiment --experiment memory --state PATH_TO_LEDGER --max-events 4
+python -m adam memory-eval --state PATH_TO_LEDGER
+```
+
 ## Heti megfigyelő riport
 
 Az [ADAM Observer workflow](.github/workflows/observer.yml) hetente, hétfőn 07:17 UTC-kor készít állapotjelentést, és kézzel is indítható. A riport csak olvassa a `ledger` ágat és a futástörténetet. Nem ír a naplóba vagy a beállításokba, nem hív modellt, és az ADAM nem olvassa vissza, ezért nem szól bele a tanulásba. Önálló workflow-ban fut saját `concurrency` csoporttal, így hibája nem akadályozza az óránkénti futást.

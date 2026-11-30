@@ -8,11 +8,11 @@ on:
       backend:
         description: Smoke checks the harness. Configured measures the scheduled ADAM model.
         type: choice
-        options: [smoke, configured, groq, openrouter, nvidia-nim, custom]
+        options: [smoke, configured, lightning, groq, openrouter, nvidia-nim, custom]
         default: smoke
         required: true
       model:
-        description: Optional model ID override for this benchmark.
+        description: Optional model ID for an explicitly selected provider or the configured backend.
         type: string
         required: false
 
@@ -45,7 +45,7 @@ jobs:
             *) selected="$ADAM_EVAL_BACKEND" ;;
           esac
           case "$selected" in
-            smoke|groq|openrouter|nvidia-nim|custom) ;;
+            smoke|lightning|groq|openrouter|nvidia-nim|custom) ;;
             *) echo "Invalid ADAM evaluation provider"; exit 1 ;;
           esac
           printf 'backend=%s\n' "$selected" >> "$GITHUB_OUTPUT"
@@ -63,7 +63,7 @@ jobs:
           ADAM_API_KEY: ${{ steps.route.outputs.backend == 'custom' && secrets.ADAM_API_KEY || '' }}
           GROQ_API_KEY: ${{ steps.route.outputs.backend == 'groq' && secrets.GROQ_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ steps.route.outputs.backend == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
-          NVIDIA_API_KEY: ${{ steps.route.outputs.backend == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ (steps.route.outputs.backend == 'nvidia-nim' || steps.route.outputs.backend == 'lightning') && secrets.NVIDIA_API_KEY || '' }}
           HF_HUB_OFFLINE: "1"
           HF_DATASETS_OFFLINE: "1"
           HF_HOME: ${{ runner.temp }}/hf

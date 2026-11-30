@@ -9,10 +9,12 @@ from .core import ROOT, Ledger, atomic_text, instant, read_json, stable_json
 from .datasets import collect_datasets, validate_registry
 from .epoch import build_baseline
 from .evaluation import resolution_decisions
-from .harness import HarnessError, load_cases, run_harness
+from .experiments import EXPERIMENTS, run_experiment
+from .harness import BACKENDS, HarnessError, load_cases, run_harness
 from .learning import benchmark, verified_cases
 from .mind import MindError, run_mind
-from .model import PROVIDERS, ModelClient, ModelError
+from .memory_eval import load_memory_cases, run_memory_evaluation
+from .model import ModelClient, ModelError
 from .pipeline import Pipeline
 from .proposals import propose
 from .proposals import render as render_proposal
@@ -27,7 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description="ADAM hírelemzés és előrejelzés")
     parser.add_argument("command", choices=("collect", "collect-datasets", "analyze", "evaluate", "self-check",
                                             "report", "validate", "benchmark", "build-epoch-baseline", "lm-eval",
-                                            "mind-eval", "propose-examples"))
+                                            "mind-eval", "propose-examples", "forecast-experiment", "memory-eval"))
     parser.add_argument("--state", type=Path, default=Path(".adam-local"))
     parser.add_argument("--examples-output", type=Path,
                         help="propose-examples: write the extended example file here (default reviews/examples.json)")
@@ -38,7 +40,9 @@ def main():
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--snapshot-date", type=date.fromisoformat)
     parser.add_argument("--baseline-output", type=Path)
-    parser.add_argument("--backend", choices=("smoke", "configured", *PROVIDERS), default="smoke")
+    parser.add_argument("--backend", choices=BACKENDS, default="smoke")
+    parser.add_argument("--experiment", choices=EXPERIMENTS)
+    parser.add_argument("--max-events", type=int, default=4)
     parser.add_argument("--model", help="Override the model ID for lm-eval")
     parser.add_argument("--output-format", choices=("json_schema", "json_object", "prompt"))
     parser.add_argument("--mind-train", type=Path)
@@ -52,6 +56,10 @@ def main():
             atomic_text(args.baseline_output, serialized)
         else:
             print(serialized, end="")
+        return 0
+    if args.command == "memory-eval":
+        result = run_memory_evaluation(Ledger(args.state, args.output), args.at or clock(), load_memory_cases())
+        print(stable_json(result), end="")
         return 0
     settings = read_json(ROOT / "config" / "settings.json")
     prompts = read_json(ROOT / "config" / "prompts.json")
@@ -88,6 +96,14 @@ def main():
                                            ensure_ascii=False, indent=2) + "\n")
         sys.stdout.reconfigure(encoding="utf-8")
         print(render_proposal(result), end="")
+    elif args.command == "forecast-experiment":
+        if args.experiment is None or not 1 <= args.max_events <= 200:
+            parser.error("forecast-experiment requires --experiment and 1 to 200 --max-events")
+        try:
+            result = run_experiment(ledger, args.experiment, settings, prompts, now, limit=args.max_events)
+        except (ModelError, ValueError) as error:
+            parser.exit(1, f"forecast-experiment: {error}\n")
+        print(stable_json(result), end="")
     elif args.command == "mind-eval":
         try:
             result = run_mind(ledger, *settings["mind_archives"], now)
@@ -106,6 +122,7 @@ def main():
     elif args.command in {"validate", "benchmark"}:
         if args.command == "validate":
             load_cases(ROOT / "evals" / "adam_evidence.jsonl")
+            load_memory_cases()
         if args.command == "validate" and args.source_dir:
             saved = settings["epoch_ai_baseline"]
             reproduced = build_baseline(args.source_dir, date.fromisoformat(saved["snapshot_date"]))
