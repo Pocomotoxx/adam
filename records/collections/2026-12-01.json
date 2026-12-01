@@ -1,0 +1,51 @@
+{
+  "collected_at": "2026-12-01T21:32:30.757817+00:00",
+  "id": "2026-12-01",
+  "observation_ids": [
+    "023e7f5fcdc334d5b9466c683dec98d3",
+    "20c6973cc47d44eae40fee6d7706287a",
+    "44fd570df6fa1a04f7bcb6a235afb03b",
+    "48a9e8fba9612a8d4df3d33cb6ca5adc",
+    "510681db561c09e44e829e30b0624585",
+    "5765ce128788c317eb8ecc9e76792c1e",
+    "6120c3cf29479ab40c2843f38ac2f858",
+    "89cb7033547c6928fc0de04e419fad3f",
+    "b51b18c0d157ea78284be22d6d7afbab",
+    "c3337141d4c92b6a157b59835dcbdcb5",
+    "c3d35f4f03728955534fa3692e07aa31",
+    "cb8eda56777a868feece0a8b9f172031",
+    "e8aefdc92aa787e4cb28449b3ecde400",
+    "fed11f780536951cbbd7b9f4b58d8b2e"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "kind": "ValueError",
+      "state": "error"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}

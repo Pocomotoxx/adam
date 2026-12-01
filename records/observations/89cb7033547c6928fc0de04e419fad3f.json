@@ -1,0 +1,11 @@
+{
+  "id": "89cb7033547c6928fc0de04e419fad3f",
+  "observed_at": "2026-12-01T21:32:30.757817+00:00",
+  "published_from": "2026-12-01T16:30:00.000000+00:00",
+  "published_through": "2026-12-01T16:30:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/openai-aws-reinvent-2026"
+}
