@@ -1,0 +1,11 @@
+{
+  "id": "0cfa7b2b5e78aca8477486e8115d5648",
+  "observed_at": "2026-12-01T02:35:39.066799+00:00",
+  "published_from": "2026-11-30T00:00:00.000000+00:00",
+  "published_through": "2026-11-30T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+}

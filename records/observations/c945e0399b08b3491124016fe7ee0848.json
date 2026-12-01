@@ -1,0 +1,11 @@
+{
+  "id": "c945e0399b08b3491124016fe7ee0848",
+  "observed_at": "2026-12-01T02:35:39.066799+00:00",
+  "published_from": "2026-11-30T23:04:03.000000+00:00",
+  "published_through": "2026-11-30T23:04:03.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps"
+}
