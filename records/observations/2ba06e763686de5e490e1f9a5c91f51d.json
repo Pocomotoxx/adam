@@ -1,0 +1,11 @@
+{
+  "id": "2ba06e763686de5e490e1f9a5c91f51d",
+  "observed_at": "2026-12-02T17:35:50.266732+00:00",
+  "published_from": "2026-12-02T00:00:00.000000+00:00",
+  "published_through": "2026-12-02T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+}

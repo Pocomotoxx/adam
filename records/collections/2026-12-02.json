@@ -1,0 +1,53 @@
+{
+  "collected_at": "2026-12-02T17:35:50.266732+00:00",
+  "id": "2026-12-02",
+  "observation_ids": [
+    "184f32f3fb7808844d3e673df324740c",
+    "2ba06e763686de5e490e1f9a5c91f51d",
+    "527c29649484e8c0d42718f8f017e13c",
+    "66a0c597cdc460d69b6eac6b9a353093",
+    "6dedf52a5b3b3b104610cd962d6c8a7e",
+    "7353b5f1c3c491ae7b6fef3e5a199e7e",
+    "8f9623a7321320335ce1f7e8d1f0b2ef",
+    "a32d8d84cd31234b1fc5267fec95bce7",
+    "b0503011675d2dacc757db0026b28bdd",
+    "b80bdaacf8a67441a822136f854eb104",
+    "cccf4d3d1e8d6fd2570ae0f34d8e4ff0",
+    "d7a2c3722f5a74416df8fbd010870ee2",
+    "dcd361e345f31622198189c2e7a846f4",
+    "e06a77f68bc15716398a3aa6903b1eca",
+    "ea2adeda4dae037272eba24b6f136b94",
+    "f44d245a8e799213c6893e7f10289b26"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "kind": "ValueError",
+      "state": "error"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}
