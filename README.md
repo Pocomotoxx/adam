@@ -4,7 +4,7 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 2, lezárt élő értékelés (nap és változat párok): 3
+- Esedékes (kiadott és lejárt) nap: 2, lezárt élő értékelés (nap és változat párok): 6
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
 - Hibás modellválasz: 0, hiányzó modellválasz: 0
@@ -15,22 +15,22 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 | Változat | Sorozat | Lezárt nap | Brier | Különbség a referenciától | Eltérés 25%-tól | Top 10 találat |
 | --- | --- | --- | --- | --- | --- | --- |
-| a | `da5004b6518f1e10` | 1 | 0.187500 | +0.000000 | 0.000000 | 4.00 |
-| b | `dc17285a6c826ac7` | 1 | 0.187500 | +0.000000 | 0.000000 | 4.00 |
-| reference | `reference` | 1 | 0.187500 | +0.000000 | 0.000000 | 4.00 |
+| a | `da5004b6518f1e10` | 2 | 0.187500 | +0.000000 | 0.000000 | 2.50 |
+| b | `dc17285a6c826ac7` | 2 | 0.187500 | +0.000000 | 0.000000 | 2.50 |
+| reference | `reference` | 2 | 0.187500 | +0.000000 | 0.000000 | 2.50 |
 
 A referencia Brier-pontja minden szabályos húzáson pontosan 0.1875. A Brier-pontszámnál a kisebb a jobb. A "Különbség a referenciától" a vállalt többlet-Brier.
 
 ## A és B párosított összevetése
 
-- Közös húzások száma: 1
+- Közös húzások száma: 2
 - B mínusz A átlagos Brier: +0.000000 (negatív érték a visszacsatolás javára szól)
 - Átlagos eltérés 25%-tól: A 0.000000, B 0.000000
 - 30 közös nap alatt az eredmény csak működési próba, nem következtetés.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-01T12:06:14.626491+00:00 (ok), sorok: 10572, dátum nélküli régi sor: 653, érvénytelen: 0
+- Utolsó letöltés: 2026-12-02T06:59:36.430835+00:00 (ok), sorok: 10573, dátum nélküli régi sor: 653, érvénytelen: 0
 - Két napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-01T12:06:14.626491+00:00
+Készült: 2026-12-02T06:59:36.430835+00:00
