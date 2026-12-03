@@ -1,0 +1,132 @@
+{
+  "collected_at": "2026-12-03T13:06:52.544860+00:00",
+  "id": "2026-12-03",
+  "observation_ids": [
+    "007230eba290795d96d4cbd2b0d4e038",
+    "016d88dbd3982743fa26b17df62ced59",
+    "0c26fac9c49f8b03556a387f2a75dc74",
+    "0dd15cd40a49af71c1b95567464cb567",
+    "1188026c071d78563d29de353bfa4e1e",
+    "122eefce53c2eec47036e1081cffa05f",
+    "176ce606dd263e34fc98d059986604cd",
+    "177190b65710e457ccbba7157bab5df5",
+    "18dcf3129a097e1042c59e50d644bf18",
+    "1cf6b4a916a2d68f34a06003cf8acc30",
+    "1d9598eb04e4a78e3b14d71757aabb48",
+    "345c38ada696dc2237377c7deea92e88",
+    "3ebe97e1655f65b88e3e949f9a509c62",
+    "3f098c83afdd3d7dfb17a77bc996ea28",
+    "401ce94cfac760f924b6c51801fe7fa2",
+    "4195b73acc02b0896ae89a91bdd2aae6",
+    "44368714a3f542ac71f5227e4b4af089",
+    "4ad2de7b1e23500f47ca85538a236c64",
+    "4f5d3e495acc642fb5e722cd29eb41d4",
+    "55203c090ec9d43d46149d33050bacd3",
+    "58d120c78e0616950480cad8f9e53c70",
+    "5b7e5b0c47233a89b60566f8c70325b0",
+    "5bef0246e3639dd849ee51ab7e712b70",
+    "5c3bc56e3add8fcffcbd70ba47d87aac",
+    "5c5fba3de96a1fda09e0390da85cba8e",
+    "5c9272ff44ca842aa67853986eee9cc9",
+    "5f2e077e95d46cf09794803762264465",
+    "64b08a65ef5c115f66c926960f198c54",
+    "65b863027d136c81119128e2722b4667",
+    "66861bb7c135e1779b94c6033536d6b0",
+    "668c54a5cd3b9d21f414979107018319",
+    "67afe72519195029f73ea6e4377fbd75",
+    "6da0ba5d85a2bdb49a6ee1346b5eb99f",
+    "71b88dbb58d049edc128542c7249f50c",
+    "71c54be6f854503c61c5bdd0b3cb6098",
+    "7339dbd91a759e4cd2c63b2a53606b3f",
+    "75c83e5d07c8326f934fc42557ecd82f",
+    "76956967c51b84aeb022546cf397018e",
+    "78dcab03e3b188fc6d63f640580da343",
+    "79950cdd54ae0036862acaeddf87b170",
+    "7fb82be13faa390e81aea023b99d2757",
+    "81633661d5af6ef4989e4186efd8fbaa",
+    "8240b56d0436a1b1110b1e6e0a226145",
+    "82a1a949cfef4ed2b3343478f1d8ec7b",
+    "83690d98b77a0dc1390f7f112f0c8085",
+    "842e923ca0b35a9a66337479099cc58c",
+    "855b2b28b9a5631bed388c2a32edc391",
+    "8623edea2e453b2b6e9bafb37083e2ba",
+    "8f10e45f318001058b06e8594165eaae",
+    "920667188fe1a80cb51fb1105c25e614",
+    "9375917ea708b2fd55d9a1172f74a996",
+    "948b089c0c3cad328f8e088be014612b",
+    "972ba7bb387149c2bae53087e4b53df1",
+    "98487abce68741dcb40503f995de63ca",
+    "9c062f6ddce08222e2bbe838e35ac199",
+    "9d0705905f26448ec2ffc3f60195f9d3",
+    "9f2238402ba18bfb40f9dcc3da7bec9d",
+    "a0f63d4ef47bb01dbee9b2291867a952",
+    "a40505d216b9deb62b557182f2044b9e",
+    "a41beecc3517c4242a4bc15dfa62eb7f",
+    "a44d461825baa2bbba023d19381e3e56",
+    "a6f959d8ba05306d5e688db6ad89e948",
+    "a78520565b860273b7c888b5a177db37",
+    "a92e4621a5835ebfba4e8ec46feba7dd",
+    "ab1cbcc6b1461a8b92f8fd5959a52659",
+    "ac568ca0925c4cbd23f48109d6d833af",
+    "b983503bee1ce0a6e3f1f396f7b0da0f",
+    "bbf4c953780bee468ac2a9831fe76ce0",
+    "c15bd23669c603dac9e5cc6444014661",
+    "c2c66ee7a62c0f073d64c55792199666",
+    "c3a446805f502459d1baa43f384f15bf",
+    "c6475485a1b747d3364a3bdbb5a66da0",
+    "cc869da16329e352fb2b3befbce93b37",
+    "cdd80488d94865c43ccc402a06df9eea",
+    "ce25aac82fc25227cff7c042f4df0bdf",
+    "cebb604fbc2ba6e45f1ba388450e0c2e",
+    "d3ff0006d982eb0bc17921126990013e",
+    "d7a268c84c091760310490c357d4c355",
+    "d804511876a6dcf7c76d6cc8d7eeb5c5",
+    "da21d8e55e6ea836a8021a25128393e6",
+    "e3fdb6f4bab33fbabfc76822e0f3f776",
+    "e49865fe45b358f07c1f4ab6e911be3b",
+    "e72d3e7a610e4b288a8af3b9e6467d7a",
+    "f5d97645d50ac2a7ff36fd5734afe36f",
+    "f7ab148f460f2aade98ef6129b47d2ea",
+    "fc000c0609d992feea6873d81f5d43c1",
+    "fe33eb764c2ad4c52e3de2e955275c71"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 25,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}

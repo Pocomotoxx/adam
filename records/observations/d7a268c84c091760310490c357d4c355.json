@@ -1,0 +1,11 @@
+{
+  "id": "d7a268c84c091760310490c357d4c355",
+  "observed_at": "2026-12-03T13:06:52.544860+00:00",
+  "published_from": "2026-11-06T15:00:02.000000+00:00",
+  "published_through": "2026-11-06T15:00:02.000000+00:00",
+  "schema_version": 1,
+  "source_id": "ieee-spectrum",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://spectrum.ieee.org/mmx-mission-to-phobos"
+}

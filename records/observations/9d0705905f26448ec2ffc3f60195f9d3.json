@@ -1,0 +1,11 @@
+{
+  "id": "9d0705905f26448ec2ffc3f60195f9d3",
+  "observed_at": "2026-12-03T13:06:52.544860+00:00",
+  "published_from": "2026-12-02T20:00:00.000000+00:00",
+  "published_through": "2026-12-02T20:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/business/customer-stories/leave-a-nest"
+}

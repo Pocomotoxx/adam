@@ -1,0 +1,11 @@
+{
+  "id": "78dcab03e3b188fc6d63f640580da343",
+  "observed_at": "2026-12-03T13:06:52.544860+00:00",
+  "published_from": "2026-12-02T13:44:10.000000+00:00",
+  "published_through": "2026-12-02T13:44:10.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/"
+}

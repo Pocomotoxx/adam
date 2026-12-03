@@ -1,0 +1,11 @@
+{
+  "id": "5c5fba3de96a1fda09e0390da85cba8e",
+  "observed_at": "2026-12-03T13:06:52.544860+00:00",
+  "published_from": "2026-12-02T20:00:00.000000+00:00",
+  "published_through": "2026-12-02T20:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+}

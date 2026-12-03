@@ -1,0 +1,11 @@
+{
+  "id": "c15bd23669c603dac9e5cc6444014661",
+  "observed_at": "2026-12-03T13:06:52.544860+00:00",
+  "published_from": "2026-12-01T20:08:10.000000+00:00",
+  "published_through": "2026-12-01T20:08:10.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/"
+}
