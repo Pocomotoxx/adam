@@ -9,12 +9,14 @@
   "minimum_examples": 30,
   "claim_check": "flag",
   "sources": [
-    {"id": "github", "topic": "technology", "url": "https://github.blog/changelog/feed/", "hosts": ["github.blog"], "markers": ["public preview", "generally available", "release candidate", "released"], "timezone": "UTC"},
+    {"id": "github", "topic": "technology", "url": "https://github.blog/changelog/feed/", "hosts": ["github.blog", "blog.github.com"], "markers": ["public preview", "generally available", "release candidate", "released"], "timezone": "UTC"},
     {"id": "openai", "topic": "ai", "url": "https://openai.com/news/rss.xml", "hosts": ["openai.com", "www.openai.com"], "markers": ["introducing", "available", "release", "launch"], "timezone": "America/Los_Angeles"},
     {"id": "ecb", "topic": "economy", "url": "https://www.ecb.europa.eu/rss/press.html", "hosts": ["www.ecb.europa.eu"], "markers": ["monetary policy decisions", "bank lending survey", "economic bulletin", "consumer expectations survey"], "timezone": "Europe/Berlin"},
     {"id": "dwp", "topic": "society", "url": "https://www.gov.uk/government/organisations/department-for-work-pensions.atom", "hosts": ["www.gov.uk"], "markers": ["launch", "opens", "announces", "rollout", "reform"], "timezone": "Europe/London"},
     {"id": "dfe", "topic": "society", "url": "https://www.gov.uk/government/organisations/department-for-education.atom", "hosts": ["www.gov.uk"], "markers": ["launch", "opens", "announces", "rollout", "reform"], "timezone": "Europe/London"},
     {"id": "gds", "topic": "society", "url": "https://www.gov.uk/government/organisations/government-digital-service.atom", "hosts": ["www.gov.uk", "gds.blog.gov.uk"], "markers": ["launch", "opens", "announces", "rollout", "reform"], "timezone": "Europe/London"},
-    {"id": "fed", "topic": "economy", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml", "hosts": ["www.federalreserve.gov"], "markers": ["fomc statement", "minutes", "implementation note"], "timezone": "America/New_York"}
+    {"id": "fed", "topic": "economy", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml", "hosts": ["www.federalreserve.gov"], "markers": ["fomc statement", "minutes", "implementation note"], "timezone": "America/New_York"},
+    {"id": "arstechnica", "topic": "technology", "url": "https://feeds.arstechnica.com/arstechnica/index", "hosts": ["feeds.arstechnica.com", "arstechnica.com"], "markers": [], "press": true, "timezone": "UTC"},
+    {"id": "ieee-spectrum", "topic": "technology", "url": "https://spectrum.ieee.org/feeds/feed.rss", "hosts": ["spectrum.ieee.org"], "markers": [], "press": true, "timezone": "UTC"}
   ]
 }

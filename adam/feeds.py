@@ -134,7 +134,8 @@ def parse_feed(body, source, observed):
             "updated_at": updated or None,
             "observed_at": timestamp(observed),
             "title": title,
-            "excerpt": plain_text(summary, 700),
+            # Press feeds may carry whole articles; only their headline and link are ever used.
+            "excerpt": "" if source.get("press") else plain_text(summary, 700),
         }
     if items and not entries:
         raise ValueError("Feed contains no usable entries")

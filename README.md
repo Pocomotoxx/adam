@@ -1,6 +1,6 @@
 # ADAM
 
-Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t, a gazdaságot és a társadalmi rendszerek változásait. Következtetéseit és a 3, 5, 10 és 20 napos előrejelzések eredményeit a [nyilvános naplóágon](https://github.com/Pocomotoxx/adam/tree/ledger) teszi közzé. A források között a GitHub, az OpenAI, az Európai Központi Bank, a Federal Reserve és három brit kormányzati szerv hírfolyama szerepel. A listát a [forráskonfiguráció](config/settings.json) tartalmazza.
+Az ADAM hivatalos RSS- és Atom-forrásokból követi a technológiát, az AI-t, a gazdaságot és a társadalmi rendszerek változásait. Következtetéseit és a 3, 5, 10 és 20 napos előrejelzések eredményeit a [nyilvános naplóágon](https://github.com/Pocomotoxx/adam/tree/ledger) teszi közzé. A források között a GitHub, az OpenAI, az Európai Központi Bank, a Federal Reserve és három brit kormányzati szerv hírfolyama szerepel. A listát a [forráskonfiguráció](config/settings.json) tartalmazza. A technológiai témát két sajtóforrás, az Ars Technica és az IEEE Spectrum is bővíti, kizárólag megfigyelőként: nincs jelölőjük, ezért az előrejelző nem alapozhat rájuk eseményt, az előrejelzésnek legalább egy hivatalos forrás bizonyítékát kell hivatkoznia, a modell csak a címet és a linket kapja (a cikk szövegét nem), és csak a 7 napnál frissebb cikkek számítanak. A témánkénti legfeljebb 8 hírt a források körben adják, hogy egy bőbeszédű forrás ne szoríthassa ki a többit.
 
 ## GitHub Actions
 

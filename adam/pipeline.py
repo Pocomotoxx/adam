@@ -20,6 +20,36 @@ from .mind import MindError, run_mind
 from .model import ModelError, probabilities, public_text
 
 AUTO_REVIEW_DAYS = 7
+CONTEXT_ENTRIES = 8
+PRESS_MAX_AGE_DAYS = 7
+
+
+def newest_first(entry):
+    return (entry["published_from"] or "", entry["id"])
+
+
+def fair_recent(candidates, limit=CONTEXT_ENTRIES):
+    """The newest entries, taken in turns from every source so a prolific one cannot crowd out the rest."""
+    queues = {}
+    for entry in sorted(candidates, key=newest_first, reverse=True):
+        queues.setdefault(entry["source_id"], []).append(entry)
+    chosen = []
+    while queues and len(chosen) < limit:
+        for source in list(queues):
+            if len(chosen) == limit:
+                break
+            chosen.append(queues[source].pop(0))
+            if not queues[source]:
+                del queues[source]
+    return sorted(chosen, key=newest_first, reverse=True)
+
+
+def fresh_enough(entry, source, now):
+    """Press feeds can list years-old articles, so only recently published ones count."""
+    if not source.get("press"):
+        return True
+    published = entry["published_from"]
+    return bool(published) and instant(published) >= now - timedelta(days=PRESS_MAX_AGE_DAYS)
 
 
 def evidence_ids(values, permitted):
@@ -177,11 +207,10 @@ class Pipeline:
         data = {entry["id"]: entry for entry in kaggle}
         if epoch:
             data[epoch["id"]] = epoch
-        recent = sorted(
-            (entry for entry in entries.values() if entry["topic"] == topic and
-             self.ledger.get("observations", entry["id"])["observed_at"] >= timestamp(now - timedelta(days=2))),
-            key=lambda item: (item["published_from"] or "", item["id"]), reverse=True,
-        )[:8]
+        recent = fair_recent(
+            entry for entry in entries.values() if entry["topic"] == topic and
+            self.ledger.get("observations", entry["id"])["observed_at"] >= timestamp(now - timedelta(days=2))
+            and fresh_enough(entry, self.sources.get(entry["source_id"], {}), now))
         prior = sorted((item for item in self.ledger.records("analyses") if item["topic"] == topic),
                        key=lambda item: item["analyzed_at"], reverse=True)[:3]
         used = {key for item in prior for key in item["evidence_ids"]}
@@ -218,7 +247,8 @@ class Pipeline:
             if new_entries:
                 result = self.model.call("forecaster", {
                     **context, "analysis": {**analysis, "evidence_ids": references},
-                    "sources": [{"id": source["id"], "markers": source["markers"]} for source in topic_sources],
+                    "sources": [{"id": source["id"], "markers": source["markers"]}
+                                    for source in topic_sources if source["markers"]],
                     "verified_examples": self.examples(topic),
                 })
                 forecast_status = self.issue_forecast(
@@ -264,7 +294,8 @@ class Pipeline:
                for entry in entries.values()):
             return "already_observed"
         refs = evidence_ids(result["evidence_ids"], recent_ids | data.keys())
-        if not recent_ids.intersection(refs):
+        official = {key for key in recent_ids if not self.sources.get(entries[key]["source_id"], {}).get("press")}
+        if not official.intersection(refs):
             return "missing_feed_evidence"
         rationale = public_text(result["rationale"])
         counterargument = public_text(result["counterargument"])

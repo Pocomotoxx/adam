@@ -31,6 +31,7 @@ A [GitHub Actions](.github/workflows/adam.yml) minden óra 23. percében ellenő
 
 | Adat vagy eszköz | Szerepe |
 | --- | --- |
+| Sajtófeedek (Ars Technica, IEEE Spectrum) | Csak megfigyelő források a technológiai témához: címet és linket adnak az elemzőnek, előrejelzési eseményt nem alapozhatnak. |
 | Hivatalos RSS és Atom | A GitHub a technológiai, az OpenAI az AI-, az EKB és a Federal Reserve a gazdasági, három brit kormányzati szerv pedig a társadalmi témájú híreket szolgáltatja. A források és az elfogadható közzétételi kifejezések konfigurálhatók. [Forráslista](config/settings.json) |
 | Kaggle | Rögzített verziójú történeti adatok, ellenőrzött verzióval, licenccel, ellenőrzőösszeggel és referenciaértékekkel. [Adatkészlet-konfiguráció](config/datasets.json) |
 | Epoch AI | Négy modell-CSV ellenőrzött összesítése az AI-témához. [Pillanatkép](config/epoch_ai_baseline.json) |
