@@ -42,6 +42,8 @@ OUTPUT_FORMATS = {"json_schema", "json_object", "prompt"}
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 HEX_ID = re.compile(r"\b[0-9a-f]{32}\b")
 ALIAS = re.compile(r"\bev\d+\b")
+ID_AS_COUNTED = "ev000"  # the length an id contributes to the publication limit
+STORED_FACTOR = 2  # the stored text, with full ids, may be at most this many times the limit
 ALIAS_NOTE = (
     "\nAz azonosítók rövid ev<szám> alakúak (például ev3). Hivatkozáskor ezeket az "
     "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj."
@@ -132,11 +134,16 @@ def restore_ids(value, mapping):
 
 def public_text(value, limit=900):
     value = " ".join(value.split())
+    # The model writes short ev<n> aliases that are restored to 32-character ids afterwards, so an
+    # id counts as one short reference here. A hard cap on the stored text still applies.
+    length = len(HEX_ID.sub(ID_AS_COUNTED, value))
     # Report only why the text was refused, never the text itself.
     if not value:
         reason = "empty"
-    elif len(value) > limit:
-        reason = f"too_long {len(value)}>{limit}"
+    elif length > limit:
+        reason = f"too_long {length}>{limit}"
+    elif len(value) > limit * STORED_FACTOR:
+        reason = f"too_long {len(value)}>{limit * STORED_FACTOR} with ids"
     elif UNSAFE_TEXT.search(value):
         reason = "unsafe_pattern: " + ", ".join(sorted({
             name for name, pattern in UNSAFE_PARTS.items() if pattern.search(value)}))

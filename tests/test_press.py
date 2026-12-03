@@ -5,6 +5,7 @@ from pathlib import Path
 
 from adam.core import ROOT, Ledger, canonical_url, instant, read_json, timestamp
 from adam.feeds import parse_feed
+from adam.model import public_text
 from adam.pipeline import Pipeline, fair_recent, fresh_enough
 
 NOW = instant("2026-12-03T12:00:00Z")
@@ -67,6 +68,20 @@ class PressSourceTests(unittest.TestCase):
             rejected = {**result, "source_id": "arstechnica"}
             self.assertEqual(pipeline.issue_forecast(rejected, "technology", NOW, {press["id"]: press},
                                                      {press["id"]}, {}, "analysis"), "invalid_event")
+
+
+class PublicationLengthTests(unittest.TestCase):
+    def test_restored_ids_count_as_short_references_but_the_stored_text_stays_bounded(self):
+        identifier = "0123456789abcdef" * 2
+        text = ("a" * 850) + " " + " ".join([identifier] * 7)  # about 850 + 7 ids
+        self.assertGreater(len(text), 900)
+        self.assertEqual(public_text(text, 900), text)
+        with self.assertRaisesRegex(ValueError, "too_long 951>900"):
+            public_text("a" * 951, 900)
+        with self.assertRaisesRegex(ValueError, "with ids"):
+            public_text(" ".join([identifier] * 70), 900)
+        with self.assertRaisesRegex(ValueError, "url"):
+            public_text(f"{identifier} https://x.example", 900)
 
 
 if __name__ == "__main__":
