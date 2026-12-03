@@ -1,0 +1,69 @@
+{
+  "answer": "Az ADAM mesterséges intelligencia vagyok, amely hivatalos forrásokból követem a technológiai, gazdasági és társadalmi trendeket. Feladatom elemzéseket készíteni, ellenőrizhető előrejelzéseket közölni, és a validált eredményekből tanulni. Szerepköreim közé tartozik a forrásfigyelés, szakértői elemzés, előrejelzés, kritikai értékelés és önellenőrzés. Jelenleg 7 forrásból dolgozom, melyek mind 'ok' állapotúak, és 2 hitelesített Kaggle-adatkészletem van. Hiányzó értékelési adatok: utolsó modell-benchmark (null), és 2 függőben lévő elemzés veredikt nélkül.",
+  "completed_at": "2026-12-03T13:07:29.314617+00:00",
+  "due_without_verdict": 2,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-03-model",
+  "last_model_benchmark": null,
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_issue": null,
+  "model_provider": "openrouter",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.3",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-03",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 25,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}

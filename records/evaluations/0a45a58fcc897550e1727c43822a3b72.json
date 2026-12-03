@@ -1,0 +1,16 @@
+{
+  "baseline_brier": null,
+  "brier": null,
+  "checked_at": "2026-12-03T13:07:29.314617+00:00",
+  "deadline": "2026-12-03T11:52:59.083039+00:00",
+  "evidence": {
+    "reason": "insufficient_evidence",
+    "urls": []
+  },
+  "forecast_id": "968b9ebb53a640b1a9642240ac83d07a",
+  "horizon_days": 3,
+  "id": "0a45a58fcc897550e1727c43822a3b72",
+  "outcome": "unknown",
+  "schema_version": 1,
+  "supersedes": null
+}
