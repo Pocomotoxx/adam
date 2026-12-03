@@ -1,0 +1,11 @@
+{
+  "id": "458acec7146c0505b3110931c2aa70a5",
+  "observed_at": "2026-12-03T19:40:44.241824+00:00",
+  "published_from": "2026-12-03T12:00:00.000000+00:00",
+  "published_through": "2026-12-03T12:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/how-we-measure-alignment"
+}

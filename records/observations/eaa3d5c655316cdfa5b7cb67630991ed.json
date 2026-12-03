@@ -1,0 +1,11 @@
+{
+  "id": "eaa3d5c655316cdfa5b7cb67630991ed",
+  "observed_at": "2026-12-03T19:40:44.241824+00:00",
+  "published_from": "2026-12-03T17:11:20.000000+00:00",
+  "published_through": "2026-12-03T17:11:20.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+}
