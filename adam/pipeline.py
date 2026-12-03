@@ -21,6 +21,9 @@ from .model import ModelError, probabilities, public_text
 
 AUTO_REVIEW_DAYS = 7
 CONTEXT_ENTRIES = 8
+# The model is asked for at most 800 characters but often runs somewhat over; the two analysis
+# fields therefore accept a little more than other texts.
+ANALYSIS_LIMIT = 1200
 PRESS_MAX_AGE_DAYS = 7
 
 
@@ -240,8 +243,8 @@ class Pipeline:
         try:
             analysis = self.model.call("analyst", context)
             references = evidence_ids(analysis["evidence_ids"], allowed)
-            conclusion = public_text(analysis["conclusion"])
-            uncertainty = public_text(analysis["uncertainty"])
+            conclusion = public_text(analysis["conclusion"], ANALYSIS_LIMIT)
+            uncertainty = public_text(analysis["uncertainty"], ANALYSIS_LIMIT)
             claim_check = self.claim_check([conclusion, uncertainty], context, allowed)
             forecast_status = "historical_only"
             if new_entries:
