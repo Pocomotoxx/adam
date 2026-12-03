@@ -1,0 +1,83 @@
+{
+  "analyzed_at": "2026-12-03T13:20:35.024165+00:00",
+  "claim_check": {
+    "checked": 13,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "Az OpenAI újabb vállalati integrációkat és felhasználói esettanulmányokat jelentett be (9d0705905f26448ec2ffc3f60195f9d3, 401ce94cfac760f924b6c51801fe7fa2, ce25aac82fc25227cff7c042f4df0bdf, 842e923ca0b35a9a66337479099cc58c, 2ba06e763686de5e490e1f9a5c91f51d, 89cb7033547c6928fc0de04e419fad3f), amelyek a dots globális elérhetőségét, Salesforce és AWS partnerségek bővülését, valamint üzleti alkalmazások (tesztelés, biztonság, kódáttekintés) terén mutatnak példákat. Ezek a bejelentések folytatják a korábbi, 2026-12-01-i vállalati fókuszú trendet, de nem jelentenek technikai újdonságot a 2026-11-29-i jelentéshez képest, amely a GPT-6 fehérjetervezési és exobolygó-kutatási képességeit dokumentálta. Az Epoch AI adatok (5e442dfd1524bc3f379bae1acf71595e) szerint a modellkiadások száma 2025-ben az összes kategóriában 592-ről 251-re csökkent 2026-ban (-37,02%), a frontier modelleknél 7-ről 1-re (-41,67%), a large scale-nál 165-ről 41-re (-1,2%), míg a notable kategóriában 111-ről 103-ra nőtt (+12,12%) – ez utóbbi az egyetlen növekvő trend. Az adatbázis késése miatt a legutóbbi értékek alulbecsültek lehetnek.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "deterministic_changes": {
+    "epoch_ai": {
+      "cohorts": [
+        {
+          "cohort": "all",
+          "days_since_last_release": 9,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 558.5,
+          "models": 3730,
+          "releases_current_year_so_far": 251,
+          "releases_last_complete_year": 592,
+          "releases_year_before": 940,
+          "yoy_change_pct": -37.02
+        },
+        {
+          "cohort": "frontier",
+          "days_since_last_release": 87,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 8.5,
+          "models": 138,
+          "releases_current_year_so_far": 1,
+          "releases_last_complete_year": 7,
+          "releases_year_before": 12,
+          "yoy_change_pct": -41.67
+        },
+        {
+          "cohort": "large_scale",
+          "days_since_last_release": 24,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 143.0,
+          "models": 538,
+          "releases_current_year_so_far": 41,
+          "releases_last_complete_year": 165,
+          "releases_year_before": 167,
+          "yoy_change_pct": -1.2
+        },
+        {
+          "cohort": "notable",
+          "days_since_last_release": 19,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 105.0,
+          "models": 1102,
+          "releases_current_year_so_far": 103,
+          "releases_last_complete_year": 111,
+          "releases_year_before": 99,
+          "yoy_change_pct": 12.12
+        }
+      ],
+      "snapshot_date": "2026-11-29"
+    },
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet."
+  },
+  "evidence_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e",
+    "9d0705905f26448ec2ffc3f60195f9d3",
+    "401ce94cfac760f924b6c51801fe7fa2",
+    "ce25aac82fc25227cff7c042f4df0bdf",
+    "842e923ca0b35a9a66337479099cc58c",
+    "2ba06e763686de5e490e1f9a5c91f51d",
+    "89cb7033547c6928fc0de04e419fad3f"
+  ],
+  "forecast_status": "f719f973c1001870f45a79d39281df24",
+  "id": "2026-12-03-ai",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "prompt_version": "1.3",
+  "schema_version": 1,
+  "slot": "2026-12-03",
+  "topic": "ai",
+  "uncertainty": "A vállalati integrációk tényleges üzleti hatékonysága és a modellkiadások csökkenésének okai ismeretlenek. Az Epoch AI adatok pontossága korlátozott a legutóbbi évben."
+}

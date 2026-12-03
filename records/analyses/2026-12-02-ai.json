@@ -1,0 +1,85 @@
+{
+  "analyzed_at": "2026-12-03T13:20:35.024165+00:00",
+  "claim_check": {
+    "checked": 6,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "Az OpenAI vállalati partnerségei és esettanulmányai tovább bővültek (9d0705905f26448ec2ffc3f60195f9d3, 401ce94cfac760f924b6c51801fe7fa2, ce25aac82fc25227cff7c042f4df0bdf, 842e923ca0b35a9a66337479099cc58c, 2ba06e763686de5e490e1f9a5c91f51d, 89cb7033547c6928fc0de04e419fad3f), újabb integrációkkal (Salesforce, AWS) és globális dots elérhetőséggel, de technikai újdonság nincs. Az Epoch AI adatok (5e442dfd1524bc3f379bae1acf71595e) szerint a modellkiadások trendjei változatlanok: 2025-ről 2026-ra az összes kategóriában -37,02%-os csökkenés, frontier -41,67%, large scale -1,2%, notable +12,12%-os változással. A kvantumkriptográfiás együttműködés (4f5d3e495acc642fb5e722cd29eb41d4) és a frontier intelligencia kereslet elemzése (5c5fba3de96a1fda09e0390da85cba8e) új témák, de nem módosítják a korábbi képet. A vállalati alkalmazások hatékonysága és a modellkiadások csökkenésének okai ismeretlenek maradnak.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "deterministic_changes": {
+    "epoch_ai": {
+      "cohorts": [
+        {
+          "cohort": "all",
+          "days_since_last_release": 9,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 558.5,
+          "models": 3730,
+          "releases_current_year_so_far": 251,
+          "releases_last_complete_year": 592,
+          "releases_year_before": 940,
+          "yoy_change_pct": -37.02
+        },
+        {
+          "cohort": "frontier",
+          "days_since_last_release": 87,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 8.5,
+          "models": 138,
+          "releases_current_year_so_far": 1,
+          "releases_last_complete_year": 7,
+          "releases_year_before": 12,
+          "yoy_change_pct": -41.67
+        },
+        {
+          "cohort": "large_scale",
+          "days_since_last_release": 24,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 143.0,
+          "models": 538,
+          "releases_current_year_so_far": 41,
+          "releases_last_complete_year": 165,
+          "releases_year_before": 167,
+          "yoy_change_pct": -1.2
+        },
+        {
+          "cohort": "notable",
+          "days_since_last_release": 19,
+          "last_complete_year": 2025,
+          "median_of_last_four_complete_years": 105.0,
+          "models": 1102,
+          "releases_current_year_so_far": 103,
+          "releases_last_complete_year": 111,
+          "releases_year_before": 99,
+          "yoy_change_pct": 12.12
+        }
+      ],
+      "snapshot_date": "2026-11-29"
+    },
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet."
+  },
+  "evidence_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e",
+    "9d0705905f26448ec2ffc3f60195f9d3",
+    "5c5fba3de96a1fda09e0390da85cba8e",
+    "4f5d3e495acc642fb5e722cd29eb41d4",
+    "401ce94cfac760f924b6c51801fe7fa2",
+    "ce25aac82fc25227cff7c042f4df0bdf",
+    "842e923ca0b35a9a66337479099cc58c",
+    "2ba06e763686de5e490e1f9a5c91f51d",
+    "89cb7033547c6928fc0de04e419fad3f"
+  ],
+  "forecast_status": "missing_feed_evidence",
+  "id": "2026-12-02-ai",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "prompt_version": "1.3",
+  "schema_version": 1,
+  "slot": "2026-12-02",
+  "topic": "ai",
+  "uncertainty": "Az Epoch AI legutóbbi évi adatok pontossága korlátozott az adatbázis késése miatt. A vállalati integrációk tényleges üzleti hatása és a modellkiadási trendek mögötti okok nem bizonyíthatók."
+}

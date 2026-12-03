@@ -1,0 +1,57 @@
+{
+  "analysis_id": "2026-12-03-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 6,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "Az Epoch AI adatok (5e442dfd1524bc3f379bae1acf71595e) szerint a frontier modellek kiadási száma 2025-ben 7-ről 1-re csökkent 2026-ban (-41,67%), ami a technológiai fejlődés lassulását jelezhetné, de az adatbázis késése miatt a legutóbbi értékek alulbecsültek lehetnek, és a notable kategóriában 111-ről 103-ra növekedés (+12,12%) figyelhető meg.",
+  "critic": "Az OpenAI több december 2-i bejelentés (9d0705905f26448ec2ffc3f60195f9d3, 401ce94cfac760f924b6c51801fe7fa2, ce25aac82fc25227cff7c042f4df0bdf, 842e923ca0b35a9a66337479099cc58c, 2ba06e763686de5e490e1f9a5c91f51d, 89cb7033547c6928fc0de04e419fad3f) konkrét vállalati AI integrációkat mutat, amelyek jövőbeli alkalmazásokra utalnak. Az Epoch AI adat (5e442dfd1524bc3f379bae1acf71595e) notable modell növekedést igazol, ami alátámasztja az iparági fejlődést. Az esemény specifikus, ellenőrizhető és nem általános spekuláció.",
+  "deadlines": {
+    "10": "2026-12-13T13:21:13.085985+00:00",
+    "20": "2026-12-23T13:21:13.085985+00:00",
+    "3": "2026-12-06T13:21:13.085985+00:00",
+    "5": "2026-12-08T13:21:13.085985+00:00"
+  },
+  "event": {
+    "marker": "available",
+    "source_id": "openai",
+    "subject": "vállalati AI integráció"
+  },
+  "evidence_ids": [
+    "9d0705905f26448ec2ffc3f60195f9d3",
+    "401ce94cfac760f924b6c51801fe7fa2",
+    "ce25aac82fc25227cff7c042f4df0bdf",
+    "842e923ca0b35a9a66337479099cc58c",
+    "2ba06e763686de5e490e1f9a5c91f51d",
+    "89cb7033547c6928fc0de04e419fad3f",
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "id": "f719f973c1001870f45a79d39281df24",
+  "issued_at": "2026-12-03T13:21:13.085985+00:00",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "probabilities": {
+    "10": 0.4,
+    "20": 0.6,
+    "3": 0.2,
+    "5": 0.3
+  },
+  "prompt_version": "1.3",
+  "proposal_at": "2026-12-03T13:20:54.955739+00:00",
+  "rationale": "Az OpenAI december 2-i bejelentések (9d0705905f26448ec2ffc3f60195f9d3, 401ce94cfac760f924b6c51801fe7fa2, ce25aac82fc25227cff7c042f4df0bdf, 842e923ca0b35a9a66337479099cc58c, 2ba06e763686de5e490e1f9a5c91f51d, 89cb7033547c6928fc0de04e419fad3f) vállalati integrációkat és globális dots elérhetőséget mutatnak, ami folytatja a korábbi trendet. Az Epoch AI adatok (5e442dfd1524bc3f379bae1acf71595e) vegyes képet mutatnak: míg a frontier modellek kiadása csökken, a notable kategóriában növekedés figyelhető. A kumulatív vállalati fókusz és a notable modellek növekedése alapján valószínű további bejelentések, de a frontier csökkenés és adatbázis késés miatt bizonytalan a időzítés.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}
