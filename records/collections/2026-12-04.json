@@ -1,0 +1,60 @@
+{
+  "collected_at": "2026-12-04T10:20:49.493679+00:00",
+  "id": "2026-12-04",
+  "observation_ids": [
+    "07094c9ad60cd7fa0760d06964b0e292",
+    "0ca8e1a99e4ed5d5592d74eba3295c1e",
+    "3f7a876b5a215ad7d60e6af4f8715da5",
+    "4a9ccf3342cb8f3aadcdf50b2001b8c6",
+    "662b20322ebb9cb3822471368b6f3934",
+    "72d3c5931bba7475ede9ee636ddeac13",
+    "8df31a045403f00271bfc1031e0fc048",
+    "983d4ca53696e08d221f738f41f8a203",
+    "c07f68df5f3279ca74f1d5e39284d6ca",
+    "c58b606ef22ba985f288de3a12e65a33",
+    "caebca3ad5bc28362b3255a0fb7a61f3",
+    "d184c3b8a877675c0781df7f5627fd77",
+    "d8f5cac84538bf2a6d8ac834ec90baca",
+    "ede769e6a02d8d4f986f8094e0f7305b",
+    "f4378e65f11aeaa2803c3124f416012a"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 25,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}
