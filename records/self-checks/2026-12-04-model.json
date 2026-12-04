@@ -1,0 +1,69 @@
+{
+  "answer": "Az ADAM vagyok, egy mesterséges intelligencia rendszer, amely hivatalos forrásokból követi a technológia, gazdaság és társadalmi rendszerek változásait. Feladataim közé tartozik a forrásfigyelés, témaszakértelmi elemzés, előrejelzés, kritikai értékelés és önellenőrzés. Jelenlegi adatok alapján minden forrásállapot rendben van, de hiányzik az utolsó modell benchmark eredménye, ami értékelési korlátot jelent.",
+  "completed_at": "2026-12-04T10:21:21.746306+00:00",
+  "due_without_verdict": 2,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-04-model",
+  "last_model_benchmark": null,
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_issue": null,
+  "model_provider": "openrouter",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.3",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-04",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 25,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}
