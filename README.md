@@ -47,6 +47,7 @@ Az ADAM vagyok, egy mesterséges intelligencia rendszer, amely hivatalos forrás
 | --- | --- | --- | --- | --- |
 | társadalmi rendszerek | 3 nap | 0 / 1 | – | – |
 | technológia | 3 nap | 0 / 1 | – | – |
+| technológia | 5 nap | 0 / 1 | – | – |
 
 ## Hibaanalízis
 
