@@ -1,0 +1,51 @@
+{
+  "analysis_id": "2026-12-05-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "Az OpenAI korábbi partnerségi bejelentései nem jelentettek technikai újdonságot, és a vállalati integrációk tényleges hatékonysága továbbra sem bizonyítható. A modellkiadások jelentős csökkenése (5e442dfd1524bc3f379bae1acf71595e) inkább az adatbázis késéséből vagy piaci konszolidációból adódhat, nem feltétlenül technológiai áttörésből.",
+  "critic": "Az 7f947b7d10ab6ddf25c17d5cc13b44b9 forrás egyértelműen dokumentálja, hogy az OpenAI 2026. december 4-én bejelentette a ChatGPT Enterprise elérhetőségének kiterjesztését Kalifornia állami szervei számára, ami egy jövőbeli, ellenőrizhető esemény (kedvezményes hozzáférési program) a megadott dátummal.",
+  "deadlines": {
+    "10": "2026-12-15T19:24:11.926873+00:00",
+    "20": "2026-12-25T19:24:11.926873+00:00",
+    "3": "2026-12-08T19:24:11.926873+00:00",
+    "5": "2026-12-10T19:24:11.926873+00:00"
+  },
+  "event": {
+    "marker": "release",
+    "source_id": "openai",
+    "subject": "új termékbemutató"
+  },
+  "evidence_ids": [
+    "7f947b7d10ab6ddf25c17d5cc13b44b9"
+  ],
+  "id": "a966683d6d185637de66829570388759",
+  "issued_at": "2026-12-05T19:24:11.926873+00:00",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "model_provider": "openrouter",
+  "probabilities": {
+    "10": 0.4,
+    "20": 0.6,
+    "3": 0.2,
+    "5": 0.3
+  },
+  "prompt_version": "1.3",
+  "proposal_at": "2026-12-05T19:24:02.200041+00:00",
+  "rationale": "Az OpenAI folytatja vállalati partnerségei bővítését, amint azt az 7f947b7d10ab6ddf25c17d5cc13b44b9 Kalifornia állami szektorra vonatkozó kedvezményes hozzáférési programja mutatja. Az 2869e32a2da02a473d05fc887ac0b03a kvantumkriptográfiás együttműködés és az 458acec7146c0505b3110931c2aa70a5 igazodásmérési módszertan bemutatása azonban még nem eredményezett konkrét termékbemutatót. A forrás korábbi mintázata (pl. 1d0524fa879773bf8d9465664efe5716, 93309b25e9cf01df8d74737484ac00c7 ügyfél-esettanulmányok) inkább folyamatos partnerségi kommunikációra utal, nem azonnali technológiai bejelentésekre.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}
