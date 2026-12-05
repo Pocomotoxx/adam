@@ -1,0 +1,11 @@
+{
+  "id": "2869e32a2da02a473d05fc887ac0b03a",
+  "observed_at": "2026-12-05T19:23:08.061500+00:00",
+  "published_from": "2026-12-05T09:00:00.000000+00:00",
+  "published_through": "2026-12-05T09:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+}
