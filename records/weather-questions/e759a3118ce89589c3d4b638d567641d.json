@@ -1,0 +1,19 @@
+{
+  "climatology_probability": 0.2533,
+  "comparison": ">=",
+  "horizon": 5,
+  "id": "e759a3118ce89589c3d4b638d567641d",
+  "issued_at": "2026-12-05T23:29:07.630773+00:00",
+  "issued_on": "2026-12-06",
+  "location": "Budapest",
+  "nwp": {
+    "model": "ecmwf_ifs025",
+    "probability": 0.87,
+    "value": 4.6
+  },
+  "schema_version": 1,
+  "target_date": "2026-12-11",
+  "threshold": 1.0,
+  "unit": "mm",
+  "variable": "rain"
+}
