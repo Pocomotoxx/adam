@@ -1,0 +1,11 @@
+{
+  "id": "bf9ef05f96176d4ef3e1299e7ec7fc34",
+  "observed_at": "2026-12-05T01:54:15.017973+00:00",
+  "published_from": "2026-12-04T20:09:20.000000+00:00",
+  "published_through": "2026-12-04T20:09:20.000000+00:00",
+  "schema_version": 1,
+  "source_id": "arstechnica",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
+}

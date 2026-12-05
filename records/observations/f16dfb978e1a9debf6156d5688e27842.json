@@ -1,0 +1,11 @@
+{
+  "id": "f16dfb978e1a9debf6156d5688e27842",
+  "observed_at": "2026-12-05T01:54:15.017973+00:00",
+  "published_from": "2026-12-04T20:53:47.000000+00:00",
+  "published_through": "2026-12-04T20:53:47.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+}

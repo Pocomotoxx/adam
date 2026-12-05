@@ -1,0 +1,11 @@
+{
+  "id": "a12d2beae4c901742f47e2953835e886",
+  "observed_at": "2026-12-05T01:54:15.017973+00:00",
+  "published_from": "2026-12-04T00:00:00.000000+00:00",
+  "published_through": "2026-12-04T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
+}
