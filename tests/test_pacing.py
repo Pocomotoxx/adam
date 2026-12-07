@@ -108,6 +108,15 @@ class ProbeTests(unittest.TestCase):
                          (True, 2500, 2500, 30))
         self.assertEqual((result["usage"], result["token_window"]), ({"total_tokens": 900}, (7000, 8.0)))
 
+    def test_named_answers_are_read_in_number_order(self):
+        named = {f"n{number}": 2400 if number == 80 else 2600 if number == 1 else 2500 for number in range(1, 81)}
+        self.assertEqual(keno.probability_list(named)[0], 2600)
+        self.assertEqual(keno.probability_list(named)[-1], 2400)
+        self.assertEqual(keno.probability_list(dict(reversed(list(named.items())))), keno.probability_list(named))
+        self.assertIsNone(keno.probability_list({"n1": 2500}))
+        self.assertIsNone(keno.probability_list(None))
+        self.assertEqual(len(model.SCHEMAS["keno"]["required"]), 80)
+
     def test_an_invalid_sum_or_a_provider_error_is_reported(self):
         self.assertEqual(self.probe(FakeClient([2500] * 79 + [2501]))["error"], "sum")
         failed = self.probe(FakeClient(error=RuntimeError("http_400")))

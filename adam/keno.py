@@ -299,6 +299,16 @@ def score(probabilities_bp, numbers):
             "deviation": round(deviation, 10)}
 
 
+def probability_list(answer):
+    """The 80 values in number order from a model answer (named n1..n80, or the older array)."""
+    if not isinstance(answer, dict):
+        return None
+    if "probabilities_bp" in answer:
+        return answer["probabilities_bp"]
+    names = [f"n{number}" for number in range(1, NUMBERS + 1)]
+    return [answer[name] for name in names] if all(name in answer for name in names) else None
+
+
 def top_numbers(probabilities_bp):
     """The ten highest-ranked numbers; ties are broken by the smaller number."""
     return [number for number, _ in sorted(((index + 1, bp) for index, bp in enumerate(probabilities_bp)),
@@ -517,13 +527,14 @@ def call_models(ledger, now, client_factory, prompts, run_id, attempt):
                 ledger, now, request, status, reason=str(error)[:80], usage=getattr(client, "last_usage", None))
             continue
         usage = getattr(client, "last_usage", None)
-        problem = valid_probabilities(value.get("probabilities_bp"))
+        values = probability_list(value)
+        problem = valid_probabilities(values)
         if problem:
             outcomes[request["id"]] = record_forecast(ledger, now, request, "invalid", reason=problem,
                                                       raw_response=value, usage=usage)
         else:
             outcomes[request["id"]] = record_forecast(ledger, now, request, "valid", usage=usage,
-                                                      probabilities_bp=value["probabilities_bp"])
+                                                      probabilities_bp=values)
     return outcomes
 
 
@@ -776,7 +787,7 @@ def probe(body, client_factory, now):
     client = client_factory()
     outcome = {"provider": client.provider, "model": client.name, "draws_counted": snapshot["draws_counted"]}
     try:
-        values = client.call("keno", snapshot).get("probabilities_bp")
+        values = probability_list(client.call("keno", snapshot))
     except Exception as error:
         return {**outcome, "valid": False, "error": str(error)[:80],
                 "detail": getattr(client, "last_error_detail", None)}

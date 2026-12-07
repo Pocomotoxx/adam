@@ -87,9 +87,9 @@ SCHEMAS = {
     "benchmark_alternative": REPLAY_CANDIDATE,
     "benchmark_judge": fields(winner={"type": "string", "enum": ["A", "B", "abstain"]}),
     "harness_evidence": fields(answer={"type": "string", "enum": ["A", "B", "C"]}),
-    # Keno lab: 80 probabilities in basis points, number 1 first. The sum of 200000 is checked by the caller.
-    "keno": fields(probabilities_bp={"type": "array", "minItems": 80, "maxItems": 80,
-                                     "items": {"type": "integer", "minimum": 0, "maximum": 10000}}),
+    # Keno lab: one named probability in basis points per number, n1 to n80. Small models cannot count
+    # an 80-item array reliably, named keys remove the counting. The sum of 200000 is checked by the caller.
+    "keno": fields(**{f"n{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 81)}),
 }
 
 POLICY = (
