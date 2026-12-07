@@ -57,6 +57,7 @@
 
 ## Nyelvi modell értékelése
 
+- openai · gpt-6-luna · 100.0% pontos egyezés · 18 eset · lm-eval 0.4.13 [Eredmény](records/lm-evaluations/7869fa1a95c5fec301f05c149aff0dfc.json)
 - Technikai próbafutás · 18 feldolgozott eset · lm-eval 0.4.13 [Eredmény](records/lm-evaluations/241c93099f683260d85db2a3bef7986d.json)
 - Technikai próbafutás · 18 feldolgozott eset · lm-eval 0.4.13 [Eredmény](records/lm-evaluations/13a2fe0a0daae6d905e5be1acd677fd3.json)
 

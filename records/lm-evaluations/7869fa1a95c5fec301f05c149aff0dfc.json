@@ -1,0 +1,19 @@
+{
+  "backend": "openai",
+  "dataset_sha256": "41d37b62f3b330f9c4e4112b2673236a62151f2aead6d78f3795ad776376d8dd",
+  "exact_match": 1.0,
+  "fewshot": 0,
+  "harness_version": "0.4.13",
+  "id": "7869fa1a95c5fec301f05c149aff0dfc",
+  "model": "gpt-6-luna",
+  "output_format": "json_schema",
+  "protocol_sha256": "4e6e5fe22f5f95e2c60a0c1794ba752d1277eda704126acd8d2dea2881190665",
+  "samples": 18,
+  "schema_version": 1,
+  "seed": 42,
+  "source_commit": "c7c924fed8c7a74c943f4257031d4811d9a81899",
+  "started_at": "2026-12-07T08:42:41.870019+00:00",
+  "task": "adam_evidence",
+  "task_version": 1,
+  "workflow_run": "47782767963"
+}
