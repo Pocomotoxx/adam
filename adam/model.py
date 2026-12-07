@@ -308,6 +308,8 @@ class ModelClient:
             result["response_format"] = {"type": "json_object"}
         if self.provider == "openrouter":
             result["provider"] = {"require_parameters": True, "data_collection": "deny"}
+        if self.provider == "groq" and self.name.startswith("openai/gpt-oss"):
+            result["reasoning_effort"] = "low"  # thinking tokens count against the per-minute limit
         if (self.provider == "nvidia-nim" and self.name == LIGHTNING_MODEL
                 and (role == "harness_evidence" or role.startswith("benchmark"))):
             result["chat_template_kwargs"] = {"enable_thinking": False}

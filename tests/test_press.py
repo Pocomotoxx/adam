@@ -7,8 +7,8 @@ from urllib.error import HTTPError
 
 from adam.core import ROOT, Ledger, canonical_url, instant, read_json, timestamp
 from adam.feeds import parse_feed
-from adam.model import ModelClient, ModelError, public_text
-from adam.pipeline import Pipeline, fair_recent, fresh_enough
+from adam.model import SCHEMAS, ModelClient, ModelError, public_text
+from adam.pipeline import Pipeline, fair_recent, fresh_enough, prior_context
 
 NOW = instant("2026-12-03T12:00:00Z")
 SETTINGS = read_json(ROOT / "config" / "settings.json")
@@ -70,6 +70,26 @@ class PressSourceTests(unittest.TestCase):
             rejected = {**result, "source_id": "arstechnica"}
             self.assertEqual(pipeline.issue_forecast(rejected, "technology", NOW, {press["id"]: press},
                                                      {press["id"]}, {}, "analysis"), "invalid_event")
+
+
+class ModelInputTests(unittest.TestCase):
+    def test_earlier_analyses_reach_the_model_as_text_without_uncitable_ids_or_stored_extras(self):
+        identifier = "0123456789abcdef" * 2
+        stored = {"slot": "2026-12-01", "conclusion": f"Lásd {identifier}.", "uncertainty": "Nincs.",
+                  "evidence_ids": [identifier], "deterministic_changes": {"big": [1] * 500},
+                  "forecast_status": identifier, "claim_check": {}}
+        (shown,) = prior_context([stored])
+        self.assertEqual(shown, {"slot": "2026-12-01", "conclusion": "Lásd (korábbi hivatkozás).",
+                                 "uncertainty": "Nincs."})
+
+    def test_gpt_oss_on_groq_thinks_less_and_nothing_else_changes(self):
+        settings = {"max_output_tokens": 15}
+        schema = SCHEMAS["self_check"]
+        oss = ModelClient(settings, {}, provider="groq", model="openai/gpt-oss-20b", runtime=False)
+        self.assertEqual(oss.parameters("self_check", "x", "{}", schema)["reasoning_effort"], "low")
+        for provider, model in (("groq", "other/model"), ("openrouter", "openai/gpt-oss-20b")):
+            client = ModelClient(settings, {}, provider=provider, model=model, runtime=False)
+            self.assertNotIn("reasoning_effort", client.parameters("self_check", "x", "{}", schema))
 
 
 class RateLimitRetryTests(unittest.TestCase):

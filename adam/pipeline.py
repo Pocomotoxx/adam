@@ -11,6 +11,7 @@ from .evaluation import (
     normalize,
     title_matches,
 )
+from .claims import HEX_ID
 from .claims import check as check_claims
 from .digest import build as build_digest
 from .digest import previous_snapshot
@@ -45,6 +46,14 @@ def fair_recent(candidates, limit=CONTEXT_ENTRIES):
             if not queues[source]:
                 del queues[source]
     return sorted(chosen, key=newest_first, reverse=True)
+
+
+def prior_context(prior):
+    """What the model sees of earlier analyses: their text only. Their evidence cannot be cited
+    now, and their stored digest would only repeat what the new input already carries."""
+    return [{"slot": item["slot"],
+             "conclusion": HEX_ID.sub("(korábbi hivatkozás)", item["conclusion"]),
+             "uncertainty": HEX_ID.sub("(korábbi hivatkozás)", item["uncertainty"])} for item in prior]
 
 
 def fresh_enough(entry, source, now):
@@ -235,7 +244,7 @@ class Pipeline:
         allowed = recent_ids | data.keys()
         digest = build_digest(kaggle, epoch, previous_snapshot(self.ledger, epoch["snapshot_date"])
                               if epoch else None)
-        context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior,
+        context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior_context(prior),
                    "historical_kaggle_statistics": kaggle, "epoch_ai_baseline": epoch,
                    **({"deterministic_changes": digest} if digest else {}),
                    "as_of": timestamp(now), "source_status": {
