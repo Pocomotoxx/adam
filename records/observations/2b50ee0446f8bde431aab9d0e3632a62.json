@@ -1,0 +1,11 @@
+{
+  "id": "2b50ee0446f8bde431aab9d0e3632a62",
+  "observed_at": "2026-12-07T23:52:48.204286+00:00",
+  "published_from": "2026-12-07T19:00:01.000000+00:00",
+  "published_through": "2026-12-07T19:00:01.000000+00:00",
+  "schema_version": 1,
+  "source_id": "ieee-spectrum",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://spectrum.ieee.org/2026-ieee-genai-for-good"
+}
