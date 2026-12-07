@@ -25,6 +25,9 @@ NUMBER = re.compile(
 SCALES = {"ezer": 10 ** 3, "thousand": 10 ** 3, "millió": 10 ** 6, "million": 10 ** 6,
           "milliárd": 10 ** 9, "billion": 10 ** 9}
 MAX_REPORTED = 10
+# Text the model wrote itself. It is part of the context but cannot support a number, otherwise a
+# number invented once would count as supported the next day.
+MODEL_WRITTEN = ("prior_analyses", "analysis")
 
 
 def readings(match):
@@ -71,6 +74,8 @@ def supported(options, percent, corpus):
 
 def check(texts, context, known_ids=None):
     """Return how many significant claims were checked and which were not found in the context."""
+    if isinstance(context, dict):
+        context = {key: value for key, value in context.items() if key not in MODEL_WRITTEN}
     serialized = stable_json(context)
     corpus = {value for _, options in numbers(serialized) for value, _, _ in options}
     dates = set(ISO_DATE.findall(serialized))

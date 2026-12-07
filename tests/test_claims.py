@@ -49,6 +49,11 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(unsupported("1,000 elem", {"n": 1}), [])
         self.assertEqual(unsupported("2000 elem", {"n": 1}), ["2000"])
 
+    def test_the_models_own_earlier_text_does_not_support_a_number(self):
+        context = {"prior_analyses": [{"conclusion": "A mutató 77%."}], "analysis": {"conclusion": "78%"},
+                   "observations": [{"title": "79%"}]}
+        self.assertEqual(check(["77%, 78% és 79%"], context)["unsupported"], ["77%", "78%"])
+
     def test_report_is_capped_but_counts_everything(self):
         text = " ".join(str(1000 + 7 * number) for number in range(12))
         result = check([text], {"n": 1})

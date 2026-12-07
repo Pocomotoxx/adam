@@ -100,6 +100,8 @@ class PipelineTests(unittest.TestCase):
         forecast_id = forecast["id"]
         self.assertEqual(forecast["probabilities"], {"3": 0.2, "5": 0.4, "10": 0.6, "20": 0.8})
         self.assertEqual(forecast["baseline"]["3"], 0.5)
+        for kind in ("forecasts", "analyses", "self-checks"):
+            self.assertEqual({item["rules_version"] for item in self.state.records(kind)}, {"2"}, kind)
         self.assertEqual(forecast["issued_at"], timestamp(START))
         self.assertEqual(self.model.roles[:4], ["self_check", "analyst", "forecaster", "critic"])
         observation, = self.state.records("observations")
@@ -236,7 +238,7 @@ class FeedTests(unittest.TestCase):
 
         with patch("adam.model.build_opener") as opener:
             opener.return_value.open.return_value = Response()
-            with self.assertRaisesRegex(ModelError, "invalid_or_unavailable"):
+            with self.assertRaisesRegex(ModelError, "schema_mismatch"):
                 ModelClient(settings, PROMPTS, api_key="test", runtime=False).call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["response_format"]["json_schema"]["name"], "self_check")

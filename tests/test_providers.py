@@ -2,7 +2,7 @@ import json
 import os
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from adam.pipeline import evidence_ids
 from adam.model import ModelClient, ModelError, alias_ids, public_text, restore_ids
@@ -67,12 +67,27 @@ class ProvidersTests(unittest.TestCase):
                              output_format="json_object", runtime=False)
         with patch("adam.model.build_opener") as opener:
             opener.return_value.open.side_effect = [completion('{"answer":22}'), completion(reason="length")]
-            with self.assertRaisesRegex(ModelError, "invalid_or_unavailable"):
+            with self.assertRaisesRegex(ModelError, "schema_mismatch"):
                 client.call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["response_format"], {"type": "json_object"})
             with self.assertRaisesRegex(ModelError, "incomplete_response"):
                 client.call("self_check", {})
+
+    def test_each_kind_of_failure_has_its_own_code(self):
+        class Raw(Response):
+            def read(self, size):
+                return self.payload
+
+        failures = ((TimeoutError(), "timeout"), (URLError(TimeoutError()), "timeout"),
+                    (URLError("refused"), "network_error"), (ConnectionResetError(), "network_error"),
+                    (Raw(b"<html>busy</html>"), "invalid_response_body"), (completion("not json"), "invalid_output"))
+        for outcome, code in failures:
+            client = ModelClient(SETTINGS, PROMPTS, api_key="test", provider="groq", runtime=False)
+            with self.subTest(code=code), patch("adam.model.build_opener") as opener:
+                opener.return_value.open.side_effect = [outcome]
+                with self.assertRaisesRegex(ModelError, f"^{code}$"):
+                    client.call("self_check", {})
 
     def test_rate_limit_pauses_selected_provider_without_retrying_or_failing_over(self):
         client = ModelClient(SETTINGS, PROMPTS, api_key="test", provider="groq", runtime=False)

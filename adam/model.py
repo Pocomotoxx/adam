@@ -334,8 +334,17 @@ class ModelClient:
             if error.code in {401, 403, 429}:
                 self.paused_reason = code
             raise ModelError(code) from None
-        except (URLError, OSError, HTTPException, KeyError, ValueError, TypeError, AttributeError, ValidationError):
-            raise ModelError("invalid_or_unavailable_response") from None
+        except TimeoutError:
+            raise ModelError("timeout") from None
+        except URLError as error:
+            raise ModelError("timeout" if isinstance(error.reason, TimeoutError) else "network_error") from None
+        except (OSError, HTTPException):
+            raise ModelError("network_error") from None
+        except ValidationError:
+            raise ModelError("schema_mismatch") from None
+        except (KeyError, ValueError, TypeError, AttributeError):
+            # Before the body was parsed the server's reply is at fault, afterwards the model's text.
+            raise ModelError("invalid_output" if self.response_received else "invalid_response_body") from None
         return value
 
     def pace(self, estimate):

@@ -27,6 +27,10 @@ CONTEXT_ENTRIES = 8
 # fields therefore accept a little more than other texts.
 ANALYSIS_LIMIT = 1200
 SUBJECT_WORDS = 6
+# Version of the rules the code itself applies (what gets accepted, what counts as support). Raise it
+# whenever such a rule changes, so records made under different rules are not compared blindly.
+# Records without the field predate version 2.
+RULES_VERSION = "2"
 PRESS_MAX_AGE_DAYS = 7
 
 
@@ -158,6 +162,7 @@ class Pipeline:
             "roles": ROLES,
             "settings_version": self.settings["version"],
             "prompt_version": self.prompts["version"],
+            "rules_version": RULES_VERSION,
             "model": self.model.name, "model_provider": self.model.provider,
             "source_status": status or (collection["source_status"] if collection else {}),
             "due_without_verdict": len(due) - scoreable,
@@ -234,7 +239,7 @@ class Pipeline:
             return
         record = {"slot": slot, "topic": topic, "analyzed_at": timestamp(now), "evidence_ids": [],
                   "model": self.model.name, "model_provider": self.model.provider,
-                  "prompt_version": self.prompts["version"]}
+                  "prompt_version": self.prompts["version"], "rules_version": RULES_VERSION}
         if not new_entries and not (data.keys() - known_datasets):
             self.ledger.put("analyses", key, {
                 **record, "conclusion": "Nincs új, elemezhető megfigyelés.",
@@ -342,6 +347,7 @@ class Pipeline:
             "critic": public_text(verdict["reason"]), "model": self.model.name,
             "model_provider": self.model.provider,
             "prompt_version": self.prompts["version"], "settings_version": self.settings["version"],
+            "rules_version": RULES_VERSION,
         })
         return key
 
