@@ -63,7 +63,7 @@ Az ADAM a tanító rész kattintási népszerűségét használja alapnak. A má
 
 ## Az előrejelzések értelmezése
 
-Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.
+Egy esemény egy adott hivatalos hírfolyamban megjelenő bejegyzés. A címnek tartalmaznia kell a jelölt eseménytárgyat és a kiválasztott közzétételi kifejezést. Az eseménytárgy legfeljebb 6 szó, és a kiadáskor szerepelnie kell a forrás hírfolyamának valamelyik címében: a lefordított vagy körülíró tárgy sosem teljesülhetne, ezért a program elutasítja (`unmatchable_subject`). Ennek ára, hogy címben még nem szereplő, új névre nem készülhet előrejelzés. A Kritikus megkapja az utolsó határidőt, és elutasítja a bizonyíték szerint későbbre eső eseményt. Az előrejelzés a Git-publikáláskor rögzített időponttól számítja a négy időtávot. Az Előrejelző és a Kritikus külön modellhívásban dolgozik. A pontozást és az időhatárok ellenőrzését a program végzi.
 
 - A dátumozott, címegyező forrásbejegyzés igazolhatja az eseményt. Ha csak nap ismert, az egész lehetséges időtartamnak a vizsgált ablakba kell esnie az automatikus igazoláshoz.
 - Ha a futáskor nincs elegendő bizonyíték, a kimenet `unknown`. Az ADAM az időtáv lejárta után további hét napig automatikusan kereshet bizonyítékot. A már megtalált egyezést elmenti a későbbi határidőkhöz.

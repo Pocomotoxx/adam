@@ -11,9 +11,12 @@ def normalize(value):
     return " ".join(re.findall(r"\w+", value))
 
 
+def title_contains(title, phrase):
+    return f" {normalize(phrase)} " in f" {normalize(title)} "
+
+
 def title_matches(title, event):
-    normalized = f" {normalize(title)} "
-    return all(f" {normalize(event[key])} " in normalized for key in ("subject", "marker"))
+    return all(title_contains(title, event[key]) for key in ("subject", "marker"))
 
 
 def brier(probability, outcome):

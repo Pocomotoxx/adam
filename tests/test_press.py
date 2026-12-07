@@ -71,6 +71,22 @@ class PressSourceTests(unittest.TestCase):
             self.assertEqual(pipeline.issue_forecast(rejected, "technology", NOW, {press["id"]: press},
                                                      {press["id"]}, {}, "analysis"), "invalid_event")
 
+    def test_a_forecast_subject_must_be_wording_the_source_uses_in_a_title(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pipeline = Pipeline(Ledger(Path(folder)), {"sources": SETTINGS["sources"], "datasets": []},
+                                {"version": "test"}, None, [])
+            official = {**entry("github", 1, 1), "title": "Copilot code review in public preview"}
+            press = {**entry("arstechnica", 2, 1), "title": "Project Horizon rumours"}
+            entries = {item["id"]: item for item in (official, press)}
+            base = {"abstain": False, "source_id": "github", "marker": "released", "evidence_ids": [official["id"]]}
+            # Translated, taken from another source's title, or longer than six words.
+            for subject in ("kódellenőrzés számlázása", "Project Horizon",
+                            "Copilot code review in public preview for everyone"):
+                with self.subTest(subject=subject):
+                    self.assertEqual(pipeline.issue_forecast(
+                        {**base, "subject": subject}, "technology", NOW, entries, {official["id"]}, {}, "analysis"),
+                        "unmatchable_subject")
+
 
 class ModelInputTests(unittest.TestCase):
     def test_earlier_analyses_reach_the_model_as_text_without_uncitable_ids_or_stored_extras(self):

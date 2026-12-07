@@ -9,6 +9,7 @@ from .evaluation import (
     current_evaluations,
     evaluate,
     normalize,
+    title_contains,
     title_matches,
 )
 from .claims import HEX_ID
@@ -25,6 +26,7 @@ CONTEXT_ENTRIES = 8
 # The model is asked for at most 800 characters but often runs somewhat over; the two analysis
 # fields therefore accept a little more than other texts.
 ANALYSIS_LIMIT = 1200
+SUBJECT_WORDS = 6
 PRESS_MAX_AGE_DAYS = 7
 
 
@@ -309,6 +311,12 @@ class Pipeline:
         official = {key for key in recent_ids if not self.sources.get(entries[key]["source_id"], {}).get("press")}
         if not official.intersection(refs):
             return "missing_feed_evidence"
+        # The outcome is decided by finding the subject in a later title, so it has to be wording this
+        # source really uses: a translated or descriptive subject could never come true.
+        if len(normalize(subject).split()) > SUBJECT_WORDS or not any(
+                entry["source_id"] == source["id"] and title_contains(entry["title"], subject)
+                for entry in entries.values()):
+            return "unmatchable_subject"
         rationale = public_text(result["rationale"])
         counterargument = public_text(result["counterargument"])
         claim_check = (self.claim_check([rationale, counterargument], claim_context, recent_ids | data.keys())
@@ -318,6 +326,7 @@ class Pipeline:
             "event": event, "probabilities": likelihoods, "rationale": rationale,
             "counterargument": counterargument, "evidence": [entries[ref] for ref in refs if ref in recent_ids],
             "historical_datasets": [data[ref] for ref in refs if ref in data],
+            "as_of": timestamp(now), "last_deadline": timestamp(now + timedelta(days=max(HORIZONS))),
         })
         if not verdict["accept"]:
             return "critic_rejected"

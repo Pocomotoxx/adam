@@ -47,9 +47,9 @@ class DigestTests(unittest.TestCase):
     def test_epoch_cohort_changes_use_complete_years_and_flag_the_partial_one(self):
         counts = {2022: 100, 2023: 110, 2024: 200, 2025: 100, 2026: 50}
         row = digest.cohort_changes("all", stats(counts), date(2026, 11, 29))
-        self.assertEqual((row["last_complete_year"], row["releases_last_complete_year"], row["yoy_change_pct"]),
-                         (2025, 100, -50.0))
-        self.assertEqual((row["median_of_last_four_complete_years"], row["releases_current_year_so_far"],
+        self.assertEqual((row["last_complete_year"], row["releases_in_2024"], row["releases_in_2025"],
+                          row["change_pct_from_2024_to_2025"]), (2025, 200, 100, -50.0))
+        self.assertEqual((row["median_releases_2022_to_2025"], row["releases_in_2026_partial_year"],
                           row["days_since_last_release"]), (105, 50, 9))
 
     def test_snapshot_diff_and_previous_snapshot_lookup(self):

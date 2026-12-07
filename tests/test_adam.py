@@ -80,7 +80,7 @@ class PipelineTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.state = Ledger(self.root)
         self.settings = read_json(ROOT / "config" / "settings.json")
-        self.feed_items = [("Preview planning update", "signals", "Mon, 31 Dec 2029 12:00:00 GMT")]
+        self.feed_items = [("Project Horizon planning update", "signals", "Mon, 31 Dec 2029 12:00:00 GMT")]
         self.model = FakeModel()
         self.decisions = []
         self.pipeline = Pipeline(self.state, self.settings, PROMPTS, self.model,

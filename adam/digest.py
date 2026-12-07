@@ -14,7 +14,8 @@ from statistics import median
 
 NOTE = ("Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó "
         "év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi "
-        "évek darabszáma az adatbázis késése miatt alulbecsült lehet.")
+        "évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag "
+        "az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás.")
 
 
 def percent(part, whole):
@@ -64,13 +65,16 @@ def cohort_changes(label, stats, snapshot):
     last = snapshot.year - 1
     window = [counts.get(year, 0) for year in range(last - 3, last + 1)]
     latest = stats["last_publication_date"]
+    # The years are part of the key names: with relative names ("year before") a model attached
+    # the change between two complete years to the running, partial year.
     result = {
         "cohort": label, "models": stats["models"], "last_complete_year": last,
-        "releases_last_complete_year": counts.get(last, 0),
-        "releases_year_before": counts.get(last - 1, 0),
-        "yoy_change_pct": percent(counts.get(last, 0) - counts.get(last - 1, 0), counts.get(last - 1, 0)),
-        "median_of_last_four_complete_years": median(window),
-        "releases_current_year_so_far": counts.get(snapshot.year, 0),
+        f"releases_in_{last - 1}": counts.get(last - 1, 0),
+        f"releases_in_{last}": counts.get(last, 0),
+        f"change_pct_from_{last - 1}_to_{last}":
+            percent(counts.get(last, 0) - counts.get(last - 1, 0), counts.get(last - 1, 0)),
+        f"median_releases_{last - 3}_to_{last}": median(window),
+        f"releases_in_{snapshot.year}_partial_year": counts.get(snapshot.year, 0),
         "days_since_last_release": (snapshot - date.fromisoformat(latest)).days if latest else None,
     }
     return result
