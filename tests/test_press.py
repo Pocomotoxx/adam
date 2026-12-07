@@ -2,10 +2,12 @@ import tempfile
 import unittest
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 from adam.core import ROOT, Ledger, canonical_url, instant, read_json, timestamp
 from adam.feeds import parse_feed
-from adam.model import public_text
+from adam.model import ModelClient, ModelError, public_text
 from adam.pipeline import Pipeline, fair_recent, fresh_enough
 
 NOW = instant("2026-12-03T12:00:00Z")
@@ -68,6 +70,55 @@ class PressSourceTests(unittest.TestCase):
             rejected = {**result, "source_id": "arstechnica"}
             self.assertEqual(pipeline.issue_forecast(rejected, "technology", NOW, {press["id"]: press},
                                                      {press["id"]}, {}, "analysis"), "invalid_event")
+
+
+class RateLimitRetryTests(unittest.TestCase):
+    def client(self, max_calls=5):
+        return ModelClient({"max_calls": max_calls, "max_input_bytes": 5000, "max_output_tokens": 15},
+                           {"self_check": "Válaszolj."}, api_key="test", provider="groq", model="m", runtime=False)
+
+    def limited(self, retry_after):
+        headers = {} if retry_after is None else {"Retry-After": retry_after}
+        return HTTPError("https://api.groq.com", 429, "limited", headers, None)
+
+    def answer(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exceptions):
+                pass
+
+            def read(self, size):
+                return b'{"choices":[{"finish_reason":"stop","message":{"content":"{\\"answer\\":\\"ok\\"}"}}]}'
+        return Response()
+
+    def test_a_short_retry_after_waits_once_and_then_succeeds(self):
+        client = self.client()
+        with patch("adam.model.build_opener") as opener, patch("adam.model.sleep") as sleep:
+            opener.return_value.open.side_effect = [self.limited("7"), self.answer()]
+            self.assertEqual(client.call("self_check", {}), {"answer": "ok"})
+        sleep.assert_called_once_with(8.0)
+        self.assertEqual((client.calls, client.paused_reason), (2, None))
+
+    def test_long_missing_or_repeated_limits_pause_the_provider(self):
+        for retry_after, attempts in (("600", 1), (None, 1), ("soon", 1), ("3", 2)):
+            with self.subTest(retry_after=retry_after):
+                client = self.client()
+                with patch("adam.model.build_opener") as opener, patch("adam.model.sleep"):
+                    opener.return_value.open.side_effect = [self.limited(retry_after), self.limited(retry_after)]
+                    with self.assertRaisesRegex(ModelError, "http_429"):
+                        client.call("self_check", {})
+                    self.assertEqual(opener.return_value.open.call_count, attempts)
+                self.assertEqual(client.paused_reason, "http_429")
+
+    def test_the_call_budget_also_covers_the_retry(self):
+        client = self.client(max_calls=1)
+        with patch("adam.model.build_opener") as opener, patch("adam.model.sleep") as sleep:
+            opener.return_value.open.side_effect = [self.limited("1"), self.answer()]
+            with self.assertRaisesRegex(ModelError, "http_429"):
+                client.call("self_check", {})
+        sleep.assert_not_called()
 
 
 class PublicationLengthTests(unittest.TestCase):

@@ -2,6 +2,7 @@ import json
 import os
 import re
 from http.client import HTTPException
+from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -44,6 +45,7 @@ HEX_ID = re.compile(r"\b[0-9a-f]{32}\b")
 ALIAS = re.compile(r"\bev\d+\b")
 ID_AS_COUNTED = "ev000"  # the length an id contributes to the publication limit
 STORED_FACTOR = 2  # the stored text, with full ids, may be at most this many times the limit
+MAX_RETRY_WAIT = 65  # longest Retry-After in seconds that is worth waiting for
 ALIAS_NOTE = (
     "\nAz azonosítók rövid ev<szám> alakúak (például ev3). Hivatkozáskor ezeket az "
     "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj."
@@ -130,6 +132,17 @@ def restore_ids(value, mapping):
     if isinstance(value, dict):
         return {key: restore_ids(item, mapping) for key, item in value.items()}
     return value
+
+
+def retry_delay(error):
+    """Seconds to wait after a 429 with a short Retry-After header, otherwise None."""
+    if error.code != 429:
+        return None
+    try:
+        seconds = float(error.headers.get("Retry-After"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    return seconds + 1 if 0 <= seconds <= MAX_RETRY_WAIT else None
 
 
 def public_text(value, limit=900):
@@ -248,7 +261,7 @@ class ModelClient:
         self.response_received = False
         self.last_usage = None
         try:
-            with build_opener(NoModelRedirects()).open(request, timeout=25) as response:
+            with self.open_with_one_retry(request) as response:
                 result = json.loads(response.read(1_000_001))
             self.response_received = True
             self.last_usage = result.get("usage") if isinstance(result, dict) and isinstance(result.get("usage"), dict) else None
@@ -262,6 +275,21 @@ class ModelClient:
         except (URLError, OSError, HTTPException, KeyError, ValueError, TypeError, AttributeError, ValidationError):
             raise ModelError("invalid_or_unavailable_response") from None
         return value
+
+    def open_with_one_retry(self, request):
+        """A 429 that says how long to wait (at most about a minute) is retried once. A rejected
+        request was not processed, so resending it cannot produce a duplicate answer."""
+        opener = build_opener(NoModelRedirects())
+        try:
+            return opener.open(request, timeout=25)
+        except HTTPError as error:
+            wait = retry_delay(error)
+            if wait is None or self.calls >= self.settings["max_calls"]:
+                raise
+        print(f"Rate limited (http_429); waiting {wait:.0f}s before one retry")
+        sleep(wait)
+        self.calls += 1
+        return opener.open(request, timeout=25)
 
     def parameters(self, role, instructions, payload, schema):
         schema_format = {"name": role, "strict": True, "schema": schema}
