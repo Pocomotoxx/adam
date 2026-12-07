@@ -34,6 +34,7 @@ PROVIDERS = {
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
                    "json_schema", "openai/gpt-oss-20b"),
     "nvidia-nim": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY", "prompt", None),
+    "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY", "json_schema", "gpt-6-luna"),
     "custom": (None, "ADAM_API_KEY", "prompt", None),
 }
 # Some providers sit behind bot filters that reject the default Python-urllib agent.
@@ -358,7 +359,7 @@ class ModelClient:
         if self.output_format != "json_schema":
             instructions += "\nKizárólag a megadott sémának megfelelő JSON objektumot adj vissza.\n"
             instructions += stable_json(schema)
-        tokens_field = "max_completion_tokens" if self.provider == "groq" else "max_tokens"
+        tokens_field = "max_completion_tokens" if self.provider in {"groq", "openai"} else "max_tokens"
         result = {
             "model": self.name, "stream": False, tokens_field: limit,
             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": payload}],
@@ -369,8 +370,9 @@ class ModelClient:
             result["response_format"] = {"type": "json_object"}
         if self.provider == "openrouter":
             result["provider"] = {"require_parameters": True, "data_collection": "deny"}
-        if self.provider == "groq" and self.name.startswith("openai/gpt-oss"):
-            result["reasoning_effort"] = "low"  # thinking tokens count against the per-minute limit
+        if ((self.provider == "groq" and self.name.startswith("openai/gpt-oss"))
+                or (self.provider == "openai" and self.name.startswith(("gpt-5", "gpt-6")))):
+            result["reasoning_effort"] = "low"  # thinking tokens are billed and eat the output budget
         if (self.provider == "nvidia-nim" and self.name == LIGHTNING_MODEL
                 and (role == "harness_evidence" or role.startswith("benchmark"))):
             result["chat_template_kwargs"] = {"enable_thinking": False}

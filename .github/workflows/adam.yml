@@ -95,6 +95,7 @@ jobs:
           GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
           NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ vars.ADAM_PROVIDER == 'openai' && secrets.OPENAI_API_KEY || '' }}
       - if: steps.analyze.outputs.changed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

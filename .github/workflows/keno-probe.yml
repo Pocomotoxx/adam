@@ -4,6 +4,12 @@ name: ADAM Keno Probe
 # it. It records nothing, publishes nothing and does not touch the experiment. Manual runs only.
 on:
   workflow_dispatch:
+    inputs:
+      provider:
+        description: Test another provider without changing the live setting (empty uses ADAM_PROVIDER).
+        type: choice
+        options: ["", groq, openrouter, nvidia-nim, openai, custom]
+        default: ""
 
 permissions:
   contents: read
@@ -23,11 +29,13 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m adam.keno probe
         env:
-          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
-          ADAM_MODEL: ${{ vars.ADAM_MODEL }}
-          ADAM_OUTPUT_FORMAT: ${{ vars.ADAM_OUTPUT_FORMAT }}
+          ADAM_PROVIDER: ${{ inputs.provider || vars.ADAM_PROVIDER || 'groq' }}
+          # The live model and format settings belong to the live provider only.
+          ADAM_MODEL: ${{ (inputs.provider == '' || inputs.provider == vars.ADAM_PROVIDER) && vars.ADAM_MODEL || '' }}
+          ADAM_OUTPUT_FORMAT: ${{ (inputs.provider == '' || inputs.provider == vars.ADAM_PROVIDER) && vars.ADAM_OUTPUT_FORMAT || '' }}
           ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
-          GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
-          OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
-          NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
-          ADAM_API_KEY: ${{ vars.ADAM_PROVIDER == 'custom' && secrets.ADAM_API_KEY || '' }}
+          GROQ_API_KEY: ${{ (inputs.provider || vars.ADAM_PROVIDER || 'groq') == 'groq' && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ (inputs.provider || vars.ADAM_PROVIDER) == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ (inputs.provider || vars.ADAM_PROVIDER) == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ (inputs.provider || vars.ADAM_PROVIDER) == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          ADAM_API_KEY: ${{ (inputs.provider || vars.ADAM_PROVIDER) == 'custom' && secrets.ADAM_API_KEY || '' }}

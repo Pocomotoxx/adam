@@ -16,6 +16,7 @@ Az Actions minden óra 23. percében ellenőrzi az esedékes munkát. A napi cik
 | --- | --- | --- |
 | `groq` (alapértelmezett) | `GROQ_API_KEY` | A [beállításokban](config/settings.json) rögzített modell (`openai/gpt-oss-20b`) |
 | `openrouter` | `OPENROUTER_API_KEY` | `openai/gpt-oss-20b` |
+| `openai` | `OPENAI_API_KEY` | `gpt-6-luna` (fizetős, chat-completions végpont, alacsony gondolkodási szint) |
 | `nvidia-nim` | `NVIDIA_API_KEY` | Add meg a fiókodban elérhető NVIDIA API Catalog chatmodell azonosítóját |
 | `custom` | `ADAM_API_KEY` (helyi szervernél elhagyható) | Add meg az `ADAM_MODEL` változóban; a végpontot az `ADAM_BASE_URL` változó adja |
 

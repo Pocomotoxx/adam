@@ -116,9 +116,20 @@ class ProvidersTests(unittest.TestCase):
                 with self.assertRaisesRegex(ModelError, "ADAM_BASE_URL"):
                     ModelClient(SETTINGS, PROMPTS)
 
-    def test_unknown_provider_is_rejected_and_openai_specific_route_is_gone(self):
+    def test_unknown_provider_is_rejected(self):
         with self.assertRaisesRegex(ModelError, "ADAM_PROVIDER must be one of"):
-            ModelClient(SETTINGS, PROMPTS, provider="openai", runtime=False)
+            ModelClient(SETTINGS, PROMPTS, provider="nonexistent", runtime=False)
+
+    def test_openai_is_one_preset_of_the_same_chat_protocol(self):
+        client = ModelClient(SETTINGS, PROMPTS, api_key="k", provider="openai", runtime=False)
+        self.assertEqual((client.endpoint, client.key_name, client.name, client.output_format),
+                         ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY", "gpt-6-luna", "json_schema"))
+        body = client.parameters("self_check", "x", "{}", {"type": "object"})
+        self.assertEqual((body["max_completion_tokens"], body["reasoning_effort"]), (15, "low"))
+        self.assertNotIn("max_tokens", body)
+        self.assertNotIn("input", body)  # no Responses API
+        older = ModelClient(SETTINGS, PROMPTS, api_key="k", provider="openai", model="gpt-4.1-nano", runtime=False)
+        self.assertNotIn("reasoning_effort", older.parameters("self_check", "x", "{}", {"type": "object"}))
 
     def test_publication_rejection_names_the_reason_without_echoing_the_text(self):
         for text, reason in (("", "empty"), ("a" * 10, "too_long"), ("see https://x.example", "url"),
