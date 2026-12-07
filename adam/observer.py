@@ -15,7 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from . import signals
-from .core import HORIZONS, TOPICS, instant
+from .core import HORIZONS, ROOT, TOPICS, instant, read_json
 
 PENDING = re.compile(r"Analysis pending for (\d{4}-\d{2}-\d{2})-(\w+): (.+?)\s*$")
 REVIEW_PENDING = re.compile(r"Hibaanalízis pótlásra vár: (.+?)\s*$")
@@ -74,7 +74,7 @@ def forecast_outcome(status):
     return "issued" if HEX_ID.fullmatch(status or "") else (status or "unknown")
 
 
-def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None, lab=None):
+def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None, lab=None, keno=None):
     start = now - timedelta(days=days)
     analyses = load(state, "analyses")
     forecasts = load(state, "forecasts")
@@ -187,6 +187,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
         summary["weather"] = weather_summary(lab, now) if lab else None
     except (KeyError, TypeError, ValueError):
         summary["weather"] = None
+    try:
+        summary["usage"] = usage_summary(state, keno, start, days, load_prices())
+    except (KeyError, TypeError, ValueError):
+        summary["usage"] = None
     summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
@@ -291,6 +295,79 @@ def readable(recent, forecasts, evaluations, now, start):
                 "rationale": item.get("rationale", ""), "counterargument": item.get("counterargument", ""),
                 "critic": item.get("critic", ""), "model": str(item.get("model", "")).split("/")[-1]})
     return {"analyses": analyses, "quiet_analyses": quiet, "forecasts": shown}
+
+
+def load_prices(path=ROOT / "config" / "prices.json"):
+    try:
+        return read_json(path)["models"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def call_cost(call, price):
+    """USD of one call: what the provider reported, else the list price, else unknown (None)."""
+    if call.get("provider_cost_usd"):
+        return call["provider_cost_usd"]
+    if not price:
+        return None
+    cached, written = call.get("cached_tokens", 0), call.get("cache_write_tokens", 0)
+    fresh = max(0, call.get("prompt_tokens", 0) - cached - written)
+    return (fresh * price["input"] + cached * price["cached_input"] + written * price["cache_write"]
+            + call.get("completion_tokens", 0) * price["output"]) / 1_000_000
+
+
+def usage_summary(state, keno_state, start, days, prices):
+    """Token use and estimated cost in the window, from the news usage records and the Keno forecasts."""
+    calls = []
+    for record in load(state, "usage"):
+        if instant(record["at"]) >= start:
+            calls += [{"area": "hírek", "model": f"{record['provider']}/{record['model']}", **call}
+                      for call in record["calls"]]
+    for item in load(keno_state, "keno-forecasts") if keno_state else []:
+        usage, identity = item.get("usage"), item.get("model") or {}
+        if usage and instant(item["generated_at"]) >= start:
+            details = usage.get("prompt_tokens_details") or {}
+            calls.append({"area": "Kenó", "model": f"{identity.get('provider')}/{identity.get('model')}",
+                          "role": "keno", "prompt_tokens": usage.get("prompt_tokens", 0),
+                          "completion_tokens": usage.get("completion_tokens", 0),
+                          "cached_tokens": details.get("cached_tokens", 0),
+                          "cache_write_tokens": details.get("cache_write_tokens", 0),
+                          "provider_cost_usd": usage.get("cost")})
+    if not calls:
+        return None
+    rows = {}
+    for call in calls:
+        row = rows.setdefault((call["area"], call["model"]),
+                              {"calls": 0, "input": 0, "output": 0, "cost": 0.0, "unpriced": 0})
+        row["calls"] += 1
+        row["input"] += call.get("prompt_tokens", 0)
+        row["output"] += call.get("completion_tokens", 0)
+        cost = call_cost(call, prices.get(call["model"]))
+        if cost is None:
+            row["unpriced"] += 1
+        else:
+            row["cost"] += cost
+    table = [{"area": area, "model": name, **row} for (area, name), row in sorted(rows.items())]
+    total = sum(row["cost"] for row in table)
+    return {"rows": table, "total_usd": round(total, 6), "unpriced_calls": sum(row["unpriced"] for row in table),
+            "monthly_usd": round(total / days * 30, 4), "roles": dict(Counter(call["role"] for call in calls))}
+
+
+def render_usage(usage):
+    lines = ["## Tokenhasználat és becsült költség", "",
+             "| Terület | Modell | Hívás | Bemeneti token | Kimeneti token | Becsült USD |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    for row in usage["rows"]:
+        cost = f"{row['cost']:.4f}" if row["calls"] > row["unpriced"] else "–"
+        lines.append(f"| {row['area']} | `{row['model']}` | {row['calls']} | {row['input']} | {row['output']} | {cost} |")
+    lines += ["", f"- Az időszak becsült költsége: **{usage['total_usd']:.4f} USD**, ebből a havi ütem kb. "
+                  f"**{usage['monthly_usd']:.2f} USD**.",
+              "- Hívások szerepkörönként: " + ", ".join(f"{name} {count}" for name, count in sorted(usage["roles"].items()))]
+    if usage["unpriced_calls"]:
+        lines.append(f"- {usage['unpriced_calls']} hívásnak nincs listaára (például ingyenes szint), ezek nincsenek beárazva.")
+    lines += ["- Csak a hírelemzés és a Kenó hívásai szerepelnek. A nyelvi mérés, a próbák és a kísérletek hívásai "
+              "nem, a pontos számlát a szolgáltató oldalán látod.", ""]
+    return lines
 
 
 ARCHIVE_DELAY_DAYS = 5  # the ERA5 data the lab resolves against appears about five days late
@@ -413,6 +490,8 @@ def render(summary, compact=False):
         lines += [""] + render_content(content, compact)
     if summary.get("weather"):
         lines += render_weather(summary["weather"])
+    if summary.get("usage"):
+        lines += render_usage(summary["usage"])
     runs = summary["runs"]
     complete = summary["completeness"]
     lines += ["", "## Működés", ""]
@@ -547,6 +626,7 @@ def main():
     parser.add_argument("--min-cases", type=int, default=30)
     parser.add_argument("--cadence", type=Path, help="Az adam.cadence által írt JSON (nem kötelező)")
     parser.add_argument("--lab", type=Path, help="Az időjárás-tesztpad (lab ág) kiolvasott mappája (nem kötelező)")
+    parser.add_argument("--keno", type=Path, help="A Kenó-labor (keno-lab ág) kiolvasott mappája (nem kötelező)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     runs = json.loads(args.runs.read_text(encoding="utf-8")) if args.runs else []
@@ -558,7 +638,7 @@ def main():
         except ValueError:
             cadence = None
     report = render(summarize(args.state, runs, failure_text, args.now or datetime.now(UTC),
-                              args.days, args.min_cases, cadence, args.lab))
+                              args.days, args.min_cases, cadence, args.lab, args.keno))
     if args.output:
         args.output.write_text(report, encoding="utf-8", newline="\n")
     else:

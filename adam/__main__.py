@@ -5,7 +5,7 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from .core import ROOT, Ledger, atomic_text, instant, read_json, stable_json
+from .core import ROOT, Ledger, atomic_text, identifier, instant, read_json, stable_json, timestamp
 from .datasets import collect_datasets, validate_registry
 from .epoch import build_baseline
 from .evaluation import resolution_decisions
@@ -23,6 +23,16 @@ from .report import write_report
 
 def clock():
     return datetime.now(UTC)
+
+
+def record_usage(ledger, model, now):
+    """Keep the token counts of this run, including calls whose text was later refused."""
+    calls = getattr(model, "usage_log", None)
+    if not calls:
+        return
+    record = {"at": timestamp(now), "provider": model.provider, "model": model.name,
+              "workflow_run": os.environ.get("GITHUB_RUN_ID"), "calls": calls}
+    ledger.put("usage", identifier(record), record)
 
 
 def main():
@@ -148,6 +158,7 @@ def main():
             return 0 if result["candidate_passes"] else 1
     else:
         commands[args.command](now)
+        record_usage(ledger, model, now)
     return 0
 
 

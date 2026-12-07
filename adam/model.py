@@ -162,6 +162,23 @@ def token_window(headers):
     return None if reset is None else (remaining, reset)
 
 
+def token_counts(usage):
+    """The billing-relevant numbers of a chat-completions usage object, zero when not reported."""
+    usage = usage if isinstance(usage, dict) else {}
+    details = usage.get("prompt_tokens_details") or {}
+
+    def number(value):
+        return value if type(value) in (int, float) and value >= 0 else 0
+
+    counts = {"prompt_tokens": number(usage.get("prompt_tokens")),
+              "completion_tokens": number(usage.get("completion_tokens")),
+              "cached_tokens": number(details.get("cached_tokens")),
+              "cache_write_tokens": number(details.get("cache_write_tokens"))}
+    if number(usage.get("cost")):
+        counts["provider_cost_usd"] = usage["cost"]
+    return counts
+
+
 def error_detail(error):
     """The first part of the provider's error body, with anything that looks like a key removed."""
     try:
@@ -256,6 +273,7 @@ class ModelClient:
         self.paused_reason = None
         self.response_received = False  # a JSON body arrived on the last call, valid or not
         self.last_usage = None
+        self.usage_log = []  # one entry per answered call, for the cost record
         self.last_window = None
         self.last_error_detail = None  # the provider's explanation of an HTTP error, for the probe only
         self.waited = 0.0
@@ -307,6 +325,7 @@ class ModelClient:
                 result = json.loads(response.read(1_000_001))
             self.response_received = True
             self.last_usage = result.get("usage") if isinstance(result, dict) and isinstance(result.get("usage"), dict) else None
+            self.usage_log.append({"role": role, **token_counts(self.last_usage)})
             value = restore_ids(json.loads(self.output_text(result), parse_constant=reject_constant), mapping)
             Draft202012Validator(schema).validate(value)
         except HTTPError as error:

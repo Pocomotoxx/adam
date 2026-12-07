@@ -13,7 +13,7 @@ from .report import write_report
 REF = "refs/heads/ledger"
 INTAKE = {"collections", "observations", "matches", "datasets", "dataset-errors", "ai-baselines",
           "mind-evaluations"}
-ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks"}
+ANALYSIS = {"analyses", "forecasts", "evaluations", "matches", "reviews", "self-checks", "usage"}
 STAGES = {"collect": INTAKE, "analyze": ANALYSIS, "lm-eval": {"lm-evaluations"},
           "forecast-experiment": {"forecast-experiments"}, "memory-eval": {"memory-evaluations"}}
 
