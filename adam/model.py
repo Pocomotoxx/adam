@@ -161,6 +161,15 @@ def token_window(headers):
     return None if reset is None else (remaining, reset)
 
 
+def error_detail(error):
+    """The first part of the provider's error body, with anything that looks like a key removed."""
+    try:
+        text = " ".join(error.read(2000).decode("utf-8", errors="replace").split())
+    except (AttributeError, OSError, KeyError, TypeError, ValueError):
+        return None
+    return UNSAFE_PARTS["key_pattern"].sub("[redacted]", text)[:400] or None
+
+
 def retry_delay(error):
     """Seconds to wait after a 429 with a short Retry-After header, otherwise None."""
     if error.code != 429:
@@ -247,6 +256,7 @@ class ModelClient:
         self.response_received = False  # a JSON body arrived on the last call, valid or not
         self.last_usage = None
         self.last_window = None
+        self.last_error_detail = None  # the provider's explanation of an HTTP error, for the probe only
         self.waited = 0.0
 
     @property
@@ -299,6 +309,7 @@ class ModelClient:
             value = restore_ids(json.loads(self.output_text(result), parse_constant=reject_constant), mapping)
             Draft202012Validator(schema).validate(value)
         except HTTPError as error:
+            self.last_error_detail = error_detail(error)
             code = f"http_{error.code}"
             if error.code in {401, 403, 429}:
                 self.paused_reason = code

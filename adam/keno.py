@@ -778,7 +778,8 @@ def probe(body, client_factory, now):
     try:
         values = client.call("keno", snapshot).get("probabilities_bp")
     except Exception as error:
-        return {**outcome, "valid": False, "error": str(error)[:80]}
+        return {**outcome, "valid": False, "error": str(error)[:80],
+                "detail": getattr(client, "last_error_detail", None)}
     problem = valid_probabilities(values)
     return {**outcome, "valid": problem is None, "error": problem,
             "lowest_bp": None if problem else min(values), "highest_bp": None if problem else max(values),
