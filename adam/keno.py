@@ -767,6 +767,24 @@ def confirm(ledger, state, commit, now, run_id=None, verify=verify_remote, listi
     return record_publication(ledger, fresh, commit, now, run_id) if fresh else None
 
 
+def probe(body, client_factory, now):
+    """One model call with the live input and the Keno schema. It records nothing at all, so it can
+    show whether a provider accepts the format without using up a day of the experiment."""
+    draws = parse_archive(body)["draws"]
+    results = {day: {"numbers": draw["numbers"]} for day, draw in draws.items()}
+    snapshot = input_snapshot(results, local_today(now) + timedelta(days=1))
+    client = client_factory()
+    outcome = {"provider": client.provider, "model": client.name, "draws_counted": snapshot["draws_counted"]}
+    try:
+        values = client.call("keno", snapshot).get("probabilities_bp")
+    except Exception as error:
+        return {**outcome, "valid": False, "error": str(error)[:80]}
+    problem = valid_probabilities(values)
+    return {**outcome, "valid": problem is None, "error": problem,
+            "lowest_bp": None if problem else min(values), "highest_bp": None if problem else max(values),
+            "usage": getattr(client, "last_usage", None), "token_window": getattr(client, "last_window", None)}
+
+
 def client_factory_from_settings():
     from .model import ModelClient
     settings = read_json(ROOT / "config" / "settings.json")
@@ -776,7 +794,7 @@ def client_factory_from_settings():
 
 def main():
     parser = argparse.ArgumentParser(description="ADAM Kenó-labor")
-    parser.add_argument("command", choices=("replay", "run", "report", "confirm"))
+    parser.add_argument("command", choices=("replay", "run", "report", "confirm", "probe"))
     parser.add_argument("--state", type=Path, default=Path(".adam-keno"))
     parser.add_argument("--html", type=Path, help="Helyi HTML a hálózat helyett")
     parser.add_argument("--mode", choices=("issue", "check"), default="check")
@@ -802,6 +820,12 @@ def main():
         atomic_text(args.state / "historical-replay.md", text)
         print(text, end="")
         return 0
+    if args.command == "probe":
+        body = args.html.read_bytes() if args.html else fetch()[0]
+        factory, _ = client_factory_from_settings()
+        result = probe(body, factory, now)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["valid"] else 1
     if args.command == "confirm":
         if not args.commit:
             parser.error("confirm requires --commit")

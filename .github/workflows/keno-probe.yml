@@ -1,0 +1,33 @@
+name: ADAM Keno Probe
+
+# One model call with the live Keno input and schema, to see whether the configured provider accepts
+# it. It records nothing, publishes nothing and does not touch the experiment. Manual runs only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.repository == 'Pocomotoxx/adam' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m adam.keno probe
+        env:
+          ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
+          ADAM_MODEL: ${{ vars.ADAM_MODEL }}
+          ADAM_OUTPUT_FORMAT: ${{ vars.ADAM_OUTPUT_FORMAT }}
+          ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
+          GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          ADAM_API_KEY: ${{ vars.ADAM_PROVIDER == 'custom' && secrets.ADAM_API_KEY || '' }}

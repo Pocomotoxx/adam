@@ -2,7 +2,7 @@ import json
 import os
 import re
 from http.client import HTTPException
-from time import sleep
+from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -46,6 +46,12 @@ ALIAS = re.compile(r"\bev\d+\b")
 ID_AS_COUNTED = "ev000"  # the length an id contributes to the publication limit
 STORED_FACTOR = 2  # the stored text, with full ids, may be at most this many times the limit
 MAX_RETRY_WAIT = 65  # longest Retry-After in seconds that is worth waiting for
+MAX_TOTAL_WAIT = 600  # all waiting of one client together, to stay well inside the job timeout
+DURATION = re.compile(r"([0-9.]+)(ms|h|m|s)")
+SECONDS = {"h": 3600, "m": 60, "s": 1, "ms": 0.001}
+# The per-minute token window each endpoint last reported: (remaining tokens, monotonic reset time).
+# It is shared so that consecutive clients, such as the two Keno variants, pace each other.
+TOKEN_WINDOWS = {}
 ALIAS_NOTE = (
     "\nAz azonosítók rövid ev<szám> alakúak (például ev3). Hivatkozáskor ezeket az "
     "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj."
@@ -134,6 +140,27 @@ def restore_ids(value, mapping):
     return value
 
 
+def duration_seconds(text):
+    """Seconds in a duration such as "7.66s", "1m2.5s" or "120ms", or None."""
+    found = DURATION.findall(text or "")
+    try:
+        return sum(float(value) * SECONDS[unit] for value, unit in found) if found else None
+    except ValueError:
+        return None
+
+
+def token_window(headers):
+    """(remaining tokens, seconds until the window refills) from rate-limit headers, or None."""
+    if headers is None:
+        return None
+    try:
+        remaining = int(headers.get("x-ratelimit-remaining-tokens"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    reset = duration_seconds(headers.get("x-ratelimit-reset-tokens"))
+    return None if reset is None else (remaining, reset)
+
+
 def retry_delay(error):
     """Seconds to wait after a 429 with a short Retry-After header, otherwise None."""
     if error.code != 429:
@@ -219,6 +246,8 @@ class ModelClient:
         self.paused_reason = None
         self.response_received = False  # a JSON body arrived on the last call, valid or not
         self.last_usage = None
+        self.last_window = None
+        self.waited = 0.0
 
     @property
     def ready(self):
@@ -260,8 +289,10 @@ class ModelClient:
         self.calls += 1
         self.response_received = False
         self.last_usage = None
+        self.pace(len(request.data) // 3 + self.settings["max_output_tokens"])
         try:
             with self.open_with_one_retry(request) as response:
+                self.remember_window(getattr(response, "headers", None))
                 result = json.loads(response.read(1_000_001))
             self.response_received = True
             self.last_usage = result.get("usage") if isinstance(result, dict) and isinstance(result.get("usage"), dict) else None
@@ -275,6 +306,25 @@ class ModelClient:
         except (URLError, OSError, HTTPException, KeyError, ValueError, TypeError, AttributeError, ValidationError):
             raise ModelError("invalid_or_unavailable_response") from None
         return value
+
+    def pace(self, estimate):
+        """Wait for the next token window when the last report says this request would not fit."""
+        window = TOKEN_WINDOWS.pop(self.endpoint, None)
+        if window is None:
+            return
+        remaining, reset_at = window
+        wait = reset_at - monotonic()
+        if remaining >= estimate or wait <= 0 or wait > MAX_RETRY_WAIT or self.waited + wait > MAX_TOTAL_WAIT:
+            return
+        print(f"Token window: {remaining} tokens left, about {estimate} needed; waiting {wait:.0f}s")
+        self.waited += wait
+        sleep(wait + 1)
+
+    def remember_window(self, headers):
+        self.last_window = token_window(headers)
+        if self.last_window:
+            remaining, reset = self.last_window
+            TOKEN_WINDOWS[self.endpoint] = (remaining, monotonic() + reset)
 
     def open_with_one_retry(self, request):
         """A 429 that says how long to wait (at most about a minute) is retried once. A rejected
