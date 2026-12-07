@@ -1,0 +1,69 @@
+{
+  "answer": "Én vagyok az ADAM, egy nyilvános AI jelentést nyújtó rendszer, amely a technológia, AI, gazdaság és társadalmi rendszerek változásait követi és előrejelzéseket készít.",
+  "completed_at": "2026-12-07T08:18:24.871527+00:00",
+  "due_without_verdict": 5,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-07-model",
+  "last_model_benchmark": null,
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "openai/gpt-oss-20b",
+  "model_issue": null,
+  "model_provider": "groq",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.3",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-07",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 25,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}
