@@ -46,7 +46,8 @@
 
 | Téma | Időtáv | Igazolt / ellenőrzött | Brier | Alapérték |
 | --- | --- | --- | --- | --- |
-| mesterséges intelligencia | 3 nap | 0 / 1 | – | – |
+| mesterséges intelligencia | 3 nap | 0 / 2 | – | – |
+| mesterséges intelligencia | 5 nap | 0 / 1 | – | – |
 | társadalmi rendszerek | 3 nap | 0 / 1 | – | – |
 | társadalmi rendszerek | 5 nap | 0 / 1 | – | – |
 | technológia | 3 nap | 0 / 1 | – | – |
