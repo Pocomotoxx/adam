@@ -1,0 +1,52 @@
+{
+  "collected_at": "2026-12-08T11:00:39.620898+00:00",
+  "id": "2026-12-08",
+  "observation_ids": [
+    "054bace7f2aeecee464258e0a8783fb9",
+    "190b076980560fb157101afa2d436f66",
+    "1c692389c8f327e5d3f57e31b963bff7",
+    "3414eef04ece2a1b9594c596e372d0fb",
+    "40a1e8e74f2f5a544316bc4162ea7560",
+    "5b5f3dee111f57cad8d24a752deede36",
+    "795ddaf900afdf111917799e7034d7eb"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 26,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}
