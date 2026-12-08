@@ -1,0 +1,11 @@
+{
+  "id": "d1119563b2d67408dd3ec405b3888ffa",
+  "observed_at": "2026-12-08T22:28:11.254872+00:00",
+  "published_from": "2026-12-08T08:00:00.000000+00:00",
+  "published_through": "2026-12-08T08:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex"
+}

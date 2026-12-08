@@ -1,0 +1,11 @@
+{
+  "id": "7d6e618e897301ee181cd55d11764136",
+  "observed_at": "2026-12-08T22:28:11.254872+00:00",
+  "published_from": "2026-12-08T19:32:08.000000+00:00",
+  "published_through": "2026-12-08T19:32:08.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga/"
+}

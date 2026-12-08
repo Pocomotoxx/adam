@@ -1,0 +1,11 @@
+{
+  "id": "e761091962ad71250d0ec65de4201ef6",
+  "observed_at": "2026-12-08T22:28:11.254872+00:00",
+  "published_from": "2026-12-08T05:00:00.000000+00:00",
+  "published_through": "2026-12-08T05:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/millennium-expands-openai-access"
+}

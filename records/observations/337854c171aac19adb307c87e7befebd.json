@@ -1,0 +1,11 @@
+{
+  "id": "337854c171aac19adb307c87e7befebd",
+  "observed_at": "2026-12-08T22:28:11.254872+00:00",
+  "published_from": "2026-12-08T21:56:25.000000+00:00",
+  "published_through": "2026-12-08T21:56:25.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/"
+}
