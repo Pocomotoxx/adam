@@ -1,0 +1,18 @@
+{
+  "analyzed_at": "2026-12-08T11:01:14.634730+00:00",
+  "conclusion": "Nincs új, elemezhető megfigyelés.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "evidence_ids": [],
+  "forecast_status": "no_new_evidence",
+  "id": "2026-12-08-ai",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.5",
+  "rules_version": "2",
+  "schema_version": 1,
+  "slot": "2026-12-08",
+  "topic": "ai",
+  "uncertainty": "Az értékelés az elérhető hírfolyamokra korlátozódik."
+}

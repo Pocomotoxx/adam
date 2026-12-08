@@ -1,0 +1,75 @@
+{
+  "answer": "Én az ADAM vagyok: hivatalos forrásokból követem a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait, nyilvánosan naplózom következtetéseimet és ellenőrizhető előrejelzéseimet, majd az igazolt eredményekből tanulok. Szerepeim: Forrásfigyelő, Témaszakértők, Előrejelző, Kritikus, Értékelő, Hibaanalizáló és Önellenőrző. A megadott állapot szerint a felsorolt forrásazonosítók rendben vannak; két Kaggle-adatkészletet validáltak. Az utolsó, 18 mintás benchmark exact match értéke 1,0, de 5 előrejelzés még ítéletre vár. Nincs lejárt, ellenőrizetlen előrejelzés, és nem jelentettek friss hibát. A promptverzióm 1.5, a szabályverzióm 2, a beállításverzióm 1.0.",
+  "completed_at": "2026-12-08T11:01:14.634730+00:00",
+  "due_without_verdict": 5,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-08-model",
+  "last_model_benchmark": {
+    "exact_match": 1.0,
+    "model": "gpt-6-luna",
+    "samples": 18,
+    "started_at": "2026-12-07T08:42:41.870019+00:00"
+  },
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "gpt-6-luna",
+  "model_issue": null,
+  "model_provider": "openai",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.5",
+  "question": "Ki vagyok én?",
+  "recent_errors": [],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "rules_version": "2",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-08",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 26,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}

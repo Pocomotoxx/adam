@@ -1,0 +1,75 @@
+{
+  "analyzed_at": "2026-12-08T11:01:14.634730+00:00",
+  "claim_check": {
+    "checked": 8,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "Az új megfigyelés egy 2026. december 8-i EKB-interjú, de a tartalma nem állapítható meg, ezért nem igazol gazdasági változást. A történeti Kaggle-adatokban Magyarország reál-GDP-növekedése 2000 és 2017 között 0,0721 százalékponttal, az Egyesült Királyságé 1,8412 százalékponttal csökkent. A két ország közti különbség (Egyesült Királyság mínusz Magyarország) 1,7691 százalékponttal nőtt ebben az időszakban. A Kaggle-idősoroknál csak az első és az utolsó év ismert.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde"
+  ],
+  "deterministic_changes": {
+    "kaggle_country_gaps": [
+      {
+        "countries": [
+          "GBR",
+          "HUN"
+        ],
+        "first_year": 2000,
+        "gap_change": -1.7691,
+        "gap_first": -0.5451,
+        "gap_is": "az első ország értéke mínusz a másodiké",
+        "gap_last": -2.3142,
+        "gap_trend": "nőtt",
+        "last_year": 2017,
+        "metric": "Reál-GDP éves növekedése",
+        "unit": "%"
+      }
+    ],
+    "kaggle_series_changes": [
+      {
+        "cagr_pct": -0.1,
+        "change": -0.0721,
+        "change_per_year": -0.0042,
+        "country": "HUN",
+        "first_value": 4.2092,
+        "first_year": 2000,
+        "last_value": 4.1371,
+        "last_year": 2017,
+        "metric": "Reál-GDP éves növekedése",
+        "relative_change_pct": -1.71,
+        "unit": "%"
+      },
+      {
+        "cagr_pct": -4.02,
+        "change": -1.8412,
+        "change_per_year": -0.1083,
+        "country": "GBR",
+        "first_value": 3.6641,
+        "first_year": 2000,
+        "last_value": 1.8229,
+        "last_year": 2017,
+        "metric": "Reál-GDP éves növekedése",
+        "relative_change_pct": -50.25,
+        "unit": "%"
+      }
+    ],
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "3414eef04ece2a1b9594c596e372d0fb"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-12-08-economy",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.5",
+  "rules_version": "2",
+  "schema_version": 1,
+  "slot": "2026-12-08",
+  "topic": "economy",
+  "uncertainty": "Az interjú kivonata üres, így annak gazdasági üzenete bizonytalan. A Kaggle-adatok történeti, 2000–2017-es értékek, nem a mostani megfigyelési időszak fejleményei; a köztes évek alakulása nem ismert."
+}
