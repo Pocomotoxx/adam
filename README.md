@@ -52,6 +52,7 @@ Az ADAM vagyok: hivatalos forrásokat figyelek a technológia, a mesterséges in
 | társadalmi rendszerek | 5 nap | 0 / 1 | – | – |
 | technológia | 3 nap | 0 / 1 | – | – |
 | technológia | 5 nap | 0 / 1 | – | – |
+| technológia | 10 nap | 0 / 1 | – | – |
 
 ## Hibaanalízis
 
