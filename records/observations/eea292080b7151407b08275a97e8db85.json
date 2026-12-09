@@ -1,0 +1,11 @@
+{
+  "id": "eea292080b7151407b08275a97e8db85",
+  "observed_at": "2026-12-09T23:32:00.278599+00:00",
+  "published_from": "2026-12-09T19:24:38.000000+00:00",
+  "published_through": "2026-12-09T19:24:38.000000+00:00",
+  "schema_version": 1,
+  "source_id": "arstechnica",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/"
+}

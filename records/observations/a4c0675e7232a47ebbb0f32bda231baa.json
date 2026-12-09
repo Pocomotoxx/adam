@@ -1,0 +1,11 @@
+{
+  "id": "a4c0675e7232a47ebbb0f32bda231baa",
+  "observed_at": "2026-12-09T23:32:00.278599+00:00",
+  "published_from": "2026-12-09T22:36:10.000000+00:00",
+  "published_through": "2026-12-09T22:36:10.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/"
+}
