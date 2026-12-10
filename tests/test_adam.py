@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from xml.sax.saxutils import escape
 
+from adam import observer
 from adam.core import ROOT, Ledger, daily_slot, instant, read_json, timestamp
 from adam.evaluation import current_evaluations, scorecard
 from adam.feeds import govuk_publication, parse_feed, read_sources
@@ -242,6 +243,36 @@ class FeedTests(unittest.TestCase):
                 ModelClient(settings, PROMPTS, api_key="test", runtime=False).call("self_check", {})
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["response_format"]["json_schema"]["name"], "self_check")
+
+
+class AbstainReasonTests(unittest.TestCase):
+    def test_the_reason_for_abstaining_is_kept_and_shown_but_never_blocks_the_analysis(self):
+        class Abstaining(FakeModel):
+            reason = "Nincs közelgő, címben ellenőrizhető esemény."
+
+            def call(self, role, data):
+                answer = super().call(role, data)
+                if role == "forecaster":
+                    answer = {**answer, "abstain": True, "rationale": self.reason}
+                return answer
+
+        for reason, kept in ((Abstaining.reason, True), ("lásd https://x.example", False)):
+            with self.subTest(kept=kept), tempfile.TemporaryDirectory() as folder:
+                ledger = Ledger(Path(folder))
+                model = Abstaining()
+                model.reason = reason
+                pipeline = Pipeline(ledger, read_json(ROOT / "config" / "settings.json"), PROMPTS, model, [],
+                                    lambda source: rss([("Preview planning update", "signals",
+                                                         "Mon, 31 Dec 2029 12:00:00 GMT")]
+                                                       if source["id"] == "github" else []))
+                pipeline.collect(START)
+                pipeline.analyze(START)
+                record, = [item for item in ledger.records("analyses") if item["topic"] == "technology"]
+                self.assertEqual(record["forecast_status"], "abstained")
+                self.assertEqual(record.get("abstain_reason"), reason if kept else None)
+                content = observer.readable([record], [], [], START, START - timedelta(days=7))
+                text = "\n".join(observer.render_content(content))
+                self.assertEqual("*Miért tartózkodott:* Nincs közelgő" in text, kept)
 
 
 class GitPublicationTests(unittest.TestCase):

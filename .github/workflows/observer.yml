@@ -46,7 +46,7 @@ jobs:
           ref: lab
           path: lab
           persist-credentials: false
-      - name: Check out the Keno lab branch (optional, read-only, for token use)
+      - name: Check out the Keno lab branch (optional, read-only)
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:

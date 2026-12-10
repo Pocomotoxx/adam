@@ -83,6 +83,14 @@ def evidence_ids(values, permitted):
     return result
 
 
+def side_note(text):
+    """A diagnostic text kept next to a result. Unfit for publication means left out, never a failure."""
+    try:
+        return public_text(text, ANALYSIS_LIMIT)
+    except ValueError:
+        return None
+
+
 def active_forecasts(ledger, now):
     evaluations = current_evaluations(ledger)
     return [
@@ -263,6 +271,7 @@ class Pipeline:
             uncertainty = public_text(analysis["uncertainty"], ANALYSIS_LIMIT)
             claim_check = self.claim_check([conclusion, uncertainty], context, allowed)
             forecast_status = "historical_only"
+            abstain_reason = None
             if new_entries:
                 result = self.model.call("forecaster", {
                     **context, "analysis": {**analysis, "evidence_ids": references},
@@ -273,6 +282,8 @@ class Pipeline:
                 forecast_status = self.issue_forecast(
                     result, topic, now, entries, recent_ids, data, key,
                     claim_context={**context, "analysis": analysis})
+                if result["abstain"]:
+                    abstain_reason = side_note(result["rationale"])
         except (ValueError, ModelError) as failure:
             print(f"Analysis pending for {key}: {failure}")
             return
@@ -280,6 +291,7 @@ class Pipeline:
             **record, "conclusion": conclusion, "uncertainty": uncertainty, "evidence_ids": references,
             "forecast_status": forecast_status, "dataset_ids": list(data), "claim_check": claim_check,
             **({"deterministic_changes": digest} if digest else {}),
+            **({"abstain_reason": abstain_reason} if abstain_reason else {}),
         })
 
     def claim_check(self, texts, context, known_ids):

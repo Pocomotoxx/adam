@@ -116,6 +116,24 @@ class ReportTests(unittest.TestCase):
         self.usage_record("a", NOW - timedelta(days=1))
         self.assertIn("## Tokenhasználat és becsült költség", render())
 
+    def test_keno_scores_appear_with_their_model_and_ignore_superseded_or_late_ones(self):
+        write(self.keno, "keno-forecasts", "f-a", {"status": "valid", "model": {"model": "openai/gpt-6-luna"}})
+        write(self.keno, "keno-forecasts", "f-b", {"status": "invalid", "model": {"model": "openai/gpt-6-luna"}})
+        base = {"date": "2026-12-09", "series": "abcdef0123456789", "live": True, "supersedes": None,
+                "brier": 0.1875, "deviation": 0.0, "top10_hits": 3}
+        write(self.keno, "keno-evaluations", "old", {**base, "variant": "a", "forecast_id": "f-a", "brier": 0.9})
+        write(self.keno, "keno-evaluations", "new", {**base, "variant": "a", "forecast_id": "f-a",
+                                                     "supersedes": "old"})
+        write(self.keno, "keno-evaluations", "b", {**base, "variant": "b", "forecast_id": "f-b", "brier": 0.1885})
+        write(self.keno, "keno-evaluations", "late", {**base, "variant": "a", "forecast_id": "f-a",
+                                                      "date": "2026-12-08", "live": False})
+        summary = observer.keno_summary(self.keno)
+        self.assertEqual([(row["variant"], row["days"], row["brier"]) for row in summary["rows"]],
+                         [("a", 1, 0.1875), ("b", 1, 0.1885)])
+        self.assertEqual((summary["paired"], round(summary["b_minus_a"], 4), summary["invalid"]), (1, 0.001, 1))
+        text = "\n".join(observer.render_keno(summary))
+        self.assertIn("| a | `gpt-6-luna` | `abcdef01` | 1 | 0.187500 |", text)
+
     def test_the_committed_price_list_covers_the_live_model(self):
         self.assertIn("openai/gpt-6-luna", observer.load_prices())
         self.assertEqual(read_json(ROOT / "config" / "prices.json")["models"]["openai/gpt-6-luna"]["output"], 0.50)

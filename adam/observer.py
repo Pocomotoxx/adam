@@ -195,6 +195,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
         summary["arxiv"] = arxiv_summary(arxiv) if arxiv else None
     except (KeyError, TypeError, ValueError):
         summary["arxiv"] = None
+    try:
+        summary["keno"] = keno_summary(keno) if keno else None
+    except (KeyError, TypeError, ValueError):
+        summary["keno"] = None
     summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
@@ -271,7 +275,8 @@ def readable(recent, forecasts, evaluations, now, start):
         analyses[item["topic"]].append({
             "slot": item["slot"], "model": str(item.get("model", "")).split("/")[-1],
             "status": forecast_outcome(item.get("forecast_status")),
-            "conclusion": item.get("conclusion", ""), "uncertainty": item.get("uncertainty", "")})
+            "conclusion": item.get("conclusion", ""), "uncertainty": item.get("uncertainty", ""),
+            "abstain_reason": item.get("abstain_reason", "")})
     scored = {(item["forecast_id"], item["horizon_days"]): item for item in evaluations}
     shown = []
     for item in sorted(forecasts, key=lambda row: row["issued_at"], reverse=True):
@@ -460,6 +465,8 @@ def render_content(content, compact=False):
             lines += [f"**{item['slot']}** · {item['model']} · {status}", "",
                       f"> {short_ids(item['conclusion'])}", ">",
                       f"> *Bizonytalanság:* {short_ids(item['uncertainty'])}", ""]
+            if item.get("abstain_reason"):
+                lines += [f"*Miért tartózkodott:* {short_ids(item['abstain_reason'])}", ""]
         if len(items) > per_topic:
             lines += [f"({len(items) - per_topic} korábbi elemzés ebben az időszakban nem szerepel itt.)", ""]
     if not written:
@@ -481,6 +488,64 @@ def render_content(content, compact=False):
             lines += [f"*Kritikus:* {short_ids(item['critic'])}", ""]
     if len(content["forecasts"]) > limit:
         lines += [f"({len(content['forecasts']) - limit} további előrejelzés nem szerepel itt.)", ""]
+    return lines
+
+
+def keno_summary(keno_state):
+    """The Keno lab's live scores from its own records. It only reads files and imports nothing from the lab."""
+    evaluations = load(keno_state, "keno-evaluations")
+    replaced = {item["supersedes"] for item in evaluations if item["supersedes"]}
+    live = [item for item in evaluations if item["live"] and item["id"] not in replaced]
+    forecasts = {item["id"]: item for item in load(keno_state, "keno-forecasts")}
+    if not forecasts:
+        return None
+    groups = defaultdict(list)
+    for item in live:
+        model = (forecasts.get(item["forecast_id"]) or {}).get("model") or {}
+        name = str(model.get("model") or "–").split("/")[-1]
+        groups[(item["variant"], name, item["series"])].append(item)
+
+    def mean(rows, key):
+        return sum(row[key] for row in rows) / len(rows)
+
+    by_date = defaultdict(dict)
+    for item in live:
+        by_date[item["date"]][item["variant"]] = item
+    paired = [(row["a"], row["b"]) for row in by_date.values() if "a" in row and "b" in row]
+    return {
+        "rows": [{"variant": variant, "model": name, "series": "–" if variant == "reference" else series[:8], "days": len(rows),
+                  "brier": mean(rows, "brier"), "deviation": mean(rows, "deviation"),
+                  "top10": mean(rows, "top10_hits")}
+                 for (variant, name, series), rows in sorted(groups.items())],
+        "paired": len(paired),
+        "b_minus_a": sum(b["brier"] - a["brier"] for a, b in paired) / len(paired) if paired else None,
+        "invalid": sum(item["status"] == "invalid" for item in forecasts.values()),
+        "missing": sum(item["status"] == "missing" for item in forecasts.values()),
+        "last_day": max((item["date"] for item in live), default=None),
+    }
+
+
+def render_keno(keno):
+    lines = ["", "## Kenó-labor (negatív kontroll)", "",
+             ("Független húzásnál minden szám helyes becslése 25%, a várt Brier-pontszám 0,1875, a tíz "
+              "legmagasabbra rangsorolt számból pedig átlagosan 2,5 talál. A cél nem a találat, hanem hogy a "
+              "modell ne lásson mintát ott, ahol nincs."), ""]
+    if keno["rows"]:
+        lines += [f"Utolsó értékelt húzás: {keno['last_day']}.", "",
+                  "| Változat | Modell | Sorozat | Lezárt nap | Brier | Eltérés 25%-tól | Top 10 találat |",
+                  "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
+        for row in keno["rows"]:
+            lines.append(f"| {row['variant']} | `{row['model']}` | `{row['series']}` | {row['days']} "
+                         f"| {row['brier']:.6f} | {row['deviation']:.6f} | {row['top10']:.2f} |")
+    else:
+        lines.append("Még nincs lezárt élő értékelés.")
+    lines.append("")
+    if keno["paired"]:
+        lines.append(f"- A és B közös húzásai: {keno['paired']}, B mínusz A átlagos Brier: {keno['b_minus_a']:+.6f} "
+                     "(negatív érték a visszacsatolás javára szól).")
+        if keno["paired"] < 30:
+            lines.append("- 30 közös nap alatt az eredmény csak működési próba, nem következtetés.")
+    lines.append(f"- Hibás modellválasz: {keno['invalid']}, hiányzó: {keno['missing']}.")
     return lines
 
 
@@ -526,6 +591,8 @@ def render(summary, compact=False):
         lines += [""] + render_content(content, compact)
     if summary.get("weather"):
         lines += render_weather(summary["weather"])
+    if summary.get("keno"):
+        lines += render_keno(summary["keno"])
     if summary.get("arxiv"):
         lines += render_arxiv(summary["arxiv"])
     if summary.get("usage"):
