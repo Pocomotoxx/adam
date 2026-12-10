@@ -1,0 +1,61 @@
+name: ADAM arXiv Watch
+
+# Weekly share of AI topics on arXiv, with a backtest and estimates recorded in advance. It calls
+# no model and keeps its counts on its own `arxiv` branch, never on the ledger. The scheduled run
+# is off until the repository variable ADAM_ARXIV is set to true; a manual run always works.
+on:
+  schedule:
+    # Daily, so that headlines are noted before small feeds drop them; a new week of counts is
+    # fetched only once. The second attempt covers a skipped or delayed scheduled run.
+    - cron: "27 10 * * *"
+    - cron: "27 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adam-arxiv
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: >-
+      github.repository == 'Pocomotoxx/adam' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.ADAM_ARXIV == 'true')
+    runs-on: ubuntu-latest
+    # A normal run takes minutes. Starting from an empty branch means three years of weekly
+    # counts at one request every few seconds, which takes about three hours.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - name: Check out the arxiv branch (or start it)
+        run: |
+          if git ls-remote --exit-code --heads origin arxiv > /dev/null; then
+            git fetch --no-tags origin arxiv
+            git worktree add --detach "$RUNNER_TEMP/arxiv" FETCH_HEAD
+          else
+            git worktree add --orphan -b arxiv "$RUNNER_TEMP/arxiv"
+          fi
+      - id: run
+        name: Note headlines, fetch missing weeks, record estimates
+        run: python -m adam.arxiv run --state "$RUNNER_TEMP/arxiv"
+        continue-on-error: true
+      - name: Publish to the arxiv branch
+        run: |
+          cd "$RUNNER_TEMP/arxiv"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to publish"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "ADAM arXiv watch $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/arxiv
+      - name: Fail the run if the arXiv step failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

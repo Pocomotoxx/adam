@@ -74,7 +74,7 @@ def forecast_outcome(status):
     return "issued" if HEX_ID.fullmatch(status or "") else (status or "unknown")
 
 
-def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None, lab=None, keno=None):
+def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None, lab=None, keno=None, arxiv=None):
     start = now - timedelta(days=days)
     analyses = load(state, "analyses")
     forecasts = load(state, "forecasts")
@@ -191,6 +191,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
         summary["usage"] = usage_summary(state, keno, start, days, load_prices())
     except (KeyError, TypeError, ValueError):
         summary["usage"] = None
+    try:
+        summary["arxiv"] = arxiv_summary(arxiv) if arxiv else None
+    except (KeyError, TypeError, ValueError):
+        summary["arxiv"] = None
     summary["cadence"] = cadence if isinstance(cadence, dict) and cadence.get("sources") is not None else None
     summary["flags"] = flags(summary)
     return summary
@@ -480,6 +484,38 @@ def render_content(content, compact=False):
     return lines
 
 
+def arxiv_summary(arxiv_state):
+    """The research watch writes this file itself; the report only lays it out."""
+    path = Path(arxiv_state) / "summary.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def render_arxiv(watch):
+    def share(value):
+        return "–" if value is None else f"{value:.1%}"
+
+    lines = ["", "## Kutatásfigyelő (arXiv, cs.AI)", "",
+             (f"Utolsó lezárt hét kezdete: {watch['last_week']}. A kéziratok nincsenek lektorálva. A hírcímek száma "
+              f"az utolsó {watch['news_window_days']} napra vonatkozik ({watch['headlines']} címből; gyűjtés: "
+              f"{watch['news_since']} óta)."), "",
+             "| Kifejezés | arány | 4 hete | 52 hete | hírcím | trendbecslés 1 / 4 hét |",
+             "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for item in watch["topics"]:
+        chances = " / ".join("–" if item[key] is None else f"{item[key]:.0%}" for key in ("trend_1", "trend_4"))
+        lines.append(f"| {item['phrase']} | {share(item['share'])} | {share(item['share_4'])} "
+                     f"| {share(item['share_52'])} | {item['headlines']} | {chances} |")
+    lines += ["", "A trendbecslés annak esélye, hogy az arány az utolsó 8 hét mediánja fölött lesz."]
+    for horizon, block in sorted(watch["backtest"].items()):
+        lines.append(f"- Visszatesztelés {horizon} hétre ({block['cases']} eset), Brier: trend "
+                     f"{block['brier']['trend']:.4f}, alapgyakoriság {block['brier']['base']:.4f}.")
+    for horizon, block in sorted(watch["forward"].items()):
+        lines.append(f"- Előre rögzített becslések {horizon} hétre ({block['cases']} lezárt eset), Brier: trend "
+                     f"{block['brier']['trend']:.4f}, alapgyakoriság {block['brier']['base']:.4f}.")
+    if not watch["forward"]:
+        lines.append("- Előre rögzített becslés még nem zárult le.")
+    return lines
+
+
 def render(summary, compact=False):
     lines = [f"# ADAM heti riport ({summary['generated_at'][:10]}, {summary['window_days']} nap)", "",
              "Ez a riport csak olvassa a naplót és a futástörténetet. Nem ír a naplóba, nem hív modellt, "
@@ -490,6 +526,8 @@ def render(summary, compact=False):
         lines += [""] + render_content(content, compact)
     if summary.get("weather"):
         lines += render_weather(summary["weather"])
+    if summary.get("arxiv"):
+        lines += render_arxiv(summary["arxiv"])
     if summary.get("usage"):
         lines += render_usage(summary["usage"])
     runs = summary["runs"]
@@ -627,6 +665,7 @@ def main():
     parser.add_argument("--cadence", type=Path, help="Az adam.cadence által írt JSON (nem kötelező)")
     parser.add_argument("--lab", type=Path, help="Az időjárás-tesztpad (lab ág) kiolvasott mappája (nem kötelező)")
     parser.add_argument("--keno", type=Path, help="A Kenó-labor (keno-lab ág) kiolvasott mappája (nem kötelező)")
+    parser.add_argument("--arxiv", type=Path, help="A kutatásfigyelő (arxiv ág) kiolvasott mappája (nem kötelező)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     runs = json.loads(args.runs.read_text(encoding="utf-8")) if args.runs else []
@@ -638,7 +677,7 @@ def main():
         except ValueError:
             cadence = None
     report = render(summarize(args.state, runs, failure_text, args.now or datetime.now(UTC),
-                              args.days, args.min_cases, cadence, args.lab, args.keno))
+                              args.days, args.min_cases, cadence, args.lab, args.keno, args.arxiv))
     if args.output:
         args.output.write_text(report, encoding="utf-8", newline="\n")
     else:

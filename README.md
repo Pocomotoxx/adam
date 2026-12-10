@@ -137,6 +137,17 @@ python -m adam.weather run --state .adam-lab
 
 Időjárási adatok: [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), nem kereskedelmi használat). ERA5 újraelemzés, Copernicus Climate Change Service információ felhasználásával. Kísérleti adat, nem időjárás-előrejelzési szolgáltatás.
 
+## arXiv kutatásfigyelő
+
+A [modul](adam/arxiv.py) hetente megszámolja, hány `cs.AI` kézirat érkezett az arXivra, és ezek összefoglalói közül hány említi a [témalista](config/arxiv_topics.json) kifejezéseit. Csak darabszámokat tárol, címet és összefoglalót nem. A kéziratok nincsenek lektorálva: a szám azt mutatja, miről írnak, nem azt, hogy mi igaz. A visszatesztelés azt kérdezi, hogy a téma aránya 1, illetve 4 héttel később nagyobb lesz-e az utolsó 8 hét mediánjánál, és három becslést hasonlít össze (alapgyakoriság, lendület, trend), mindegyik csak az akkor ismert adatot használva. Modellt nem hív, a hírelemzés nem olvassa. Az [ADAM arXiv Watch workflow](.github/workflows/arxiv.yml) naponta fut, a rekordjai az `arxiv` ágon vannak; az ütemezés az `ADAM_ARXIV` repóváltozó `true` értékéig ki van kapcsolva, kézzel mindig indítható. Naponta feljegyzi, mely technológiai és AI-hírcímek említenek egy témát (csak azonosítót, napot és témanevet tárol), a legutóbbi hét becsléseit a kimenet ismerete előtt rögzíti, és a heti riportban saját szakaszt kap. A három év visszatöltése nagyjából három óra, megszakítás után folytatható:
+
+```sh
+python -m adam.arxiv run --state DIR
+python -m adam.arxiv backtest --state DIR --output report.md
+```
+
+Thank you to arXiv for use of its open access interoperability.
+
 ## Kenó-labor (negatív kontroll)
 
 A Kenó szabályos, független húzás, ezért minden szám kihúzási valószínűsége pontosan 25%. A kísérlet célja nem a találat, hanem annak mérése, hogy az ADAM megtanul-e kevesebb bizonyíték nélküli eltérést vállalni a 25%-tól, ha a korábbi hibáit visszacsatoljuk. Azonos vagy gyengébb eredmény is teljes értékű kísérleti eredmény. A labor nem fogad, nem ajánl számokat, és nem kapcsolódik a hírek 3/5/10/20 napos szabályaihoz.

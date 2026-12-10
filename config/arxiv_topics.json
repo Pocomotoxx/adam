@@ -1,0 +1,18 @@
+{
+  "version": "1",
+  "category": "cs.AI",
+  "topics": {
+    "agents": "agent",
+    "reasoning": "reasoning",
+    "efficiency": "efficiency",
+    "safety": "safety",
+    "alignment": "alignment",
+    "hallucination": "hallucination",
+    "interpretability": "interpretability",
+    "world_model": "world model",
+    "reinforcement_learning": "reinforcement learning",
+    "retrieval": "retrieval augmented",
+    "multimodal": "multimodal",
+    "code_generation": "code generation"
+  }
+}
