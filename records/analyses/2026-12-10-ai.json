@@ -1,0 +1,85 @@
+{
+  "analyzed_at": "2026-12-10T14:36:30.013155+00:00",
+  "claim_check": {
+    "checked": 8,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi megfigyelések óta új közlések jelentek meg az emberi jogi védők támogatásáról, a ChatGPT-ben bevezetendő biztonsági intézkedésekről, az autótervezési együttműködésről, az AI-használat környezeti hatásainak becsléséről és a sérülékenységek kezeléséről (04d81c2acbcb609200df927b04eecd2c, 8908885ae831b2aa17b0beca23a2117e, 0d54c40c4ab979924db9097735306bcb, 8c732b252f5e157e64d28ffe82730ebb, e1893502485e450c2af214b584c7ba80). A Perplexityvel és egy befektetési céggel kapcsolatos, december 8-i közlések is új fejlemények (d1119563b2d67408dd3ec405b3888ffa, e761091962ad71250d0ec65de4201ef6). Az Epoch AI 2026. november 29-i pillanatképében, az összes modell kategóriájában 2024-ről 2025-re 37,02%-kal, a frontier kategóriában 41,67%-kal, a large_scale kategóriában 1,2%-kal csökkent a megjelenések száma; a notable kategóriában 12,12%-kal nőtt (5e442dfd1524bc3f379bae1acf71595e). Kaggle-adat nincs.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "deterministic_changes": {
+    "epoch_ai": {
+      "cohorts": [
+        {
+          "change_pct_from_2024_to_2025": -37.02,
+          "cohort": "all",
+          "days_since_last_release": 9,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 558.5,
+          "models": 3730,
+          "releases_in_2024": 940,
+          "releases_in_2025": 592,
+          "releases_in_2026_partial_year": 251
+        },
+        {
+          "change_pct_from_2024_to_2025": -41.67,
+          "cohort": "frontier",
+          "days_since_last_release": 87,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 8.5,
+          "models": 138,
+          "releases_in_2024": 12,
+          "releases_in_2025": 7,
+          "releases_in_2026_partial_year": 1
+        },
+        {
+          "change_pct_from_2024_to_2025": -1.2,
+          "cohort": "large_scale",
+          "days_since_last_release": 24,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 143.0,
+          "models": 538,
+          "releases_in_2024": 167,
+          "releases_in_2025": 165,
+          "releases_in_2026_partial_year": 41
+        },
+        {
+          "change_pct_from_2024_to_2025": 12.12,
+          "cohort": "notable",
+          "days_since_last_release": 19,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 105.0,
+          "models": 1102,
+          "releases_in_2024": 99,
+          "releases_in_2025": 111,
+          "releases_in_2026_partial_year": 103
+        }
+      ],
+      "snapshot_date": "2026-11-29"
+    },
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e",
+    "04d81c2acbcb609200df927b04eecd2c",
+    "8908885ae831b2aa17b0beca23a2117e",
+    "0d54c40c4ab979924db9097735306bcb",
+    "8c732b252f5e157e64d28ffe82730ebb",
+    "e1893502485e450c2af214b584c7ba80",
+    "d1119563b2d67408dd3ec405b3888ffa",
+    "e761091962ad71250d0ec65de4201ef6"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-12-10-ai",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.5",
+  "rules_version": "2",
+  "schema_version": 1,
+  "slot": "2026-12-10",
+  "topic": "ai",
+  "uncertainty": "A közlések önmagukban nem igazolják a bejelentett intézkedések vagy együttműködések eredményességét. Az Epoch AI kategóriái átfedhetnek; a számításigény- és paraméterszám-adatok becslések. A 2026-os értékek részévesek, ezért nem hasonlíthatók teljes évekkel csökkenésként; a friss adatok késése miatt alulbecsültek lehetnek. Kaggle-idősor nincs; ahol ilyen idősor szerepel, csak az első és utolsó év ismert."
+}

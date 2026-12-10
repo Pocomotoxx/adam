@@ -1,0 +1,122 @@
+{
+  "analyzed_at": "2026-12-10T14:36:30.013155+00:00",
+  "claim_check": {
+    "checked": 9,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nincs új, mérhető trendváltozás: a friss technológiai hírek nem tartalmaznak a történeti mutatókkal összevethető adatot. A Kaggle-adatok szerint Magyarországon és az Egyesült Királyságban az internethasználók aránya 2000–2017 között 69,7508, illetve 67,7982 százalékponttal emelkedett, a köztük lévő különbség 1,9526 százalékponttal szűkült. Kenyában és Dél-Afrikában a megújulók villamosenergia-termelésen belüli aránya 2000–2023 között 49,395, illetve 11,648 százalékponttal nőtt, különbségük 37,747 százalékponttal tágult. Ezek történeti, nem új változások.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "deterministic_changes": {
+    "kaggle_country_gaps": [
+      {
+        "countries": [
+          "GBR",
+          "HUN"
+        ],
+        "first_year": 2000,
+        "gap_change": -1.9526,
+        "gap_first": 19.8221,
+        "gap_is": "az első ország értéke mínusz a másodiké",
+        "gap_last": 17.8695,
+        "gap_trend": "szűkült",
+        "last_year": 2017,
+        "metric": "Internethasználók aránya",
+        "unit": "%"
+      },
+      {
+        "countries": [
+          "KEN",
+          "ZAF"
+        ],
+        "first_year": 2000,
+        "gap_change": 37.747,
+        "gap_first": 39.621,
+        "gap_is": "az első ország értéke mínusz a másodiké",
+        "gap_last": 77.368,
+        "gap_trend": "nőtt",
+        "last_year": 2023,
+        "metric": "Megújulók aránya a villamosenergia-termelésben",
+        "unit": "%"
+      }
+    ],
+    "kaggle_series_changes": [
+      {
+        "cagr_pct": 15.13,
+        "change": 69.7508,
+        "change_per_year": 4.103,
+        "country": "HUN",
+        "first_value": 6.9997,
+        "first_year": 2000,
+        "last_value": 76.7505,
+        "last_year": 2017,
+        "metric": "Internethasználók aránya",
+        "relative_change_pct": 996.48,
+        "unit": "%"
+      },
+      {
+        "cagr_pct": 7.7,
+        "change": 67.7982,
+        "change_per_year": 3.9881,
+        "country": "GBR",
+        "first_value": 26.8218,
+        "first_year": 2000,
+        "last_value": 94.62,
+        "last_year": 2017,
+        "metric": "Internethasználók aránya",
+        "relative_change_pct": 252.77,
+        "unit": "%"
+      },
+      {
+        "cagr_pct": 3.54,
+        "change": 49.395,
+        "change_per_year": 2.1476,
+        "country": "KEN",
+        "first_value": 40.371,
+        "first_year": 2000,
+        "last_value": 89.766,
+        "last_year": 2023,
+        "metric": "Megújulók aránya a villamosenergia-termelésben",
+        "relative_change_pct": 122.35,
+        "unit": "%"
+      },
+      {
+        "cagr_pct": 12.97,
+        "change": 11.648,
+        "change_per_year": 0.5064,
+        "country": "ZAF",
+        "first_value": 0.75,
+        "first_year": 2000,
+        "last_value": 12.398,
+        "last_year": 2023,
+        "metric": "Megújulók aránya a villamosenergia-termelésben",
+        "relative_change_pct": 1553.07,
+        "unit": "%"
+      }
+    ],
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd",
+    "0d5605994503c2f9813f6c9fbe30288a",
+    "a4c0675e7232a47ebbb0f32bda231baa",
+    "5eac7d640f8b2d615657f353e5abc9c2",
+    "b980ba28748338281391b7d099fdc7b3",
+    "b32b3d09539b025512348a8b1c998ca9"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-12-10-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.5",
+  "rules_version": "2",
+  "schema_version": 1,
+  "slot": "2026-12-10",
+  "topic": "technology",
+  "uncertainty": "A Kaggle-idősorokból csak az első és az utolsó év értéke ismert, ezért a köztes évek alakulása nem állapítható meg. A friss megfigyelések nem igazolják, hogy a történeti trendek folytatódtak vagy megfordultak."
+}
