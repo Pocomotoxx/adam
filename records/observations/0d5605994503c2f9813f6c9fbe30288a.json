@@ -1,0 +1,11 @@
+{
+  "id": "0d5605994503c2f9813f6c9fbe30288a",
+  "observed_at": "2026-12-10T14:36:06.084855+00:00",
+  "published_from": "2026-12-10T06:51:01.000000+00:00",
+  "published_through": "2026-12-10T06:51:01.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
+}
