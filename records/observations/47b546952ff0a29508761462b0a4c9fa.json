@@ -1,0 +1,11 @@
+{
+  "id": "47b546952ff0a29508761462b0a4c9fa",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T08:00:00.000000+00:00",
+  "published_through": "2026-12-10T08:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+}

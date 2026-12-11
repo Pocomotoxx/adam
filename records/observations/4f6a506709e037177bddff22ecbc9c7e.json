@@ -1,0 +1,11 @@
+{
+  "id": "4f6a506709e037177bddff22ecbc9c7e",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T17:56:49.000000+00:00",
+  "published_through": "2026-12-10T17:56:49.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+}

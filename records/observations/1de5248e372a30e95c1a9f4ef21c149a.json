@@ -1,0 +1,11 @@
+{
+  "id": "1de5248e372a30e95c1a9f4ef21c149a",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T15:00:00.000000+00:00",
+  "published_through": "2026-12-10T15:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/investing-in-san-francisco-housing"
+}

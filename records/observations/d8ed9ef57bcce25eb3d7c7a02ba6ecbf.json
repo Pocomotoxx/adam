@@ -1,0 +1,11 @@
+{
+  "id": "d8ed9ef57bcce25eb3d7c7a02ba6ecbf",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T12:00:00.000000+00:00",
+  "published_through": "2026-12-10T12:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/policies/au-privacy-information"
+}

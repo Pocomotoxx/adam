@@ -1,0 +1,66 @@
+{
+  "collected_at": "2026-12-11T07:40:42.605171+00:00",
+  "id": "2026-12-11",
+  "observation_ids": [
+    "017d630381c33707b33377d6ebe83134",
+    "0b0bb73dcf46b2fa85c3a175e9cd8d35",
+    "125851a0d0087451b9099b973d77afe3",
+    "18237ae684e99cfa53fc5e85003f98b8",
+    "1de5248e372a30e95c1a9f4ef21c149a",
+    "33657087368e72648a22bff6fefeb470",
+    "36f413ce6cd8b213e1165d11076b585f",
+    "37714c4615cfe24b99962b33bcb4ad67",
+    "47b546952ff0a29508761462b0a4c9fa",
+    "4b6ccec4c1ed5eaf266453cb5b66ad7b",
+    "4cfa345a92d9a1f8cc13af2e8a1b4351",
+    "4f6a506709e037177bddff22ecbc9c7e",
+    "729e5ee4b1ea53c33a86bedc720e17b6",
+    "82aefac5fdae824f497977ea6371d35f",
+    "95813929ccb3ab303477913b2fee377a",
+    "991955faac5801efa46ffa69f5667878",
+    "a89d41da84e2be5b55bb76295b461757",
+    "d8ed9ef57bcce25eb3d7c7a02ba6ecbf",
+    "e1b2571548b80fc0b305f15045e889df",
+    "eb1606721714e388ead855f6b1f635ed",
+    "fda6caaea017a84b79d550118cb859ce"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 26,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}

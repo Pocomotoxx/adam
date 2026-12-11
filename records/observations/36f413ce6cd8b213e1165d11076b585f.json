@@ -1,0 +1,11 @@
+{
+  "id": "36f413ce6cd8b213e1165d11076b585f",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T17:25:57.000000+00:00",
+  "published_through": "2026-12-10T17:25:57.000000+00:00",
+  "schema_version": 1,
+  "source_id": "arstechnica",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "4b6ccec4c1ed5eaf266453cb5b66ad7b",
+  "observed_at": "2026-12-11T07:40:42.605171+00:00",
+  "published_from": "2026-12-10T17:57:14.000000+00:00",
+  "published_through": "2026-12-10T17:57:14.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/"
+}
