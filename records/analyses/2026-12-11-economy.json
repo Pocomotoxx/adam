@@ -1,0 +1,18 @@
+{
+  "analyzed_at": "2026-12-11T07:41:07.684126+00:00",
+  "conclusion": "Nincs új, elemezhető megfigyelés.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde"
+  ],
+  "evidence_ids": [],
+  "forecast_status": "no_new_evidence",
+  "id": "2026-12-11-economy",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.5",
+  "rules_version": "2",
+  "schema_version": 1,
+  "slot": "2026-12-11",
+  "topic": "economy",
+  "uncertainty": "Az értékelés az elérhető hírfolyamokra korlátozódik."
+}
