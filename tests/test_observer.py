@@ -139,5 +139,34 @@ class OutlookRateTests(unittest.TestCase):
             self.assertIsNone(days_to["technology"])
 
 
+class KenoPicksTests(unittest.TestCase):
+    """M5: the Keno report shows the model's own top-ten selections, so a model that never ranks
+    the numbers (uniform probabilities collapse to a constant 1–10) is visible at a glance."""
+
+    def build(self, folder, top10_by_forecast):
+        for name, top10 in top10_by_forecast.items():
+            write(folder, "keno-forecasts", name,
+                  {"model": {"model": "lab/grok"}, "top10": top10, "status": "valid"})
+        for index, name in enumerate(top10_by_forecast):
+            write(folder, "keno-evaluations", f"e{index}", {
+                "forecast_id": name, "supersedes": None, "live": True, "variant": "a", "series": "s1",
+                "date": f"2026-12-{10 + index:02d}", "brier": 0.19, "deviation": 0.0, "top10_hits": 2})
+
+    def test_a_model_that_always_picks_one_to_ten_shows_a_single_constant_set(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.build(folder, {"f1": list(range(1, 11)), "f2": list(range(1, 11))})
+            summary = observer.keno_summary(folder)
+            self.assertEqual(summary["rows"][0]["picks"], {"distinct": 1, "common": list(range(1, 11))})
+            report = "\n".join(observer.render_keno(summary))
+            self.assertIn("Top-10 tippek (eltérő · jellemző)", report)
+            self.assertIn("1× · 1–10", report)
+
+    def test_distinct_top_ten_sets_are_counted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.build(folder, {"f1": list(range(1, 11)), "f2": [2, 5, 7, 9, 11, 20, 33, 41, 60, 77]})
+            summary = observer.keno_summary(folder)
+            self.assertEqual(summary["rows"][0]["picks"]["distinct"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

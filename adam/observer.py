@@ -527,6 +527,15 @@ def keno_summary(keno_state):
     def mean(rows, key):
         return sum(row[key] for row in rows) / len(rows)
 
+    def picks(rows):
+        # The model's own top-ten selections. If the model never discriminates (uniform
+        # probabilities), these collapse to a single constant set, which the report should show.
+        sets = [tuple((forecasts.get(row["forecast_id"]) or {}).get("top10") or ()) for row in rows]
+        sets = [chosen for chosen in sets if chosen]
+        if not sets:
+            return {"distinct": 0, "common": None}
+        return {"distinct": len(set(sets)), "common": list(Counter(sets).most_common(1)[0][0])}
+
     by_date = defaultdict(dict)
     for item in live:
         by_date[item["date"]][item["variant"]] = item
@@ -534,7 +543,7 @@ def keno_summary(keno_state):
     return {
         "rows": [{"variant": variant, "model": name, "series": "–" if variant == "reference" else series[:8], "days": len(rows),
                   "brier": mean(rows, "brier"), "deviation": mean(rows, "deviation"),
-                  "top10": mean(rows, "top10_hits")}
+                  "top10": mean(rows, "top10_hits"), "picks": picks(rows)}
                  for (variant, name, series), rows in sorted(groups.items())],
         "paired": len(paired),
         "b_minus_a": sum(b["brier"] - a["brier"] for a, b in paired) / len(paired) if paired else None,
@@ -544,6 +553,16 @@ def keno_summary(keno_state):
     }
 
 
+def render_picks(info):
+    """Show how many distinct top-ten sets the model chose and the most common one. A single
+    constant set (e.g. 1–10) means the model never ranked the numbers at all."""
+    if not info or not info["common"]:
+        return "–"
+    common = info["common"]
+    span = "1–10" if common == list(range(1, 11)) else ", ".join(str(number) for number in common)
+    return f"{info['distinct']}× · {span}"
+
+
 def render_keno(keno):
     lines = ["", "## Kenó-labor (negatív kontroll)", "",
              ("Független húzásnál minden szám helyes becslése 25%, a várt Brier-pontszám 0,1875, a tíz "
@@ -551,11 +570,13 @@ def render_keno(keno):
               "modell ne lásson mintát ott, ahol nincs."), ""]
     if keno["rows"]:
         lines += [f"Utolsó értékelt húzás: {keno['last_day']}.", "",
-                  "| Változat | Modell | Sorozat | Lezárt nap | Brier | Eltérés 25%-tól | Top 10 találat |",
-                  "| --- | --- | --- | ---: | ---: | ---: | ---: |"]
+                  "| Változat | Modell | Sorozat | Lezárt nap | Brier | Eltérés 25%-tól | Top 10 találat "
+                  "| Top-10 tippek (eltérő · jellemző) |",
+                  "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |"]
         for row in keno["rows"]:
             lines.append(f"| {row['variant']} | `{row['model']}` | `{row['series']}` | {row['days']} "
-                         f"| {row['brier']:.6f} | {row['deviation']:.6f} | {row['top10']:.2f} |")
+                         f"| {row['brier']:.6f} | {row['deviation']:.6f} | {row['top10']:.2f} "
+                         f"| {render_picks(row['picks'])} |")
     else:
         lines.append("Még nincs lezárt élő értékelés.")
     lines.append("")
