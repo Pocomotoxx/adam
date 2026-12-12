@@ -1,8 +1,30 @@
+import random
 from collections import defaultdict
 
 from .core import HORIZONS, TOPICS, instant
 from .evaluation import brier, current_evaluations
 from .model import ModelError, probabilities, public_text
+
+
+def bootstrap_difference(clusters, resamples=2000, seed=0):
+    """A 95% interval for the mean candidate-minus-incumbent paired Brier, resampling whole
+    forecasts (clusters), because the horizons of one forecast share an event and are not
+    independent. Deterministic: a fixed seed makes the interval reproducible."""
+    if len(clusters) < 2:
+        return None
+    rng = random.Random(seed)
+    size = len(clusters)
+    means = []
+    for _ in range(resamples):
+        pooled = [diff for _ in range(size) for diff in rng.choice(clusters)]
+        if pooled:
+            means.append(sum(pooled) / len(pooled))
+    if not means:
+        return None
+    means.sort()
+    low = means[int(0.025 * (len(means) - 1))]
+    high = means[int(0.975 * (len(means) - 1))]
+    return (round(low, 6), round(high, 6))
 
 
 def verified_cases(ledger, entries, as_of=None):
@@ -64,6 +86,7 @@ def score_benchmark(cases, predict, minimum, *, holdout=None, use_proposal_time=
     arms = ("incumbent", "candidate")
     scores = defaultdict(list)
     paired = defaultdict(list)
+    forecast_diffs = defaultdict(list)
     for rows in grouped.values():
         forecast, _, example = rows[0]
         as_of = forecast.get("proposal_at", forecast["issued_at"]) if use_proposal_time else forecast["issued_at"]
@@ -85,6 +108,9 @@ def score_benchmark(cases, predict, minimum, *, holdout=None, use_proposal_time=
             scores[key].append(computed)
             if len(computed) == 2:
                 paired[key].append(computed)
+                forecast_diffs[forecast["id"]].append(computed["candidate"] - computed["incumbent"])
+    # The topic/horizon split stays only as an informational breakdown. The decision is one
+    # combined call over all paired cases, with a bootstrap interval clustered by forecast.
     result = []
     for topic in TOPICS:
         for day in HORIZONS:
@@ -96,8 +122,18 @@ def score_benchmark(cases, predict, minimum, *, holdout=None, use_proposal_time=
             result.append({
                 "topic": topic, "horizon_days": day, "cases": len(rows), "paired": count,
                 "coverage_counts": coverage, "paired_brier": averages,
-                "passes_gate": bool(count) and count >= minimum and coverage["candidate"] >= coverage["incumbent"]
-                and averages["candidate"] < averages["incumbent"],
             })
-    return {"minimum_paired_cases_per_group": minimum, "groups": result,
-            "candidate_passes": bool(result) and all(row["passes_gate"] for row in result)}
+    clusters = [diffs for diffs in forecast_diffs.values() if diffs]
+    differences = [diff for diffs in clusters for diff in diffs]
+    paired_total = len(differences)
+    interval = bootstrap_difference(clusters)
+    overall = {name: sum(name in row for rows in scores.values() for row in rows) for name in arms}
+    passes = (paired_total >= minimum and interval is not None and interval[1] < 0
+              and overall["candidate"] >= overall["incumbent"])
+    return {
+        "minimum_paired_cases": minimum, "groups": result,
+        "paired_cases": paired_total, "forecasts": len(clusters),
+        "mean_difference": round(sum(differences) / paired_total, 6) if paired_total else None,
+        "difference_ci": list(interval) if interval else None,
+        "candidate_passes": bool(passes),
+    }

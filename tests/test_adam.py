@@ -483,6 +483,35 @@ class VoidForecastTests(unittest.TestCase):
             resolution_decisions(bad, forecasts, self.settings, self.now)
 
 
+class LearningGateTests(unittest.TestCase):
+    """M4: the gate is one combined decision with a forecast-clustered bootstrap interval on the
+    candidate-minus-incumbent paired Brier, not a per-group gate needing 30 cases in each group."""
+
+    def gate(self, forecasts, minimum):
+        from adam.learning import score_benchmark
+
+        def predict(forecast, context):
+            return {"incumbent": {"3": 0.5}, "candidate": {"3": 0.9}}  # candidate clearly better
+
+        holdout = []
+        for index in range(forecasts):
+            forecast = {"id": f"f{index}", "topic": "technology",
+                        "event": {"source_id": "github", "subject": "x", "marker": "released"},
+                        "issued_at": timestamp(START)}
+            evaluation = {"forecast_id": f"f{index}", "horizon_days": 3, "outcome": "yes"}
+            holdout.append((forecast, evaluation, {"purpose": "holdout", "evidence_at_issue": "snap"}))
+        return score_benchmark([], predict, minimum, holdout=holdout)
+
+    def test_enough_forecasts_with_a_clearly_better_candidate_pass(self):
+        result = self.gate(10, 5)
+        self.assertTrue(result["candidate_passes"])
+        self.assertEqual((result["paired_cases"], result["forecasts"]), (10, 10))
+        self.assertLess(result["difference_ci"][1], 0)  # the whole interval favours the candidate
+
+    def test_too_few_paired_cases_cannot_pass_however_good(self):
+        self.assertFalse(self.gate(3, 20)["candidate_passes"])
+
+
 class VersionScorecardTests(unittest.TestCase):
     """M7: scored cases are broken down by model, prompt version and rules version, so a change in
     any of them does not vanish into one mixed average."""
