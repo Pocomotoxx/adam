@@ -151,7 +151,10 @@ class Pipeline:
         for key, entry in sorted(entries.items()):
             if not self.ledger.get("observations", key):
                 new_ids.append(key)
-                self.ledger.put("observations", key, public_observation(entry))
+                source = self.sources.get(entry["source_id"], {})
+                markers = [marker for marker in source.get("markers", [])
+                           if title_contains(entry["title"], marker)]
+                self.ledger.put("observations", key, public_observation(entry, markers))
         capture_matches(self.ledger, entries, active, now, govuk_publication)
         if not self.ledger.get("collections", slot):
             self.ledger.put("collections", slot, {
@@ -392,7 +395,7 @@ class Pipeline:
             "issued_at": timestamp(issued), "deadlines": {
                 str(day): timestamp(issued + timedelta(days=day)) for day in HORIZONS},
             "probabilities": likelihoods, "baseline": {
-                str(day): baseline(topic, day, self.ledger, issued) for day in HORIZONS},
+                str(day): baseline(topic, day, self.ledger, issued, source["id"], marker) for day in HORIZONS},
             "evidence_ids": refs, "rationale": rationale, "counterargument": counterargument,
             **({"claim_check": claim_check} if claim_check is not None else {}),
             "critic": public_text(verdict["reason"]), "model": self.model.name,

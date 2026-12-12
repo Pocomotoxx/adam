@@ -189,6 +189,13 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside configured"):
             self.cycle(5)
 
+    def test_new_observations_record_the_markers_field(self):
+        self.cycle(0)
+        observation, = self.state.records("observations")
+        self.assertIn("markers", observation)  # M9: captured for the source+marker baseline
+        self.assertIsInstance(observation["markers"], list)
+        self.assertNotIn("title", observation)
+
 
 class FeedTests(unittest.TestCase):
     def test_atom_preserves_published_time_and_deduplicates(self):
@@ -532,6 +539,44 @@ class VersionScorecardTests(unittest.TestCase):
         self.assertEqual(card[("m-a", "1.5", "3")], {"scored": 1, "brier": 0.04, "baseline": 0.25})
         self.assertEqual(card[("m-b", "1.6", "3")]["scored"], 1)
         self.assertEqual(set(card), {("m-a", "1.5", "3"), ("m-b", "1.6", "3")})
+
+
+class MarkerBaselineTests(unittest.TestCase):
+    """M9: observations keep the markers matched in the title (not the title), and the baseline
+    becomes the chance such a title appears within the horizon, from the per-day rate."""
+
+    def test_public_observation_keeps_matched_markers_without_the_title(self):
+        from adam.feeds import public_observation
+        observation = public_observation(
+            {"id": "x", "title": "titok", "excerpt": "e", "source_id": "s", "observed_at": "t"}, ["released"])
+        self.assertEqual(observation["markers"], ["released"])
+        self.assertNotIn("title", observation)
+        self.assertNotIn("id", observation)
+        self.assertEqual(public_observation({"title": "t"}, [])["markers"], [])  # recorded, none matched
+        self.assertNotIn("markers", public_observation({"title": "t"}))  # pre-capture record
+
+    def build(self, observed_days, marker_days):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        ledger = Ledger(Path(temp.name))
+        for index in range(observed_days):
+            when = timestamp(START + timedelta(days=index))
+            ledger.put("observations", f"o{index}", {
+                "source_id": "github", "topic": "technology", "published_from": when, "observed_at": when,
+                "markers": ["released"] if index < marker_days else []})
+        return ledger
+
+    def test_marker_frequency_sets_the_baseline_when_history_is_enough(self):
+        from adam.evaluation import baseline
+        ledger = self.build(15, 3)
+        daily = (1 + 3) / (2 + 15)
+        self.assertEqual(baseline("technology", 5, ledger, START + timedelta(days=20), "github", "released"),
+                         round(1 - (1 - daily) ** 5, 8))
+
+    def test_thin_history_falls_back_to_the_half_baseline(self):
+        from adam.evaluation import baseline
+        ledger = self.build(5, 2)
+        self.assertEqual(baseline("technology", 5, ledger, START + timedelta(days=20), "github", "released"), 0.5)
 
 
 class FeedOrderingTests(unittest.TestCase):

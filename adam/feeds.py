@@ -156,8 +156,14 @@ def read_sources(sources, now, loader=fetch):
     return entries, status
 
 
-def public_observation(entry):
-    return {key: value for key, value in entry.items() if key not in {"id", "title", "excerpt"}}
+def public_observation(entry, markers=None):
+    # The markers that matched the (discarded) title are kept so a source+marker base rate can be
+    # built later. An empty list marks an observation recorded since capture began, as opposed to
+    # an older one with no markers field at all.
+    record = {key: value for key, value in entry.items() if key not in {"id", "title", "excerpt"}}
+    if markers is not None:
+        record["markers"] = list(markers)
+    return record
 
 
 def govuk_publication(entry, loader=fetch_url):

@@ -1,9 +1,13 @@
 import re
 import unicodedata
 from collections import defaultdict
+from datetime import timedelta
 from urllib.parse import urlsplit
 
 from .core import HORIZONS, canonical_url, identifier, instant, timestamp
+
+BASELINE_WINDOW_DAYS = 180
+BASELINE_MIN_DAYS = 10
 
 
 def normalize(value):
@@ -31,7 +35,34 @@ def current_evaluations(ledger, as_of=None):
             for item in records if item["id"] not in replaced}
 
 
-def baseline(topic, horizon, ledger, as_of):
+def marker_daily_rate(ledger, source_id, marker, as_of):
+    """Over a trailing window, the share of this source's observed days on which a title carrying
+    this marker appeared. Only observations recorded since marker capture began count (they have a
+    "markers" field), so the pre-capture history does not read as zero-marker days."""
+    start = as_of - timedelta(days=BASELINE_WINDOW_DAYS)
+    observed_days, marker_days = set(), set()
+    for item in ledger.records("observations"):
+        if item["source_id"] != source_id or "markers" not in item:
+            continue
+        when = instant(item.get("published_from") or item["observed_at"])
+        if not start <= when <= as_of:
+            continue
+        observed_days.add(when.date())
+        if marker in item["markers"]:
+            marker_days.add(when.date())
+    return len(marker_days), len(observed_days)
+
+
+def baseline(topic, horizon, ledger, as_of, source_id=None, marker=None):
+    """How often the forecast event would occur by chance. When enough per-day history exists for
+    the source and marker, it is the chance that a matching title appears within the horizon, from
+    the daily appearance rate: 1 - (1 - p)^horizon. Otherwise it falls back to the topic's own
+    Laplace-smoothed rate of resolved "yes" outcomes, which with no history is 0.5."""
+    if source_id and marker:
+        marker_days, observed_days = marker_daily_rate(ledger, source_id, marker, as_of)
+        if observed_days >= BASELINE_MIN_DAYS:
+            daily = (1 + marker_days) / (2 + observed_days)
+            return round(1 - (1 - daily) ** horizon, 8)
     forecasts = {item["id"]: item for item in ledger.records("forecasts") if item["topic"] == topic}
     scored = [item for (key, day), item in current_evaluations(ledger, as_of).items()
               if key in forecasts and day == horizon and item["outcome"] in {"yes", "no"}]
