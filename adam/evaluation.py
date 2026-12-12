@@ -78,6 +78,26 @@ def resolution_decisions(raw, forecasts, settings, now):
     return decisions
 
 
+def window_covered(ledger, source_id, issued, deadline):
+    """True when successful collections observed the source continuously from before `issued`
+    to after `deadline`: consecutive published-time spans overlap, so no dated item could fall
+    off the feed unseen. Undated feeds report no span and so never close a forecast this way."""
+    spans = []
+    for collection in ledger.records("collections"):
+        span = (collection.get("coverage") or {}).get(source_id)
+        if span and span.get("ok") and span.get("from") and span.get("through"):
+            spans.append((instant(span["from"]), instant(span["through"])))
+    start = reach = None
+    for low, high in sorted(spans):
+        if reach is None or low > reach:
+            start, reach = low, high
+        else:
+            reach = max(reach, high)
+        if start <= issued and deadline <= reach:
+            return True
+    return False
+
+
 def capture_matches(ledger, entries, forecasts, now, resolve_government=None):
     checks_left = 8
     cached = {}
@@ -143,6 +163,11 @@ def evaluate(ledger, entries, source_status, settings, raw_decisions, now, resol
                 outcome = "yes"
                 evidence = {field: proof[field] for field in
                             ("observation", "urls", "published_from", "published_through")}
+            elif window_covered(ledger, source_id, instant(forecast["issued_at"]), deadline):
+                # The window was observed without a gap and the title never matched, so the
+                # event did not happen: the forecast closes as "no" without a human decision.
+                outcome = "no"
+                evidence = {"reason": "covered_no_match", "urls": []}
             else:
                 if not source_status and prior:
                     continue

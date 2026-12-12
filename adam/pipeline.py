@@ -30,7 +30,7 @@ SUBJECT_WORDS = 6
 # Version of the rules the code itself applies (what gets accepted, what counts as support). Raise it
 # whenever such a rule changes, so records made under different rules are not compared blindly.
 # Records without the field predate version 2.
-RULES_VERSION = "2"
+RULES_VERSION = "3"
 PRESS_MAX_AGE_DAYS = 7
 
 
@@ -91,6 +91,20 @@ def side_note(text):
         return None
 
 
+def feed_coverage(entries, status):
+    """Per source, whether its feed was read and the published-time span of the items seen now.
+    Stored each collection so that a forecast window can later be shown to have been observed
+    without a gap (see evaluation.window_covered)."""
+    coverage = {}
+    for source_id, state in status.items():
+        items = [entry for entry in entries.values() if entry["source_id"] == source_id]
+        dated = sorted(entry["published_from"] for entry in items if entry["published_from"])
+        coverage[source_id] = {"ok": state.get("state") == "ok", "items": len(items),
+                               "from": dated[0] if dated else None,
+                               "through": dated[-1] if dated else None}
+    return coverage
+
+
 def active_forecasts(ledger, now):
     evaluations = current_evaluations(ledger)
     return [
@@ -140,6 +154,7 @@ class Pipeline:
         if not self.ledger.get("collections", slot):
             self.ledger.put("collections", slot, {
                 "collected_at": timestamp(now), "source_status": status, "observation_ids": new_ids,
+                "coverage": feed_coverage(entries, status),
             })
 
     def evaluate(self, now, entries=None, status=None):

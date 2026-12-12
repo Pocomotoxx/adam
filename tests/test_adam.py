@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 
 from adam import observer
 from adam.core import ROOT, Ledger, daily_slot, instant, read_json, timestamp
-from adam.evaluation import current_evaluations, scorecard
+from adam.evaluation import current_evaluations, evaluate, scorecard, window_covered
 from adam.feeds import govuk_publication, parse_feed, read_sources
 from adam.gitops import apply_delta, git, publish, snapshot
 from adam.learning import benchmark, verified_cases
@@ -102,7 +102,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(forecast["probabilities"], {"3": 0.2, "5": 0.4, "10": 0.6, "20": 0.8})
         self.assertEqual(forecast["baseline"]["3"], 0.5)
         for kind in ("forecasts", "analyses", "self-checks"):
-            self.assertEqual({item["rules_version"] for item in self.state.records(kind)}, {"2"}, kind)
+            self.assertEqual({item["rules_version"] for item in self.state.records(kind)}, {"3"}, kind)
         self.assertEqual(forecast["issued_at"], timestamp(START))
         self.assertEqual(self.model.roles[:4], ["self_check", "analyst", "forecaster", "critic"])
         observation, = self.state.records("observations")
@@ -301,6 +301,64 @@ class GitPublicationTests(unittest.TestCase):
             self.assertTrue((root / "verified" / "records" / "collections" / "2030-01-01.json").is_file())
             with self.assertRaisesRegex(ValueError, "Unexpected file"):
                 apply_delta(Ledger(root / "verified"), delta, "analyze", START)
+
+
+class CoverageClosureTests(unittest.TestCase):
+    """M1+M2: a never-matched forecast closes as "no" only once the feed was observed without a gap."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.ledger = Ledger(Path(self.temp.name))
+        self.settings = read_json(ROOT / "config" / "settings.json")
+        issued = instant("2030-02-01T00:00:00Z")
+        self.now = issued + timedelta(days=6)  # past the 3 and 5 day deadlines, before 10 and 20
+        self.ledger.put("forecasts", "f1", {
+            "topic": "economy", "event": {"source_id": "fed", "subject": "Federal Reserve",
+                                          "marker": "fomc statement"},
+            "resolution_hosts": ["www.federalreserve.gov"], "issued_at": timestamp(issued),
+            "deadlines": {str(day): timestamp(issued + timedelta(days=day)) for day in (3, 5, 10, 20)},
+            "probabilities": {"3": 0.2, "5": 0.3, "10": 0.4, "20": 0.6},
+            "baseline": {"3": 0.5, "5": 0.5, "10": 0.5, "20": 0.5}})
+
+    def span(self, day_from, day_through, ok=True):
+        base = instant("2030-02-01T00:00:00Z")
+        return {"fed": {"ok": ok, "items": 5,
+                        "from": timestamp(base + timedelta(days=day_from)),
+                        "through": timestamp(base + timedelta(days=day_through))}}
+
+    def evaluate_now(self):
+        evaluate(self.ledger, {}, {"fed": {"state": "ok"}}, self.settings, [], self.now)
+        return {day: item["outcome"] for (key, day), item in current_evaluations(self.ledger).items()}
+
+    def test_elapsed_horizons_close_as_no_when_the_window_was_covered_without_a_gap(self):
+        # Two overlapping snapshots together span from before issuance to after the 5 day deadline.
+        self.ledger.put("collections", "2030-02-01", {"coverage": self.span(-2, 4)})
+        self.ledger.put("collections", "2030-02-05", {"coverage": self.span(3, 9)})
+        outcomes = self.evaluate_now()
+        self.assertEqual(outcomes[3], "no")
+        self.assertEqual(outcomes[5], "no")
+        self.assertNotIn(10, outcomes)  # deadline not yet elapsed
+        closed = [item for (key, day), item in current_evaluations(self.ledger).items() if day == 3][0]
+        self.assertEqual(closed["brier"], __import__('adam.evaluation', fromlist=['brier']).brier(0.2, 'no'))
+        self.assertEqual(closed["evidence"], {"reason": "covered_no_match", "urls": []})
+
+    def test_a_gap_between_snapshots_leaves_the_outcome_unknown(self):
+        self.ledger.put("collections", "2030-02-01", {"coverage": self.span(-2, 1)})
+        self.ledger.put("collections", "2030-02-05", {"coverage": self.span(4, 9)})  # gap over days 1..4
+        self.assertEqual(self.evaluate_now()[3], "unknown")
+
+    def test_an_unsuccessful_fetch_does_not_count_as_coverage(self):
+        self.ledger.put("collections", "2030-02-01", {"coverage": self.span(-2, 9, ok=False)})
+        self.assertEqual(self.evaluate_now()[3], "unknown")
+
+    def test_window_covered_needs_both_ends_of_the_window(self):
+        self.ledger.put("collections", "2030-02-01", {"coverage": self.span(0, 9)})  # starts after issuance
+        issued = instant("2030-02-01T00:00:00Z")
+        self.assertFalse(window_covered(self.ledger, "fed", issued - timedelta(days=1),
+                                        issued + timedelta(days=3)))
+        self.assertTrue(window_covered(self.ledger, "fed", issued + timedelta(days=1),
+                                       issued + timedelta(days=3)))
 
 
 if __name__ == "__main__":
