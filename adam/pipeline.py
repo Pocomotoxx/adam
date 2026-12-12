@@ -34,7 +34,10 @@ PRESS_MAX_AGE_DAYS = 7
 
 
 def newest_first(entry):
-    return (entry["published_from"] or "", entry["id"])
+    # Several gov.uk sources publish no date, so ordering by published_from alone would fall back
+    # to the id (not recency). Use the feed's update time, then when we first saw it, as a stand-in.
+    stamp = entry["published_from"] or entry.get("updated_at") or entry["observed_at"]
+    return (stamp or "", entry["id"])
 
 
 def fair_recent(candidates, limit=CONTEXT_ENTRIES):
@@ -259,6 +262,12 @@ class Pipeline:
         known_datasets = {key for item in prior for key in item.get("dataset_ids", [])}
         if not feeds_available and not (data.keys() - known_datasets):
             return
+        # The Kaggle series are static, so repeating them in every analysis just restates the same
+        # numbers daily. Feed them to the model when they are new, otherwise at most once a week.
+        kaggle_ids = {item["id"] for item in kaggle}
+        shown_recently = any(item.get("kaggle_shown") and instant(item["analyzed_at"]) >= now - timedelta(days=7)
+                             for item in prior)
+        include_kaggle = bool(kaggle_ids) and (bool(kaggle_ids - known_datasets) or not shown_recently)
         record = {"slot": slot, "topic": topic, "analyzed_at": timestamp(now), "evidence_ids": [],
                   "model": self.model.name, "model_provider": self.model.provider,
                   "prompt_version": self.prompts["version"], "rules_version": RULES_VERSION}
@@ -271,10 +280,10 @@ class Pipeline:
             return
         recent_ids = {entry["id"] for entry in recent}
         allowed = recent_ids | data.keys()
-        digest = build_digest(kaggle, epoch, previous_snapshot(self.ledger, epoch["snapshot_date"])
-                              if epoch else None)
+        digest = build_digest(kaggle if include_kaggle else [], epoch,
+                              previous_snapshot(self.ledger, epoch["snapshot_date"]) if epoch else None)
         context = {"topic": TOPICS[topic], "observations": recent, "prior_analyses": prior_context(prior),
-                   "historical_kaggle_statistics": kaggle, "epoch_ai_baseline": epoch,
+                   "historical_kaggle_statistics": kaggle if include_kaggle else [], "epoch_ai_baseline": epoch,
                    **({"deterministic_changes": digest} if digest else {}),
                    "as_of": timestamp(now), "source_status": {
                        source["id"]: status.get(source["id"], {}) for source in topic_sources}}
@@ -306,6 +315,7 @@ class Pipeline:
             "forecast_status": forecast_status, "dataset_ids": list(data), "claim_check": claim_check,
             **({"deterministic_changes": digest} if digest else {}),
             **({"abstain_reason": abstain_reason} if abstain_reason else {}),
+            **({"kaggle_shown": True} if include_kaggle else {}),
         })
 
     def claim_check(self, texts, context, known_ids):

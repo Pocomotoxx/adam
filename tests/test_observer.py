@@ -97,10 +97,46 @@ class ObserverTests(unittest.TestCase):
             self.assertFalse(any("observer" in name for name in names), path.name)
         tree = ast.parse((ROOT / "adam" / "observer.py").read_text(encoding="utf-8"))
         imported = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
-        self.assertTrue(imported <= {"core", "collections", "datetime", "pathlib"} | {None}, imported)
+        self.assertTrue(imported <= {"core", "collections", "datetime", "html", "pathlib"} | {None}, imported)
         self.assertFalse(any(isinstance(node, ast.Import) and any(alias.name in {"urllib", "http"}
                                                                   for alias in node.names)
                              for node in ast.walk(tree)))
+
+
+class PublicTextSafetyTests(unittest.TestCase):
+    def test_model_text_is_defanged_before_it_reaches_the_public_issue(self):
+        out = observer.neutral("Lásd @torvalds, [ide](//kártékony) és www.pelda.hu *dőlt* `kód`\nmásodik sor")
+        self.assertNotIn("@torvalds", out)          # the mention cannot ping anyone
+        self.assertIn("@​", out)
+        self.assertIn("\\[ide\\]", out)             # the escaped brackets cannot form a link
+        self.assertIn("www.​", out)            # the bare link does not autolink
+        self.assertNotIn("*dőlt*", out)
+        self.assertNotIn("`kód`", out)
+        self.assertNotIn("\n", out)                 # newlines collapse so nothing breaks the layout
+
+    def test_hex_identifiers_are_still_shortened(self):
+        self.assertIn("#aaaaaaaa", observer.neutral("a" * 32))
+
+
+class OutlookRateTests(unittest.TestCase):
+    def forecast_with_scored_eval(self, folder, checked_at):
+        write(folder, "forecasts", FORECAST, {"topic": "technology", "issued_at": "2026-12-05T08:00:00+00:00"})
+        write(folder, "evaluations", "e1", {"forecast_id": FORECAST, "horizon_days": 3, "outcome": "yes",
+                                            "brier": 0.04, "baseline_brier": 0.25, "supersedes": None,
+                                            "evidence": {}, "checked_at": checked_at})
+
+    def test_days_to_minimum_counts_cases_scored_in_the_window(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.forecast_with_scored_eval(folder, "2026-12-05T09:00:00+00:00")
+            days_to = observer.summarize(folder, [], "", NOW, 7, 30)["outlook"]["days_to_minimum"]
+            self.assertIsNotNone(days_to["technology"])
+
+    def test_a_case_scored_before_the_window_does_not_set_a_pace(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.forecast_with_scored_eval(folder, "2026-12-05T09:00:00+00:00")
+            # Window of one day starts after the eval was checked, so throughput is zero.
+            days_to = observer.summarize(folder, [], "", NOW, 1, 30)["outlook"]["days_to_minimum"]
+            self.assertIsNone(days_to["technology"])
 
 
 if __name__ == "__main__":

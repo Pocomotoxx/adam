@@ -12,6 +12,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
+from html import escape
 from pathlib import Path
 
 from . import signals
@@ -146,7 +147,12 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
              if kind.is_dir()} if records_dir.is_dir() else {}
     total_bytes = sum(path.stat().st_size for path in records_dir.rglob("*.json")) if records_dir.is_dir() else 0
 
-    rate = {topic: topics[topic]["forecasts"] / days for topic in TOPICS}
+    # How fast scored cases actually accrue, not how fast forecasts are issued: most issued
+    # forecasts never reach a Brier score, so the issue rate badly overstates the throughput.
+    scored_in_window = Counter(topic_of[item["forecast_id"]] for item in evaluations
+                               if item["brier"] is not None and item.get("checked_at")
+                               and instant(item["checked_at"]) >= start)
+    rate = {topic: scored_in_window[topic] / days for topic in TOPICS}
     best = {topic: max((row["scored"] for row in scorecard if row["topic"] == topic), default=0)
             for topic in TOPICS}
     outlook = {topic: (None if rate[topic] == 0 else max(0, round((minimum_cases - best[topic]) / rate[topic])))
@@ -264,6 +270,17 @@ OUTCOME_WORDS = {"yes": "igen", "no": "nem", "unknown": "ismeretlen", "void": "�
 def short_ids(text):
     """Long hex identifiers make prose unreadable; show the first eight characters."""
     return re.sub(r"\b[0-9a-f]{32}\b", lambda match: f"#{match.group(0)[:8]}", text)
+
+
+def neutral(text):
+    """Model-written text goes into a public GitHub issue, so render it inert: HTML escaped,
+    Markdown control characters defused, and @mentions or bare www. links defanged with a
+    zero-width space, so a hostile feed title cannot ping people or plant a clickable link."""
+    text = escape(short_ids(text), quote=False)
+    for character in ("\\", "`", "*", "_", "[", "]", "|"):
+        text = text.replace(character, "\\" + character)
+    text = text.replace("@", "@​").replace("www.", "www.​")
+    return " ".join(text.split())
 
 
 def readable(recent, forecasts, evaluations, now, start):
@@ -465,10 +482,10 @@ def render_content(content, compact=False):
         for item in items[:per_topic]:
             status = {"issued": "előrejelzés kiadva", "abstained": "tartózkodott"}.get(item["status"], item["status"])
             lines += [f"**{item['slot']}** · {item['model']} · {status}", "",
-                      f"> {short_ids(item['conclusion'])}", ">",
-                      f"> *Bizonytalanság:* {short_ids(item['uncertainty'])}", ""]
+                      f"> {neutral(item['conclusion'])}", ">",
+                      f"> *Bizonytalanság:* {neutral(item['uncertainty'])}", ""]
             if item.get("abstain_reason"):
-                lines += [f"*Miért tartózkodott:* {short_ids(item['abstain_reason'])}", ""]
+                lines += [f"*Miért tartózkodott:* {neutral(item['abstain_reason'])}", ""]
         if len(items) > per_topic:
             lines += [f"({len(items) - per_topic} korábbi elemzés ebben az időszakban nem szerepel itt.)", ""]
     if not written:
@@ -484,10 +501,10 @@ def render_content(content, compact=False):
                   "| Időtáv | Valószínűség | Határidő | Kimenet |", "| --- | --- | --- | --- |"]
         lines += [f"| {row['horizon']} nap | {row['probability']:.0%} | {row['deadline']} | {row['outcome']} |"
                   for row in item["rows"]]
-        lines += ["", f"*Indoklás:* {short_ids(item['rationale'])}", "",
-                  f"*Ellenérv:* {short_ids(item['counterargument'])}", ""]
+        lines += ["", f"*Indoklás:* {neutral(item['rationale'])}", "",
+                  f"*Ellenérv:* {neutral(item['counterargument'])}", ""]
         if item["critic"]:
-            lines += [f"*Kritikus:* {short_ids(item['critic'])}", ""]
+            lines += [f"*Kritikus:* {neutral(item['critic'])}", ""]
     if len(content["forecasts"]) > limit:
         lines += [f"({len(content['forecasts']) - limit} további előrejelzés nem szerepel itt.)", ""]
     return lines

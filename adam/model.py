@@ -55,7 +55,8 @@ SECONDS = {"h": 3600, "m": 60, "s": 1, "ms": 0.001}
 TOKEN_WINDOWS = {}
 ALIAS_NOTE = (
     "\nAz azonosítók rövid ev<szám> alakúak (például ev3). Hivatkozáskor ezeket az "
-    "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj."
+    "azonosítókat add vissza pontosan, betűre azonosan, kitalált azonosítót ne használj. "
+    "Az azonosítókat egyesével sorold fel; tartományt ne képezz belőlük (az „ev1–ev9” nem megengedett)."
 )
 MODEL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/+-]{0,199}")
 

@@ -8,7 +8,7 @@ from unittest.mock import patch
 from xml.sax.saxutils import escape
 
 from adam import observer
-from adam.core import ROOT, Ledger, daily_slot, instant, read_json, timestamp
+from adam.core import ROOT, TOPICS, Ledger, daily_slot, instant, read_json, timestamp
 from adam.evaluation import current_evaluations, evaluate, scorecard, window_covered
 from adam.feeds import govuk_publication, parse_feed, read_sources
 from adam.gitops import apply_delta, git, publish, snapshot
@@ -72,6 +72,19 @@ class FakeModel:
             assert "outcome" not in data and "evaluation" not in data
             return {"abstain": False, "probabilities": forecast_probabilities([0.2, 0.6, 0.8, 0.9])}
         raise AssertionError(role)
+
+
+class CapturingModel(FakeModel):
+    """Remembers the context handed to the analyst, so a test can see what the model was shown."""
+
+    def __init__(self):
+        super().__init__()
+        self.analyst_contexts = []
+
+    def call(self, role, data):
+        if role == "analyst":
+            self.analyst_contexts.append(data)
+        return super().call(role, data)
 
 
 class PipelineTests(unittest.TestCase):
@@ -468,6 +481,61 @@ class VoidForecastTests(unittest.TestCase):
         forecasts = {item["id"]: item for item in self.ledger.records("forecasts")}
         with self.assertRaisesRegex(ValueError, "reason"):
             resolution_decisions(bad, forecasts, self.settings, self.now)
+
+
+class FeedOrderingTests(unittest.TestCase):
+    """K1: several gov.uk feeds carry no publish date, so recency must fall back to the update
+    time (and then to when we first saw the item), never to the identifier."""
+
+    def test_undated_entries_order_by_update_time_then_observation(self):
+        from adam.pipeline import newest_first
+        older = {"id": "zzz", "published_from": None, "updated_at": "2026-01-01T00:00:00+00:00",
+                 "observed_at": "2026-06-01T00:00:00+00:00"}
+        newer = {"id": "aaa", "published_from": None, "updated_at": "2026-05-01T00:00:00+00:00",
+                 "observed_at": "2026-06-01T00:00:00+00:00"}
+        self.assertGreater(newest_first(newer), newest_first(older))  # reverse-sorted, so newer leads
+        first = {"id": "zzz", "published_from": None, "updated_at": None, "observed_at": "2026-03-01T00:00:00+00:00"}
+        second = {"id": "aaa", "published_from": None, "updated_at": None, "observed_at": "2026-04-01T00:00:00+00:00"}
+        self.assertGreater(newest_first(second), newest_first(first))
+
+
+class KaggleCadenceTests(unittest.TestCase):
+    """M11: the static Kaggle series should enter the analyst prompt when new, then at most once
+    a week, instead of being restated in every day's analysis."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.state = Ledger(Path(self.temp.name))
+        self.settings = read_json(ROOT / "config" / "settings.json")
+        self.feed_items = [("Project Horizon planning update", "signals", "Mon, 31 Dec 2029 12:00:00 GMT")]
+        self.model = CapturingModel()
+        self.pipeline = Pipeline(self.state, self.settings, PROMPTS, self.model, [], self.feed)
+
+    def feed(self, source):
+        return rss(self.feed_items if source["id"] == "github" else [])
+
+    def cycle(self, day):
+        now = START + timedelta(days=day)
+        self.pipeline.collect(now)
+        self.pipeline.analyze(now)
+
+    def test_static_series_enter_the_prompt_when_new_then_at_most_weekly(self):
+        kaggle = [{"id": "kaggle-tech", "kind": "dataset", "topic": "technology",
+                   "summary": "Történeti idősor.", "statistics": [], "observed_at": timestamp(START)}]
+        with patch("adam.pipeline.context_for_topic",
+                   side_effect=lambda ledger, datasets, topic, now: list(kaggle) if topic == "technology" else []):
+            self.cycle(0)
+            self.feed_items = [("Project Horizon planning revised", "signals", "Tue, 01 Jan 2030 12:00:00 GMT")]
+            self.cycle(1)
+        technology = sorted((item for item in self.state.records("analyses") if item["topic"] == "technology"),
+                            key=lambda item: item["slot"])
+        self.assertTrue(technology[0].get("kaggle_shown"))       # first analysis cites the series
+        self.assertNotIn("kaggle_shown", technology[1])          # the next day does not repeat them
+        shown = [context["historical_kaggle_statistics"] for context in self.model.analyst_contexts
+                 if context["topic"] == TOPICS["technology"]]
+        self.assertTrue(shown[0])
+        self.assertFalse(shown[1])
 
 
 if __name__ == "__main__":
