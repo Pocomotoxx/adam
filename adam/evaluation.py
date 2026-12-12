@@ -210,3 +210,26 @@ def scorecard(ledger):
             "baseline": round(sum(entry["baseline_brier"] for entry in scored) / count, 4) if count else None,
         }
     return result
+
+
+def version_scorecard(ledger):
+    """The per-topic scorecard mixes forecasts from different models, prompt versions and rules
+    versions. This breaks the scored cases down along those axes, so a change in any of them does
+    not hide inside one average. The baseline stays comparable across versions."""
+    forecasts = {item["id"]: item for item in ledger.records("forecasts")}
+    groups = defaultdict(list)
+    for (key, day), record in current_evaluations(ledger).items():
+        forecast = forecasts.get(key)
+        if forecast is None or record["outcome"] == "void" or record["brier"] is None:
+            continue
+        groups[(forecast.get("model", "?"), forecast.get("prompt_version", "?"),
+                forecast.get("rules_version", "?"))].append(record)
+    result = {}
+    for versions, records in sorted(groups.items()):
+        count = len(records)
+        result[versions] = {
+            "scored": count,
+            "brier": round(sum(entry["brier"] for entry in records) / count, 4),
+            "baseline": round(sum(entry["baseline_brier"] for entry in records) / count, 4),
+        }
+    return result

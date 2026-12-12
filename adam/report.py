@@ -1,7 +1,7 @@
 from html import escape
 
 from .core import TOPICS, atomic_text
-from .evaluation import current_evaluations, scorecard
+from .evaluation import current_evaluations, scorecard, version_scorecard
 
 
 def text(value):
@@ -71,6 +71,14 @@ def report(ledger):
         base = group["baseline"] if group["scored"] else "–"
         lines.append(f"| {TOPICS[topic]} | {day} nap | {group['scored']} / {group['due_checked']} "
                      f"| {actual} | {base} |")
+    versions = version_scorecard(ledger)
+    if versions:
+        lines += ["", "A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontozott esetek bontása:",
+                  "", "| Modell | Prompt | Szabály | Pontozott | Brier | Alapérték |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for (model, prompt, rules), group in versions.items():
+            lines.append(f"| {text(model)} | {text(prompt)} | {text(rules)} | {group['scored']} "
+                         f"| {group['brier']} | {group['baseline']} |")
     lines += ["", "## Hibaanalízis", ""]
     for item in reviews[:6]:
         lines.append(f"- {text(item['finding'])} [Részletek](records/reviews/{item['id']}.json)")

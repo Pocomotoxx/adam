@@ -483,6 +483,28 @@ class VoidForecastTests(unittest.TestCase):
             resolution_decisions(bad, forecasts, self.settings, self.now)
 
 
+class VersionScorecardTests(unittest.TestCase):
+    """M7: scored cases are broken down by model, prompt version and rules version, so a change in
+    any of them does not vanish into one mixed average."""
+
+    def test_scored_cases_split_by_model_prompt_and_rules(self):
+        from adam.evaluation import version_scorecard
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        ledger = Ledger(Path(temp.name))
+        for fid, model, prompt, outcome, score in (("f1", "m-a", "1.5", "yes", 0.04),
+                                                    ("f2", "m-b", "1.6", "no", 0.49)):
+            ledger.put("forecasts", fid, {"topic": "technology", "model": model, "model_provider": "p",
+                                          "prompt_version": prompt, "rules_version": "3"})
+            ledger.put("evaluations", f"e-{fid}", {
+                "forecast_id": fid, "horizon_days": 3, "outcome": outcome, "brier": score,
+                "baseline_brier": 0.25, "supersedes": None, "checked_at": timestamp(START), "evidence": {}})
+        card = version_scorecard(ledger)
+        self.assertEqual(card[("m-a", "1.5", "3")], {"scored": 1, "brier": 0.04, "baseline": 0.25})
+        self.assertEqual(card[("m-b", "1.6", "3")]["scored"], 1)
+        self.assertEqual(set(card), {("m-a", "1.5", "3"), ("m-b", "1.6", "3")})
+
+
 class FeedOrderingTests(unittest.TestCase):
     """K1: several gov.uk feeds carry no publish date, so recency must fall back to the update
     time (and then to when we first saw the item), never to the identifier."""

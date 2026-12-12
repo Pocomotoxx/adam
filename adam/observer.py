@@ -411,14 +411,21 @@ def weather_summary(lab_state, now):
     latest_day = max(item["issued_on"] for item in questions)
     latest = sorted((item for item in questions if item["issued_on"] == latest_day),
                     key=lambda item: (item["horizon"], item["variable"], item["threshold"]))
-    scored = defaultdict(lambda: {"n": 0, "paired": 0, "climatology": 0.0, "paired_climatology": 0.0, "nwp": 0.0})
+    scored = defaultdict(lambda: {"n": 0, "paired": 0, "climatology": 0.0, "paired_climatology": 0.0,
+                                  "nwp": 0.0, "days": set(), "offset_sum": 0.0, "offset_n": 0})
     for item in questions:
         result = outcomes.get(item["id"])
         if not result:
             continue
         row = scored[(item["variable"], item["horizon"])]
         row["n"] += 1
+        row["days"].add(item["target_date"])
         row["climatology"] += (item["climatology_probability"] - result["outcome"]) ** 2
+        # Each day carries several thresholds on one measurement, so the mean forecast-minus-measured
+        # offset (°C, for the temperature questions) is the honest signal, not the question count.
+        if item["variable"] == "tmax" and item.get("nwp") and result.get("observed_tmax") is not None:
+            row["offset_sum"] += item["nwp"]["value"] - result["observed_tmax"]
+            row["offset_n"] += 1
         if item.get("nwp"):
             row["paired"] += 1
             row["paired_climatology"] += (item["climatology_probability"] - result["outcome"]) ** 2
@@ -426,14 +433,17 @@ def weather_summary(lab_state, now):
     table = []
     for (variable, horizon), row in sorted(scored.items()):
         table.append({
-            "variable": variable, "horizon": horizon, "resolved": row["n"],
+            "variable": variable, "horizon": horizon, "resolved": row["n"], "days": len(row["days"]),
+            "offset": round(row["offset_sum"] / row["offset_n"], 1) if row["offset_n"] else None,
             "climatology": round(row["climatology"] / row["n"], 4),
             "nwp": round(row["nwp"] / row["paired"], 4) if row["paired"] else None,
             "skill": round(1 - row["nwp"] / row["paired_climatology"], 3)
             if row["paired"] and row["paired_climatology"] else None})
     next_due = min((date.fromisoformat(item["target_date"]) for item in pending), default=None)
+    resolved_days = len({item["target_date"] for item in questions if item["id"] in outcomes})
     return {
         "issued": len(questions), "resolved": len(outcomes), "pending": len(pending),
+        "resolved_days": resolved_days,
         "days_issued": len({item["issued_on"] for item in questions}),
         "next_resolution": (next_due + timedelta(days=ARCHIVE_DELAY_DAYS)).isoformat() if next_due else None,
         "latest_day": latest_day, "latest": latest, "scores": table}
@@ -441,8 +451,8 @@ def weather_summary(lab_state, now):
 
 def render_weather(weather):
     lines = ["## Időjárás-tesztpad (Budapest, kísérleti)", "",
-             f"Kiadott kérdés: {weather['issued']} ({weather['days_issued']} napon), lezárt: {weather['resolved']}, "
-             f"függőben: {weather['pending']}"
+             f"Kiadott kérdés: {weather['issued']} ({weather['days_issued']} napon), lezárt: {weather['resolved']} "
+             f"({weather['resolved_days']} független nap), függőben: {weather['pending']}"
              + (f", a következő lezárás {weather['next_resolution']} körül" if weather["next_resolution"] else "") + ".", ""]
     lines += [f"Legutóbbi kiadás ({weather['latest_day']}): a napi maximumhőmérséklet és a csapadék valószínűsége. "
               "Az NWP az ECMWF-előrejelzés, a klimatológia az 1991–2020-as átlag.", "",
@@ -456,13 +466,18 @@ def render_weather(weather):
                      f"{f'{nwp['probability']:.0%}' if nwp else '–'} | {item['climatology_probability']:.0%} |")
     lines += [""]
     if weather["scores"]:
-        lines += ["| Változó | Időtáv | Lezárt | Klimatológia Brier | NWP Brier | NWP javulása |", "| --- | --- | --- | --- | --- | --- |"]
+        lines += ["| Változó | Időtáv | Lezárt (kérdés / nap) | Átlagos eltolódás | Klimatológia Brier | NWP Brier | NWP javulása |",
+                  "| --- | --- | --- | ---: | --- | --- | --- |"]
         for row in weather["scores"]:
             skill = f"{row['skill']:+.1%}" if row["skill"] is not None else "–"
+            offset = f"{row['offset']:+.1f} °C" if row["offset"] is not None else "–"
             lines.append(f"| {'napi maximum' if row['variable'] == 'tmax' else 'csapadék ≥ 1 mm'} | {row['horizon']} nap "
-                         f"| {row['resolved']} | {row['climatology']} | {row['nwp'] if row['nwp'] is not None else '–'} | {skill} |")
+                         f"| {row['resolved']} / {row['days']} | {offset} | {row['climatology']} "
+                         f"| {row['nwp'] if row['nwp'] is not None else '–'} | {skill} |")
         lines += ["", "A Brier-pontszámnál a kisebb a jobb, a javulás pozitív, ha az NWP pontosabb a klimatológiánál. "
-                  "Kevés lezárt esetnél a különbség még nem értelmezhető."]
+                  "Naponta több küszöb ugyanarra a mérésre épül, ezért a független minta a napok száma, nem a kérdéseké. "
+                  "Az átlagos eltolódás az előrejelzés mínusz a mért hőmérséklet (pozitív = túl meleg előrejelzés); "
+                  "eltolódás-korrekció csak 20–30 független nap után indokolt. Kevés napnál a különbség még nem értelmezhető."]
     else:
         lines += ["Még nincs lezárt kérdés, az első eredmények a következő lezárás után jönnek."]
     lines += ["", "Időjárási adatok: Open-Meteo.com (CC BY 4.0), ERA5: Copernicus Climate Change Service információ.", ""]

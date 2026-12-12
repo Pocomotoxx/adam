@@ -143,12 +143,24 @@ class WeatherSectionTests(unittest.TestCase):
         question(self.lab, "open-far", "rain", 20, "2026-12-24", 0.27, threshold=1.0)
         text = self.report()
         self.assertIn("## Időjárás-tesztpad (Budapest, kísérleti)", text)
-        self.assertIn("Kiadott kérdés: 6 (2 napon), lezárt: 4, függőben: 2, a következő lezárás 2026-12-14 körül.", text)
+        self.assertIn("Kiadott kérdés: 6 (2 napon), lezárt: 4 (1 független nap), függőben: 2, "
+                      "a következő lezárás 2026-12-14 körül.", text)
         self.assertIn("| 2026-12-09 (5 nap) | napi maximum > 5.0 °C | 3.4 °C | 32% | 50% |", text)
         self.assertIn("| 2026-12-24 (20 nap) | csapadék ≥ 1.0 mm | nincs (16 napnál messzebb) | – | 27% |", text)
-        self.assertIn("| napi maximum | 3 nap | 4 | 0.25 | 0.025 | +90.0% |", text)
+        # Four questions resolve on one target date, so the independent sample is one day.
+        self.assertIn("| napi maximum | 3 nap | 4 / 1 | – | 0.25 | 0.025 | +90.0% |", text)
         self.assertNotIn("q0", text)
         self.assertIn("Open-Meteo.com (CC BY 4.0)", text)
+
+    def test_the_temperature_offset_and_independent_day_count_are_reported(self):
+        for index, day in enumerate(("2026-12-05", "2026-12-06", "2026-12-07")):
+            question(self.lab, f"t{index}", "tmax", 3, day, 0.5, (6.5, 0.6), issued="2026-12-01")
+            write(self.lab, "weather-resolutions", f"t{index}",
+                  {"question_id": f"t{index}", "outcome": 1, "observed_tmax": 2.5, "observed_precipitation": 0.0})
+        text = self.report()
+        self.assertIn("lezárt: 3 (3 független nap)", text)
+        # The forecast ran 4 °C too warm (6.5 predicted, 2.5 measured), on three independent days.
+        self.assertIn("| napi maximum | 3 nap | 3 / 3 | +4.0 °C |", text)
 
     def test_no_lab_an_empty_lab_or_a_broken_record_leaves_the_rest_of_the_report_intact(self):
         for lab in (None, self.lab):
