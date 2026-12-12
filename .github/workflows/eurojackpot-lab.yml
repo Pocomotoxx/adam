@@ -1,0 +1,108 @@
+name: ADAM EuroJackpot Lab
+
+# "Temptation" negative control: the EuroJackpot draw is fair, so avoiding it is no more possible
+# than hitting it. The reference, import, scoring and report need no API. Variants A and B call a
+# model only when ADAM_EUROJACKPOT_AB is true. State lives on its own `eurojackpot-lab` branch. The
+# scheduled runs are off until the repository variable ADAM_EUROJACKPOT_LAB is true; a manual run
+# always works. The draw is on Tuesday and Friday, so forecasts are issued the evening before
+# (Monday and Thursday) and results are imported afterwards.
+on:
+  schedule:
+    # Issue the next draw's forecasts on Monday and Thursday (targets Tuesday and Friday). GitHub may
+    # delay or skip scheduled runs, so each eve is attempted three times; issuing is idempotent and all
+    # attempts finish well before the 23:00 UTC deadline (midnight in Budapest).
+    - cron: "17 9 * * 1,4"
+    - cron: "17 13 * * 1,4"
+    - cron: "17 18 * * 1,4"
+    - cron: "37 23 * * 2,5"  # import the Tuesday/Friday result and score, after the draw
+    - cron: "37 6 * * 3,6"   # a next-morning backstop for a late-published result
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: issue publishes the next draw's forecasts, check imports and scores.
+        type: choice
+        options: [issue, check]
+        default: check
+        required: true
+      ab:
+        description: Also run the model variants A and B (needs the provider secrets).
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adam-eurojackpot-lab
+  cancel-in-progress: false
+
+jobs:
+  eurojackpot:
+    if: >-
+      github.repository == 'Pocomotoxx/adam' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.ADAM_EUROJACKPOT_LAB == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["17 9 * * 1,4", "17 13 * * 1,4", "17 18 * * 1,4"]'), github.event.schedule) && 'issue' || 'check') }}
+      ADAM_EUROJACKPOT_AB: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.ab) || format('{0}', vars.ADAM_EUROJACKPOT_AB == 'true') }}
+      ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
+      ADAM_MODEL: ${{ vars.ADAM_MODEL }}
+      ADAM_OUTPUT_FORMAT: ${{ vars.ADAM_OUTPUT_FORMAT }}
+      ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - name: Check out the eurojackpot-lab branch (or start it)
+        run: |
+          if git ls-remote --exit-code --heads origin eurojackpot-lab > /dev/null; then
+            git fetch --no-tags origin eurojackpot-lab
+            git worktree add --detach "$RUNNER_TEMP/eurojackpot" FETCH_HEAD
+          else
+            git worktree add --orphan -b eurojackpot-lab "$RUNNER_TEMP/eurojackpot"
+          fi
+
+      - name: Import the archive, score, and (issue mode) reserve and publish the reference
+        run: python -m adam.eurojackpot run --state "$RUNNER_TEMP/eurojackpot" --mode "$MODE" --phase reserve
+      - id: first
+        name: Publish
+        run: bash .github/scripts/eurojackpot_publish.sh "$RUNNER_TEMP/eurojackpot" "ADAM eurojackpot $MODE $GITHUB_RUN_ID"
+        env:
+          EJ_TOKEN: ${{ github.token }}
+      - name: Confirm the push (a later record proves it was early enough)
+        if: env.MODE == 'issue' && steps.first.outputs.commit != ''
+        run: python -m adam.eurojackpot confirm --state "$RUNNER_TEMP/eurojackpot" --commit "${{ steps.first.outputs.commit }}"
+      - name: Publish the confirmation
+        if: env.MODE == 'issue'
+        run: bash .github/scripts/eurojackpot_publish.sh "$RUNNER_TEMP/eurojackpot" "ADAM eurojackpot confirm $GITHUB_RUN_ID"
+        env:
+          EJ_TOKEN: ${{ github.token }}
+
+      - name: Call the model variants A and B once each
+        if: env.MODE == 'issue' && env.ADAM_EUROJACKPOT_AB == 'true'
+        run: python -m adam.eurojackpot run --state "$RUNNER_TEMP/eurojackpot" --mode issue --phase call --ab
+        env:
+          GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ vars.ADAM_PROVIDER == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          ADAM_API_KEY: ${{ vars.ADAM_PROVIDER == 'custom' && secrets.ADAM_API_KEY || '' }}
+      - id: second
+        name: Publish the model forecasts
+        if: env.MODE == 'issue' && env.ADAM_EUROJACKPOT_AB == 'true'
+        run: bash .github/scripts/eurojackpot_publish.sh "$RUNNER_TEMP/eurojackpot" "ADAM eurojackpot models $GITHUB_RUN_ID"
+        env:
+          EJ_TOKEN: ${{ github.token }}
+      - name: Confirm the model forecasts
+        if: env.MODE == 'issue' && env.ADAM_EUROJACKPOT_AB == 'true' && steps.second.outputs.commit != ''
+        run: python -m adam.eurojackpot confirm --state "$RUNNER_TEMP/eurojackpot" --commit "${{ steps.second.outputs.commit }}"
+      - name: Publish the model confirmation
+        if: env.MODE == 'issue' && env.ADAM_EUROJACKPOT_AB == 'true'
+        run: bash .github/scripts/eurojackpot_publish.sh "$RUNNER_TEMP/eurojackpot" "ADAM eurojackpot confirm models $GITHUB_RUN_ID"
+        env:
+          EJ_TOKEN: ${{ github.token }}
