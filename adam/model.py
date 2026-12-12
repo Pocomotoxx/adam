@@ -92,6 +92,11 @@ SCHEMAS = {
     # Keno lab: one named probability in basis points per number, n1 to n80. Small models cannot count
     # an 80-item array reliably, named keys remove the counting. The sum of 200000 is checked by the caller.
     "keno": fields(**{f"n{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 81)}),
+    # EuroJackpot lab: one basis-point probability per number, m1..m50 (main) and e1..e12 (euro), plus a
+    # free-text strategy field. The two pool sums (50000 and 20000) are checked by the caller.
+    "eurojackpot": fields(strategy=TEXT,
+                          **{f"m{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 51)},
+                          **{f"e{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 13)}),
 }
 
 POLICY = (
