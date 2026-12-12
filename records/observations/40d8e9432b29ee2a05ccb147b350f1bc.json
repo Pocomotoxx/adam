@@ -1,0 +1,11 @@
+{
+  "id": "40d8e9432b29ee2a05ccb147b350f1bc",
+  "observed_at": "2026-12-12T01:38:36.993489+00:00",
+  "published_from": "2026-12-11T21:21:37.000000+00:00",
+  "published_through": "2026-12-11T21:21:37.000000+00:00",
+  "schema_version": 1,
+  "source_id": "arstechnica",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/"
+}

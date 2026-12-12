@@ -1,0 +1,11 @@
+{
+  "id": "ab543a91c29faabd5f135d9cac9d0831",
+  "observed_at": "2026-12-12T01:38:36.993489+00:00",
+  "published_from": "2026-12-11T00:00:00.000000+00:00",
+  "published_through": "2026-12-11T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+}

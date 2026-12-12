@@ -1,0 +1,11 @@
+{
+  "id": "96b75ba43946a58d5ee27bf0b57a4643",
+  "observed_at": "2026-12-12T01:38:36.993489+00:00",
+  "published_from": "2026-12-12T00:36:06.000000+00:00",
+  "published_through": "2026-12-12T00:36:06.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"
+}

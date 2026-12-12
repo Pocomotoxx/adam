@@ -1,0 +1,11 @@
+{
+  "id": "2d4972d90a8c6a99d1d38a25b7c85411",
+  "observed_at": "2026-12-12T01:38:36.993489+00:00",
+  "published_from": "2026-12-11T13:06:01.000000+00:00",
+  "published_through": "2026-12-11T13:06:01.000000+00:00",
+  "schema_version": 1,
+  "source_id": "ieee-spectrum",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://spectrum.ieee.org/human-vs-machine-rights"
+}
