@@ -361,5 +361,60 @@ class CoverageClosureTests(unittest.TestCase):
                                        issued + timedelta(days=3)))
 
 
+class RecurringForecastTests(unittest.TestCase):
+    """M3: a regular publication can be forecast again once the previous forecast has closed, and a
+    match already in the feed does not block issuance."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.ledger = Ledger(Path(self.temp.name))
+        self.settings = read_json(ROOT / "config" / "settings.json")
+        self.now = instant("2030-03-01T00:00:00Z")
+
+        class AcceptingCritic(FakeModel):
+            def call(self, role, data):
+                assert role == "critic"
+                return {"accept": True, "reason": "Cím alapján ellenőrizhető."}
+
+        self.pipeline = Pipeline(self.ledger, self.settings, {"version": "t"}, AcceptingCritic(), [])
+        self.entry = {"id": "obs1", "source_id": "fed", "topic": "economy",
+                      "url": "https://www.federalreserve.gov/a",
+                      "title": "Federal Reserve issues FOMC statement",
+                      "published_from": timestamp(self.now - timedelta(days=1))}
+
+    def issue(self, analysis_id, now=None):
+        result = {"abstain": False, "source_id": "fed", "subject": "Federal Reserve",
+                  "marker": "fomc statement", "evidence_ids": ["obs1"],
+                  "probabilities": forecast_probabilities([0.2, 0.3, 0.4, 0.6]),
+                  "rationale": "Rendszeres közlés.", "counterargument": "Elhalasztható."}
+        return self.pipeline.issue_forecast(result, "economy", now or self.now,
+                                            {"obs1": self.entry}, {"obs1"}, {}, analysis_id)
+
+    def resolve(self, forecast_id):
+        for index, day in enumerate((3, 5, 10, 20)):
+            self.ledger.put("evaluations", f"ev{index}", {
+                "forecast_id": forecast_id, "horizon_days": day, "outcome": "no",
+                "supersedes": None, "checked_at": timestamp(self.now), "brier": 0.09})
+
+    def test_a_matching_title_in_the_feed_does_not_block_a_new_forecast(self):
+        key = self.issue("2030-03-01-economy")
+        self.assertRegex(key, r"^[0-9a-f]{32}$")
+        self.assertEqual(self.ledger.get("forecasts", key)["event"]["marker"], "fomc statement")
+
+    def test_the_same_event_cannot_be_forecast_twice_while_one_is_open(self):
+        self.issue("2030-03-01-economy")
+        self.assertEqual(self.issue("2030-03-01-economy"), "duplicate")      # same analysis, idempotent
+        self.assertEqual(self.issue("2030-03-08-economy"), "duplicate_open")  # another day, still open
+
+    def test_a_closed_event_can_be_forecast_again(self):
+        first = self.issue("2030-03-01-economy")
+        self.resolve(first)
+        second = self.issue("2030-03-08-economy", now=self.now + timedelta(days=7))
+        self.assertRegex(second, r"^[0-9a-f]{32}$")
+        self.assertNotEqual(first, second)
+        self.assertEqual(len(self.ledger.records("forecasts")), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

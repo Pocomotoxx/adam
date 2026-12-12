@@ -10,7 +10,6 @@ from .evaluation import (
     evaluate,
     normalize,
     title_contains,
-    title_matches,
 )
 from .claims import HEX_ID
 from .claims import check as check_claims
@@ -323,6 +322,18 @@ class Pipeline:
                              f"{result['unknown_ids']} identifiers)")
         return result
 
+    def open_forecast_for(self, signature, now):
+        """True when a forecast for the same event still has an unresolved horizon, so a second
+        one must wait. Once every horizon is scored the event may be forecast again."""
+        evaluations = current_evaluations(self.ledger, now)
+        for forecast in self.ledger.records("forecasts"):
+            event = forecast["event"]
+            if [event["source_id"], normalize(event["subject"]), event["marker"]] == signature and any(
+                    evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no"}
+                    for day in HORIZONS):
+                return True
+        return False
+
     def issue_forecast(self, result, topic, now, entries, recent_ids, data, analysis_id, claim_context=None):
         if result["abstain"]:
             return "abstained"
@@ -333,12 +344,15 @@ class Pipeline:
                 or len(normalize(subject)) < 5 or normalize(marker) in normalize(subject)):
             return "invalid_event"
         event = {"source_id": source["id"], "subject": subject, "marker": marker}
-        key = identifier([source["id"], normalize(subject), marker])
+        # The key carries the analysis slot, so a recurring event (a regular publication) can be
+        # forecast again once the previous forecast for it has closed. A matching title already in
+        # the feed no longer blocks issuance: only a title published after issuance resolves it.
+        signature = [source["id"], normalize(subject), marker]
+        key = identifier([*signature, analysis_id])
         if self.ledger.get("forecasts", key):
             return "duplicate"
-        if any(entry["source_id"] == source["id"] and title_matches(entry["title"], event)
-               for entry in entries.values()):
-            return "already_observed"
+        if self.open_forecast_for(signature, now):
+            return "duplicate_open"
         refs = evidence_ids(result["evidence_ids"], recent_ids | data.keys())
         official = {key for key in recent_ids if not self.sources.get(entries[key]["source_id"], {}).get("press")}
         if not official.intersection(refs):
