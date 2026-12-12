@@ -96,8 +96,10 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
         }
 
     topic_of = {item["id"]: item["topic"] for item in forecasts}
-    evaluations = [item for item in current_evaluations(load(state, "evaluations"))
-                   .values() if item["forecast_id"] in topic_of]
+    all_evaluations = [item for item in current_evaluations(load(state, "evaluations"))
+                       .values() if item["forecast_id"] in topic_of]
+    # Voided forecasts stay visible in the readable section but are left out of the scores.
+    evaluations = [item for item in all_evaluations if item["outcome"] != "void"]
     outcomes = Counter(item["outcome"] for item in evaluations)
     unknown_reasons = Counter(item["evidence"].get("reason", "?")
                               for item in evaluations if item["outcome"] == "unknown")
@@ -180,7 +182,7 @@ def summarize(state, runs, failure_text, now, days, minimum_cases, cadence=None,
         "by_model": dict(Counter(f"{item.get('model_provider')}/{item.get('model')}" for item in flagged)),
     }
     try:
-        summary["content"] = readable(recent, forecasts, evaluations, now, start)
+        summary["content"] = readable(recent, forecasts, all_evaluations, now, start)
     except (KeyError, TypeError, ValueError):
         summary["content"] = None
     try:
@@ -256,7 +258,7 @@ def percent(part, whole):
 ANALYSES_PER_TOPIC = 2
 FORECASTS_SHOWN = 10
 ISSUE_LIMIT = 60_000  # GitHub allows 65536 characters in an issue body
-OUTCOME_WORDS = {"yes": "igen", "no": "nem", "unknown": "ismeretlen"}
+OUTCOME_WORDS = {"yes": "igen", "no": "nem", "unknown": "ismeretlen", "void": "érvénytelen"}
 
 
 def short_ids(text):

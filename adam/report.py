@@ -56,7 +56,7 @@ def report(ledger):
                      f"[Részletek](records/analyses/{item['id']}.json)")
     lines += ["", "## Előrejelzések", ""]
     open_forecasts = [item for item in forecasts if any(
-        evaluations.get((item["id"], int(day)), {}).get("outcome") not in {"yes", "no"}
+        evaluations.get((item["id"], int(day)), {}).get("outcome") not in {"yes", "no", "void"}
         for day in item["probabilities"])]
     for item in open_forecasts[:20]:
         event = item["event"]

@@ -109,7 +109,7 @@ def active_forecasts(ledger, now):
     return [
         forecast for forecast in ledger.records("forecasts")
         if any(instant(forecast["deadlines"][str(day)]) + timedelta(days=AUTO_REVIEW_DAYS) >= now
-               and evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no"}
+               and evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no", "void"}
                for day in HORIZONS)
     ]
 
@@ -329,7 +329,7 @@ class Pipeline:
         for forecast in self.ledger.records("forecasts"):
             event = forecast["event"]
             if [event["source_id"], normalize(event["subject"]), event["marker"]] == signature and any(
-                    evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no"}
+                    evaluations.get((forecast["id"], day), {}).get("outcome") not in {"yes", "no", "void"}
                     for day in HORIZONS):
                 return True
         return False

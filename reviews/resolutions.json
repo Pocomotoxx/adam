@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "forecast_id": "968b9ebb53a640b1a9642240ac83d07a",
+    "horizon_days": 3,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („nemzeti tanterv átfogalmazás”), a brit kormányzati hírfolyam angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "968b9ebb53a640b1a9642240ac83d07a",
+    "horizon_days": 5,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („nemzeti tanterv átfogalmazás”), a brit kormányzati hírfolyam angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "968b9ebb53a640b1a9642240ac83d07a",
+    "horizon_days": 10,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („nemzeti tanterv átfogalmazás”), a brit kormányzati hírfolyam angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "968b9ebb53a640b1a9642240ac83d07a",
+    "horizon_days": 20,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („nemzeti tanterv átfogalmazás”), a brit kormányzati hírfolyam angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "a966683d6d185637de66829570388759",
+    "horizon_days": 3,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („új termékbemutató”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "a966683d6d185637de66829570388759",
+    "horizon_days": 5,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („új termékbemutató”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "a966683d6d185637de66829570388759",
+    "horizon_days": 10,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („új termékbemutató”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "a966683d6d185637de66829570388759",
+    "horizon_days": 20,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („új termékbemutató”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "f719f973c1001870f45a79d39281df24",
+    "horizon_days": 3,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („vállalati AI integráció”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "f719f973c1001870f45a79d39281df24",
+    "horizon_days": 5,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („vállalati AI integráció”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "f719f973c1001870f45a79d39281df24",
+    "horizon_days": 10,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („vállalati AI integráció”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  },
+  {
+    "forecast_id": "f719f973c1001870f45a79d39281df24",
+    "horizon_days": 20,
+    "outcome": "void",
+    "reason": "A tárgy magyar nyelvű („vállalati AI integráció”), az OpenAI angol nyelvű címében nem jelenhet meg, ezért az előrejelzés nem igazolható. Az 1.5-ös prompt idejéből való."
+  }
+]

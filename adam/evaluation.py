@@ -51,21 +51,28 @@ def resolution_decisions(raw, forecasts, settings, now):
             raise ValueError(f"Invalid review horizon: {target}")
         deadline = instant(forecast["deadlines"][str(day)])
         issued = instant(forecast["issued_at"])
-        if deadline > now or not entry.get("reason", "").strip():
-            raise ValueError(f"Decision requires an elapsed deadline and a reason: {target}")
-        hosts = forecast.get("resolution_hosts") or sources[forecast["event"]["source_id"]]["hosts"]
-        if not isinstance(entry.get("evidence_urls"), list) or not entry["evidence_urls"]:
-            raise ValueError(f"Decision requires official evidence links: {target}")
-        urls = list(dict.fromkeys(canonical_url(url, hosts) for url in entry["evidence_urls"]))
-        if entry["outcome"] == "yes":
-            if not issued < instant(entry["event_at"]) <= deadline:
-                raise ValueError(f"Decision event is outside the forecast window: {target}")
-        elif entry["outcome"] == "no":
-            start, end = instant(entry["coverage_from"]), instant(entry["coverage_through"])
-            if not start <= issued < deadline <= end <= now:
-                raise ValueError(f"Decision does not cover the full window: {target}")
+        if not entry.get("reason", "").strip():
+            raise ValueError(f"Decision requires a reason: {target}")
+        if entry["outcome"] == "void":
+            # A void retires a malformed forecast (for example a subject the source could never
+            # print) from scoring. It needs only a reason, no evidence and no elapsed deadline.
+            urls = []
         else:
-            raise ValueError(f"Invalid decision outcome: {target}")
+            if deadline > now:
+                raise ValueError(f"Decision requires an elapsed deadline: {target}")
+            hosts = forecast.get("resolution_hosts") or sources[forecast["event"]["source_id"]]["hosts"]
+            if not isinstance(entry.get("evidence_urls"), list) or not entry["evidence_urls"]:
+                raise ValueError(f"Decision requires official evidence links: {target}")
+            urls = list(dict.fromkeys(canonical_url(url, hosts) for url in entry["evidence_urls"]))
+            if entry["outcome"] == "yes":
+                if not issued < instant(entry["event_at"]) <= deadline:
+                    raise ValueError(f"Decision event is outside the forecast window: {target}")
+            elif entry["outcome"] == "no":
+                start, end = instant(entry["coverage_from"]), instant(entry["coverage_through"])
+                if not start <= issued < deadline <= end <= now:
+                    raise ValueError(f"Decision does not cover the full window: {target}")
+            else:
+                raise ValueError(f"Invalid decision outcome: {target}")
         key = (target, day)
         previous = decisions.get(key)
         if entry.get("supersedes") != (previous["id"] if previous else None):
@@ -182,8 +189,8 @@ def evaluate(ledger, entries, source_status, settings, raw_decisions, now, resol
             record = {"forecast_id": key, "horizon_days": day, "outcome": outcome, "evidence": evidence,
                       "checked_at": timestamp(now), "deadline": timestamp(deadline),
                       "supersedes": prior["id"] if prior else None,
-                      "brier": brier(probability, outcome) if outcome != "unknown" else None,
-                      "baseline_brier": brier(reference, outcome) if outcome != "unknown" else None}
+                      "brier": brier(probability, outcome) if outcome in {"yes", "no"} else None,
+                      "baseline_brier": brier(reference, outcome) if outcome in {"yes", "no"} else None}
             ledger.put("evaluations", identifier(record), record)
 
 
@@ -191,7 +198,8 @@ def scorecard(ledger):
     groups = defaultdict(list)
     forecasts = {item["id"]: item["topic"] for item in ledger.records("forecasts")}
     for (key, day), record in current_evaluations(ledger).items():
-        groups[(forecasts[key], day)].append(record)
+        if record["outcome"] != "void":
+            groups[(forecasts[key], day)].append(record)
     result = {}
     for (topic, day), records in sorted(groups.items()):
         scored = [record for record in records if record["brier"] is not None]

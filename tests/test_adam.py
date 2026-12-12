@@ -416,5 +416,59 @@ class RecurringForecastTests(unittest.TestCase):
         self.assertEqual(len(self.ledger.records("forecasts")), 2)
 
 
+class VoidForecastTests(unittest.TestCase):
+    """M8: a malformed forecast is retired from scoring by a reviewed "void" decision, without
+    evidence or an elapsed deadline, and it stops counting as unknown or open."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.ledger = Ledger(Path(self.temp.name))
+        self.settings = read_json(ROOT / "config" / "settings.json")
+        issued = instant("2030-04-01T00:00:00Z")
+        self.now = issued + timedelta(days=6)  # the 3 and 5 day deadlines have elapsed, 10 and 20 not
+        self.ledger.put("forecasts", "f1", {
+            "topic": "society", "event": {"source_id": "dfe", "subject": "nemzeti tanterv",
+                                          "marker": "reform"},
+            "resolution_hosts": ["www.gov.uk"], "issued_at": timestamp(issued),
+            "deadlines": {str(day): timestamp(issued + timedelta(days=day)) for day in (3, 5, 10, 20)},
+            "probabilities": {"3": 0.2, "5": 0.3, "10": 0.4, "20": 0.6},
+            "baseline": {"3": 0.5, "5": 0.5, "10": 0.5, "20": 0.5}})
+        self.void = [{"forecast_id": "f1", "horizon_days": day, "outcome": "void",
+                      "reason": "A tárgy magyar nyelvű, az angol címben nem jelenhet meg."}
+                     for day in (3, 5, 10, 20)]
+
+    def test_a_void_decision_retires_the_forecast_without_a_brier_and_supersedes_unknown(self):
+        from adam.evaluation import evaluate
+        evaluate(self.ledger, {}, {"dfe": {"state": "ok"}}, self.settings, [], self.now)  # first: unknown
+        unknown = [item for (key, day), item in current_evaluations(self.ledger).items() if day == 3][0]
+        self.assertEqual(unknown["outcome"], "unknown")
+        self.ledger2 = evaluate  # keep name tidy
+        evaluate(self.ledger, {}, {"dfe": {"state": "ok"}}, self.settings, self.void, self.now)
+        current = current_evaluations(self.ledger)
+        voided = current[("f1", 3)]
+        self.assertEqual(voided["outcome"], "void")
+        self.assertIsNone(voided["brier"])
+        self.assertEqual(voided["supersedes"], unknown["id"])
+        # The 10 and 20 day horizons are not yet due, so no evaluation exists for them.
+        self.assertNotIn(("f1", 10), current)
+
+    def test_void_is_excluded_from_the_scorecard_and_leaves_no_open_forecast(self):
+        from adam.evaluation import evaluate, scorecard
+        from adam.pipeline import active_forecasts
+        after = instant("2030-04-01T00:00:00Z") + timedelta(days=30)  # all deadlines elapsed
+        evaluate(self.ledger, {}, {"dfe": {"state": "ok"}}, self.settings, self.void, after)
+        self.assertEqual({item["outcome"] for item in self.ledger.records("evaluations")}, {"void"})
+        self.assertEqual(scorecard(self.ledger), {})  # no scored group remains
+        self.assertEqual(active_forecasts(self.ledger, after), [])
+
+    def test_a_void_decision_needs_a_reason(self):
+        from adam.evaluation import resolution_decisions
+        bad = [{"forecast_id": "f1", "horizon_days": 3, "outcome": "void", "reason": "   "}]
+        forecasts = {item["id"]: item for item in self.ledger.records("forecasts")}
+        with self.assertRaisesRegex(ValueError, "reason"):
+            resolution_decisions(bad, forecasts, self.settings, self.now)
+
+
 if __name__ == "__main__":
     unittest.main()
