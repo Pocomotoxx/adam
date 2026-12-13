@@ -411,7 +411,7 @@ class ModelClient:
             result["response_format"] = {"type": "json_object"}
         if self.provider == "openrouter":
             result["provider"] = {"require_parameters": True, "data_collection": "deny"}
-            if role == "rps":
+            if role in {"rps", "threatmap"}:
                 result["reasoning"] = {"effort": "low"}  # some models think at "max" by default
         if ((self.provider == "groq" and self.name.startswith("openai/gpt-oss"))
                 or (self.provider == "openai" and self.name.startswith(("gpt-5", "gpt-6")))):
