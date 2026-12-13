@@ -101,6 +101,9 @@ SCHEMAS = {
     # ids are fixed and must stay in step with threatmap.QUESTION_IDS (the lab validates the key set).
     "threatmap": fields(reasoning=TEXT, **{qid: {"type": "number", "minimum": 0, "maximum": 1} for qid in (
         "attacked_in", "attacked_ca", "attacked_au", "attacked_il", "botnets_over_scanners")}),
+    # Rock-paper-scissors lab: the predicted opponent distribution, the chosen move and why.
+    "rps": fields(**{name: {"type": "number", "minimum": 0, "maximum": 1} for name in ("ko", "papir", "ollo")},
+                  move={"type": "string", "enum": ["ko", "papir", "ollo"]}, reasoning=TEXT),
 }
 
 POLICY = (
