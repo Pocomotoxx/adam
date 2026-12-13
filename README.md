@@ -14,7 +14,7 @@ Valódi előrejelzési próba zajos, de nem véletlen adaton: a Radware threat m
 
 - Tárolt megfigyelés: 1, esedékes cél: 0, lezárt élő értékelés: 0
 - Késői vagy nem igazolt közzététel (nem élő): 0
-- Hibás modellválasz: 0, hiányzó: 0
+- Hibás modellválasz: 0, hiányzó: 1
 
 ## Eredmények (csak élő, időben közzétett becslések)
 
@@ -31,4 +31,4 @@ Még nincs közös, élő nap.
 - Forrás: https://livethreatmap.radware.com/api (napi ablak), tárolt saját megfigyelésekből lezárva.
 - Lejárt, még lezáratlan cél (nincs megfigyelés a célnapra): nincs
 
-Készült: 2026-12-13T11:32:03.077870+00:00
+Készült: 2026-12-13T11:43:22.213777+00:00
