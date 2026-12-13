@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-13T11:43:17.940273+00:00",
+  "id": "tm-2026-12-20-reference",
+  "input_closed_at": "2026-12-13T11:43:17.940273+00:00",
+  "input_sha256": "f4bbf4f197035d661706bbeec99441bb47ac547c11965456a8649ab68792aa46",
+  "observations_counted": 1,
+  "probabilities": {
+    "attacked_au": 0.333333,
+    "attacked_ca": 0.666667,
+    "attacked_il": 0.333333,
+    "attacked_in": 0.666667,
+    "botnets_over_scanners": 0.333333
+  },
+  "reasoning": null,
+  "schema_version": 1,
+  "series": "reference",
+  "status": "valid",
+  "target_date": "2026-12-20",
+  "variant": "reference",
+  "workflow_run": "49105299899"
+}
