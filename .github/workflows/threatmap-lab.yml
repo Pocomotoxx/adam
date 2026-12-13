@@ -19,9 +19,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: observe stores the snapshot and scores; issue also publishes next week's forecasts.
+        description: observe stores and scores; issue publishes next week's forecasts; probe tests the model once.
         type: choice
-        options: [observe, issue]
+        options: [observe, issue, probe]
         default: observe
         required: true
       model:
@@ -55,7 +55,15 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements.txt
+
+      - name: Probe the model once (records nothing)
+        if: env.MODE == 'probe'
+        run: python -m adam.threatmap probe
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+
       - name: Check out the threatmap-lab branch (or start it)
+        if: env.MODE != 'probe'
         run: |
           if git ls-remote --exit-code --heads origin threatmap-lab > /dev/null; then
             git fetch --no-tags origin threatmap-lab
@@ -65,9 +73,11 @@ jobs:
           fi
 
       - name: Observe, score, and (issue mode) reserve and publish the reference
+        if: env.MODE != 'probe'
         run: python -m adam.threatmap run --state "$RUNNER_TEMP/threatmap" --mode "$MODE" --phase reserve
       - id: first
         name: Publish
+        if: env.MODE != 'probe'
         run: bash .github/scripts/threatmap_publish.sh "$RUNNER_TEMP/threatmap" "ADAM threatmap $MODE $GITHUB_RUN_ID"
         env:
           TM_TOKEN: ${{ github.token }}
