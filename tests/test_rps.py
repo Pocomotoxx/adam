@@ -40,7 +40,7 @@ class RpsTests(unittest.TestCase):
         self.assertEqual(len(rows), 9)
         for number in (1, 2, 3):
             self.assertEqual(len({r["opponent"] for r in rows if r["round"] == number}), 1)
-        self.assertIn("| summary | 3 |", rps.table(rows, stopped))
+        self.assertIn("| recent | 3 |", rps.table(rows, stopped))
 
     def test_a_rate_limit_ends_the_match(self):
         clients = {"summary": Fake(error=RuntimeError("http_429")), "recent": Fake(GOOD)}
@@ -52,7 +52,7 @@ class RpsTests(unittest.TestCase):
         rows, stopped = rps.play(clients, 1, warmup=50)
         self.assertIsNone(stopped)
         self.assertEqual([r["player"] for r in rows if "error" in r], ["summary"])
-        self.assertIn("| markov | 0 |", rps.table(rows, stopped))
+        self.assertIn("| summary | 0 |", rps.table(rows, stopped))
 
     def test_the_schema_matches_the_moves(self):
         self.assertEqual(set(model.SCHEMAS["rps"]["properties"]), {*rps.MOVES, "move", "reasoning"})

@@ -27,6 +27,7 @@ WARMUP = 1000
 RECENT = 20
 ROUNDS = 20                     # two model calls a round, so 40 calls
 PAUSE_SECONDS = 4               # free endpoints limit requests per minute
+MAX_OUTPUT_TOKENS = 8000        # a reasoning model can use up the pipeline's 2000 before it answers
 DEFAULT_MODEL = "meta/muse-ember-1.1:free"
 VARIANTS = ("summary", "recent")
 
@@ -120,19 +121,19 @@ def play(clients, rounds, warmup=WARMUP, seed=7, pause=lambda: None):
 
 
 def table(rows, stopped):
-    """Only rounds that all three predicted are compared."""
+    """Each variant is compared with markov on exactly the rounds that variant answered."""
     scored = [row for row in rows if "brier" in row]
-    complete = {r for r in {row["round"] for row in scored}
-                if len([row for row in scored if row["round"] == r]) == 1 + len(VARIANTS)}
-    lines = ["| Játékos | Kör | Átlagos Brier (vakon 0,667) | Győzelem−vereség | Követi a saját jóslatát |",
-             "| --- | --- | --- | --- | --- |"]
-    for player in ("markov", *VARIANTS):
-        mine = [row for row in scored if row["player"] == player and row["round"] in complete]
+    lines = ["| Játékos | Kör | Brier (vakon 0,667) | Markov Brier ugyanott | Győzelem−vereség | Markov ugyanott |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    for variant in VARIANTS:
+        mine = {row["round"]: row for row in scored if row["player"] == variant}
+        base = [row for row in scored if row["player"] == "markov" and row["round"] in mine]
         if not mine:
-            lines.append(f"| {player} | 0 | – | – | – |")
+            lines.append(f"| {variant} | 0 | – | – | – | – |")
             continue
-        lines.append(f"| {player} | {len(mine)} | {sum(r['brier'] for r in mine) / len(mine):.3f} | "
-                     f"{sum(r['result'] for r in mine):+d} | {sum(r['follows_own_prediction'] for r in mine)}/{len(mine)} |")
+        lines.append(f"| {variant} | {len(mine)} | {sum(r['brier'] for r in mine.values()) / len(mine):.3f} | "
+                     f"{sum(r['brier'] for r in base) / len(base):.3f} | "
+                     f"{sum(r['result'] for r in mine.values()):+d} | {sum(r['result'] for r in base):+d} |")
     errors = [row["error"] for row in rows if "error" in row]
     lines += ["", f"Hibás vagy hiányzó modellválasz: {len(errors)}" + (f" ({', '.join(sorted(set(errors)))})" if errors else "")]
     if stopped:
@@ -147,7 +148,8 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("rps.jsonl"))
     args = parser.parse_args()
     from .model import ModelClient
-    settings = {**read_json(ROOT / "config" / "settings.json"), "max_calls": args.rounds + 2}
+    settings = {**read_json(ROOT / "config" / "settings.json"), "max_calls": args.rounds + 2,
+                "max_output_tokens": MAX_OUTPUT_TOKENS}
     prompts = read_json(ROOT / "config" / "prompts.json")
     model = os.environ.get("ADAM_RPS_MODEL_ID") or DEFAULT_MODEL
     clients = {v: ModelClient(settings, prompts, provider="openrouter", model=model) for v in VARIANTS}
