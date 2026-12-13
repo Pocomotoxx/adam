@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-09",
+  "download_sha256": "84f53fb278910c56f63e4866ae309e3bd16e1ad56b72946b36646d359e76bc7e",
+  "draw_id": "ej:2026-10-09",
+  "euro": [
+    7,
+    10
+  ],
+  "first_seen_at": "2026-12-13T08:29:51.689462+00:00",
+  "id": "ej-2026-10-09-91b29606cbc4",
+  "main": [
+    18,
+    38,
+    41,
+    43,
+    46
+  ],
+  "parser_version": 1,
+  "row_sha256": "e67db24bff87854730b6474f295c426e4567f12cf1ba1c64d1d06b9e0dd6405b",
+  "schema_version": 1,
+  "source_row": "2026 | 41 | Péntek | 2026.10.09. | 0 | 0 EUR | 0 | 11 558 578 EUR | 0 | 68 448 110 Ft | 1 | 2 605 470 Ft | 14 | 140 525 Ft | 36 | 49 475 Ft | 32 | 67 410 Ft | 596 | 8 435 Ft | 438 | 10 905 Ft | 1360 | 7 105 Ft | 2468 | 5 245 Ft | 10126 | 4 065 Ft | 18 | 38 | 41 | 43 | 46 | 7 | 10",
+  "source_url": "https://bet.szerencsejatek.hu/cmsfiles/eurojackpot.html",
+  "supersedes": null
+}
