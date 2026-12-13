@@ -1,11 +1,13 @@
-"""Rock-paper-scissors lab: can a model use what 1000 rounds of play reveal about an opponent?
+"""Rock-paper-scissors lab: does a model notice when an opponent's habit changes?
 
-The opponent is a synthetic habitual player (likes rock, rarely repeats); its moves depend only on
-its own previous move, so every predictor can be scored on exactly the same rounds:
+The opponent is synthetic: it mostly answers its own previous move the same way (70%), and halfway
+through the match it switches to the other direction. Its moves depend only on its own previous move,
+so every predictor can be scored on exactly the same rounds:
 
-  * markov   an algorithm that has counted all the rounds so far (the baseline to beat),
-  * summary  the model, given a summary of the whole history plus the last 20 rounds,
-  * recent   the model, given only the last 20 rounds.
+  * markov  an algorithm that has counted all the rounds so far (slow to forget),
+  * window  the same counting over the last 30 rounds only,
+  * long    the model, given the last 100 raw moves and no table,
+  * short   the model, given the last 20 raw moves.
 
 A warm-up of 1000 rounds costs nothing; the model is called only for the rounds after it. Nothing is
 committed anywhere: the log is printed and written to a local file. This module imports only `core`
@@ -24,12 +26,16 @@ from .core import ROOT, atomic_text, read_json
 
 MOVES = ("ko", "papir", "ollo")
 WARMUP = 1000
-RECENT = 20
+SEEN = {"long": 100, "short": 20}
+WINDOW = 30
+HABIT = 0.7
+SEED = 19                        # the opponent follows its habit 7 times in 10 in both halves of 20 rounds
 ROUNDS = 20                     # two model calls a round, so 40 calls
 PAUSE_SECONDS = 4               # free endpoints limit requests per minute
-MAX_OUTPUT_TOKENS = 8000        # a reasoning model can use up the pipeline's 2000 before it answers
+MAX_OUTPUT_TOKENS = 16000        # a reasoning model can use up the pipeline's 2000 before it answers
 DEFAULT_MODEL = "meta/muse-ember-1.1:free"
-VARIANTS = ("summary", "recent")
+VARIANTS = ("long", "short")
+BASELINES = ("markov", "window")
 
 
 def beats(move):
@@ -53,12 +59,19 @@ def brier(prediction, actual):
     return sum((p - (i == actual)) ** 2 for i, p in enumerate(prediction))
 
 
-def opponent_moves(count, seed):
+def switch_index(rounds, warmup=WARMUP):
+    """The first round played with the new habit."""
+    return warmup + rounds // 2
+
+
+def opponent_moves(count, seed, switch):
+    """After its own move m the opponent plays m+1 (from `switch` on: m+2) with probability HABIT."""
     rng, moves = random.Random(seed), []
-    for _ in range(count):
-        weights = [0.45, 0.30, 0.25]
+    for index in range(count):
+        weights = [1.0, 1.0, 1.0]
         if moves:
-            weights[moves[-1]] *= 0.5
+            favourite = (moves[-1] + (1 if index < switch else 2)) % 3
+            weights = [HABIT if m == favourite else (1 - HABIT) / 2 for m in range(3)]
         moves.append(rng.choices(range(3), weights)[0])
     return moves
 
@@ -73,15 +86,8 @@ def markov(history):
 
 
 def view(history, variant):
-    """What one model variant sees. Neither sees the round it has to predict."""
-    data = {"last_opponent_moves": [MOVES[m] for m in history[-RECENT:]]}
-    if variant == "summary":
-        table = {name: dict.fromkeys(MOVES, 0) for name in MOVES}
-        for previous, current in zip(history, history[1:]):
-            table[MOVES[previous]][MOVES[current]] += 1
-        data.update(rounds_seen=len(history), totals={name: history.count(i) for i, name in enumerate(MOVES)},
-                    next_move_after=table)
-    return data
+    """The raw moves one model variant sees, oldest first. No counts, and never the round to predict."""
+    return {"opponent_moves": "".join(MOVES[m][0] for m in history[-SEEN[variant]:])}
 
 
 def read_answer(answer):
@@ -92,15 +98,18 @@ def read_answer(answer):
     return [v / total for v in values], MOVES.index(answer["move"]), " ".join(str(answer["reasoning"]).split())[:400]
 
 
-def play(clients, rounds, warmup=WARMUP, seed=7, pause=lambda: None):
+def play(clients, rounds, warmup=WARMUP, seed=SEED, pause=lambda: None):
     """Returns (rows, stopped). A rate limit or a missing key ends the match instead of filling it
     with empty rounds."""
-    moves = opponent_moves(warmup + rounds, seed)
+    switch = switch_index(rounds, warmup)
+    moves = opponent_moves(warmup + rounds, seed, switch)
     rows = []
     for index in range(warmup, warmup + rounds):
         history, actual = moves[:index], moves[index]
-        base = markov(history)
-        entries = [("markov", base, best_reply(base), "atmenet-szamlalas")]
+        entries = []
+        for player, counted in (("markov", history), ("window", history[-WINDOW:])):
+            base = markov(counted)
+            entries.append((player, base, best_reply(base), "atmenet-szamlalas"))
         for variant in VARIANTS:
             try:
                 answer = clients[variant].call("rps", view(history, variant))
@@ -112,7 +121,7 @@ def play(clients, rounds, warmup=WARMUP, seed=7, pause=lambda: None):
                     return rows, reason
             pause()
         for player, prediction, move, why in entries:
-            rows.append({"round": index - warmup + 1, "player": player, "prediction": [round(p, 3) for p in prediction],
+            rows.append({"round": index - warmup + 1, "player": player, "switched": index >= switch, "prediction": [round(p, 3) for p in prediction],
                          "move": MOVES[move], "why": why, "opponent": MOVES[actual], "result": outcome(move, actual),
                          "brier": round(brier(prediction, actual), 6),
                          "follows_own_prediction": expected(move, prediction) >= max(expected(m, prediction)
@@ -121,19 +130,22 @@ def play(clients, rounds, warmup=WARMUP, seed=7, pause=lambda: None):
 
 
 def table(rows, stopped):
-    """Each variant is compared with markov on exactly the rounds that variant answered."""
+    """Each variant is compared with the two counters on exactly the rounds that variant answered."""
     scored = [row for row in rows if "brier" in row]
-    lines = ["| Játékos | Kör | Brier (vakon 0,667) | Markov Brier ugyanott | Győzelem−vereség | Markov ugyanott |",
-             "| --- | --- | --- | --- | --- | --- |"]
+
+    def mean(items):
+        return f"{sum(r['brier'] for r in items) / len(items):.3f}" if items else "–"
+
+    lines = ["Brier: kisebb a jobb, vakon 0,667. Zárójelben a válaszolt körök.", "",
+             "| Modell | Játékos | Váltás előtt | Váltás után | Győzelem−vereség |", "| --- | --- | --- | --- | --- |"]
     for variant in VARIANTS:
-        mine = {row["round"]: row for row in scored if row["player"] == variant}
-        base = [row for row in scored if row["player"] == "markov" and row["round"] in mine]
-        if not mine:
-            lines.append(f"| {variant} | 0 | – | – | – | – |")
-            continue
-        lines.append(f"| {variant} | {len(mine)} | {sum(r['brier'] for r in mine.values()) / len(mine):.3f} | "
-                     f"{sum(r['brier'] for r in base) / len(base):.3f} | "
-                     f"{sum(r['result'] for r in mine.values()):+d} | {sum(r['result'] for r in base):+d} |")
+        answered = {row["round"] for row in scored if row["player"] == variant}
+        for player in (variant, *BASELINES):
+            mine = [row for row in scored if row["player"] == player and row["round"] in answered]
+            before = [row for row in mine if not row["switched"]]
+            after = [row for row in mine if row["switched"]]
+            lines.append(f"| {variant} | {player} | {mean(before)} ({len(before)}) | {mean(after)} ({len(after)}) | "
+                         f"{sum(r['result'] for r in mine):+d} |")
     errors = [row["error"] for row in rows if "error" in row]
     lines += ["", f"Hibás vagy hiányzó modellválasz: {len(errors)}" + (f" ({', '.join(sorted(set(errors)))})" if errors else "")]
     if stopped:
