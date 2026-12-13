@@ -32,7 +32,7 @@ def answer(values, reasoning="A gyakoriságból indulok ki."):
 
 
 class FakeClient:
-    provider, name, output_format = "openrouter", "amazon/ergo-1.0", "json_schema"
+    provider, name, output_format = "openrouter", tm.MODEL, "json_schema"
     settings = {"max_output_tokens": 2000}
 
     def __init__(self, answers=None, error=None, received=False):
@@ -167,7 +167,7 @@ class IssueTests(ThreatCase):
         forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
         self.assertEqual((forecast["status"], forecast["variant"]), ("valid", "ergo"))
         self.assertEqual(forecast["probabilities"]["attacked_in"], 0.9)
-        self.assertEqual(forecast["model"]["model"], "amazon/ergo-1.0")
+        self.assertEqual(forecast["model"]["model"], tm.MODEL)
 
     def test_an_out_of_range_answer_is_recorded_invalid(self):
         self.load_history()
@@ -269,7 +269,7 @@ class ProbeTests(ThreatCase):
         with patch.object(tm, "take_snapshot", return_value=LEAD):
             result = tm.probe(lambda: FakeClient([answer({})]), NOW)
         self.assertTrue(result["valid"])
-        self.assertEqual(result["model"], "amazon/ergo-1.0")
+        self.assertEqual(result["model"], tm.MODEL)
 
     def test_an_invalid_probe_answer_is_flagged(self):
         with patch.object(tm, "take_snapshot", return_value=LEAD):

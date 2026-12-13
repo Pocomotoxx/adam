@@ -49,7 +49,12 @@ HORIZON_DAYS = 7
 WINDOW = 20                 # how many recent observations the baseline and the model history use
 PENDING_ALERT_DAYS = 9      # a weekly target that is this overdue and still unresolved is flagged
 OBSERVE_FLOOR_DAYS = 60     # ignore observations older than this when scoring
-MODEL = "amazon/ergo-1.0"   # Amazon Ergo on OpenRouter, wired only to this lab
+# The lab's model variant runs on OpenRouter, forced here regardless of the global ADAM_PROVIDER.
+# The default is a free model, because the OpenRouter account is unfunded (a paid model such as
+# amazon/ergo-1.0 returns HTTP 402). Set ADAM_THREATMAP_MODEL_ID to switch models (for example to
+# amazon/ergo-1.0 once the account has credit) without a code change.
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+MODEL = os.environ.get("ADAM_THREATMAP_MODEL_ID") or DEFAULT_MODEL
 VARIANTS = ("reference", "ergo")
 KINDS = {"tm-observations", "tm-forecasts", "tm-requests", "tm-publications", "tm-evaluations"}
 BRANCH = "threatmap-lab"
