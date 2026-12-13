@@ -1,0 +1,51 @@
+{
+  "analysis_id": "2026-12-13-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A friss, 2026-12-11-i közlés negyedéves statisztikai sorozatról szól, nem jelez közelgő reformot; a címben szereplő tárgy és a jelölő együtt való megjelenése ezért bizonytalan.",
+  "critic": "A Child Maintenance Service megnevezett tárgy, amely a „reform” jelölővel értelmes címet alkothat. A DWP rendszeresen közöl róla statisztikákat (d5a50af14fb305dd0d24bfc43b6d13f8), így egy új cím megjelenése ellenőrizhető; a bizonyíték reformra nem utal, ezért az esély alacsony.",
+  "deadlines": {
+    "10": "2026-12-23T06:55:33.398915+00:00",
+    "20": "2027-01-02T06:55:33.398915+00:00",
+    "3": "2026-12-16T06:55:33.398915+00:00",
+    "5": "2026-12-18T06:55:33.398915+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dwp",
+    "subject": "Child Maintenance Service"
+  },
+  "evidence_ids": [
+    "d5a50af14fb305dd0d24bfc43b6d13f8"
+  ],
+  "id": "3eb35fed26f3e99759e578a4459c530c",
+  "issued_at": "2026-12-13T06:55:33.398915+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.01,
+    "20": 0.02,
+    "3": 0.003,
+    "5": 0.005
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-13T06:55:22.729338+00:00",
+  "rationale": "A DWP rendszeresen közöl adatokat a Child Maintenance Service szolgáltatásról; ezt a 2026-12-11-i, szeptemberig terjedő adatokat összegző bejegyzés is mutatja (d5a50af14fb305dd0d24bfc43b6d13f8). Elképzelhető, hogy később e tárgy és a reform szó együtt szerepel egy új címben, de erre a megadott bizonyíték nem utal, ezért a becslés alacsony.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

@@ -1,0 +1,54 @@
+{
+  "analysis_id": "2026-12-13-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A friss GitHub-bejegyzések címei a Copilothoz kapcsolódnak, de egyikben sincs a kiválasztott „released” jelölő. Ezért a visszatérés 20 napon belül sem biztos; az új címek témája változhat.",
+  "critic": "Új, „GitHub Copilot” tárgyat és „released” jelölőt tartalmazó cím megjelenése egyértelműen ellenőrizhető, és a határidő előtt bekövetkezhet. A friss Copilot-bejegyzések alátámasztják a téma visszatérését, bár a jelölő megjelenését nem: 1b5465362071fe91034102d33694d288, 96b75ba43946a58d5ee27bf0b57a4643, 5ad455ad400959cf06f3933847414f9c.",
+  "deadlines": {
+    "10": "2026-12-23T06:55:33.398915+00:00",
+    "20": "2027-01-02T06:55:33.398915+00:00",
+    "3": "2026-12-16T06:55:33.398915+00:00",
+    "5": "2026-12-18T06:55:33.398915+00:00"
+  },
+  "event": {
+    "marker": "released",
+    "source_id": "github",
+    "subject": "GitHub Copilot"
+  },
+  "evidence_ids": [
+    "1b5465362071fe91034102d33694d288",
+    "96b75ba43946a58d5ee27bf0b57a4643",
+    "5ad455ad400959cf06f3933847414f9c"
+  ],
+  "id": "5911ef1db70252d1e46d7e1e68886e90",
+  "issued_at": "2026-12-13T06:55:33.398915+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.08,
+    "20": 0.14,
+    "3": 0.02,
+    "5": 0.04
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-13T06:55:07.080114+00:00",
+  "rationale": "Alacsony, de nem nulla esélyt adok egy új GitHub-bejegyzésnek, amelynek címe szóhatáron tartalmazza a „GitHub Copilot” tárgyat és a „released” jelölőt. A GitHub 2026. december 12-i hírfolyamában több friss cím is a Copilotról szól (1b5465362071fe91034102d33694d288, 96b75ba43946a58d5ee27bf0b57a4643, 5ad455ad400959cf06f3933847414f9c), ami a téma visszatérését valószínűsíti, de a megadott címek nem igazolják, hogy a jelölő is megjelenik majd.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}
