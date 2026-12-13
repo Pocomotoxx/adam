@@ -97,6 +97,10 @@ SCHEMAS = {
     "eurojackpot": fields(strategy=TEXT,
                           **{f"m{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 51)},
                           **{f"e{number}": {"type": "integer", "minimum": 0, "maximum": 10000} for number in range(1, 13)}),
+    # Threat-map lab: one probability in [0, 1] per binary question, plus free-text reasoning. The question
+    # ids are fixed and must stay in step with threatmap.QUESTION_IDS (the lab validates the key set).
+    "threatmap": fields(reasoning=TEXT, **{qid: {"type": "number", "minimum": 0, "maximum": 1} for qid in (
+        "attacked_in", "attacked_ca", "attacked_au", "attacked_il", "botnets_over_scanners")}),
 }
 
 POLICY = (
