@@ -1,0 +1,30 @@
+{
+  "analyzed_at": "2026-12-14T10:51:10.531815+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi dátumozott megfigyelésekhez képest új fejlemény, hogy a GitHub Copilotban döntési modellek programozott használata nyilvános előzetes verzióban elérhető az SDK-n és az ügyfeleken keresztül (1b5465362071fe91034102d33694d288). A többi friss cím nem támaszt alá további, kellően részletezett technológiai változást. Kaggle-adatok és Epoch AI-pillanatkép nincs, ezért ezekben nem állapítható meg változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "1b5465362071fe91034102d33694d288",
+    "d89e7182dee31a371be8cf8fbda6c5bf",
+    "6e9c9f99928aaf5d246261eed0c5753f",
+    "ca36535fcc1c9803cb4e44fde0546197"
+  ],
+  "forecast_status": "0c744c222c8d4f0b86edfc3fc9e97169",
+  "id": "2026-12-14-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-14",
+  "topic": "technology",
+  "uncertainty": "Az 1b5465362071fe91034102d33694d288 nem részletezi a funkció korlátait vagy használati eredményeit, így azok nem bizonyíthatók. A Kaggle-idősoroknál csak az első és az utolsó év ismert; a jelenlegi bemenet nem tartalmaz ilyen idősorokat, ezért trend sem értékelhető."
+}

@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-14-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A következő 20 napban nem biztos, hogy új bejegyzés jelenik meg: az 1b5465362071fe91034102d33694d288 egyszeri funkcióbejelentés is lehet, és a bizonyíték nem jelez ütemezett folytatást.",
+  "critic": "A GitHubnál a tárgy és a „public preview” jelölő együtt értelmes új cím lehet. Az 1b5465362071fe91034102d33694d288 igazolja a témát és a jelölő relevanciáját; ilyen cím még nem jelent meg, és a megadott határidőig való megjelenés jövőbeli, ellenőrizhető esemény.",
+  "deadlines": {
+    "10": "2026-12-24T10:51:58.969804+00:00",
+    "20": "2027-01-03T10:51:58.969804+00:00",
+    "3": "2026-12-17T10:51:58.969804+00:00",
+    "5": "2026-12-19T10:51:58.969804+00:00"
+  },
+  "event": {
+    "marker": "public preview",
+    "source_id": "github",
+    "subject": "Decision models in GitHub Copilot"
+  },
+  "evidence_ids": [
+    "1b5465362071fe91034102d33694d288"
+  ],
+  "id": "0c744c222c8d4f0b86edfc3fc9e97169",
+  "issued_at": "2026-12-14T10:51:58.969804+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.09,
+    "20": 0.16,
+    "3": 0.03,
+    "5": 0.05
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-14T10:51:27.564364+00:00",
+  "rationale": "A GitHub forrás 1b5465362071fe91034102d33694d288 azonosítójú, 2026. december 12-i bejegyzése a „Decision models in GitHub Copilot” tárgyról szól. Elképzelhető, hogy a GitHub később ugyanezt a témát nyilvános előzetes verzióként jelölő új címmel ismét közzéteszi, de ennek rövid távú esélye alacsony. A jelenlegi cím nem tartalmazza a „public preview” jelölőt, így ez nem már teljesült esemény.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

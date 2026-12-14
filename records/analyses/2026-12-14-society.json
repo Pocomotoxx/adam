@@ -1,0 +1,29 @@
+{
+  "analyzed_at": "2026-12-14T10:51:10.531815+00:00",
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nincs bizonyítható, értelmezhető társadalmi változás. Az új közlések a 2027–2028-as magas szükségletű oktatási támogatásokról, a középiskolai tanármegtartási adatok eléréséről, valamint főiskolai és helyi önkormányzati elszámoltathatóságról szólnak; összehasonlítható eredményeket nem közölnek.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "947c2e0d2f89c7c0f6a92c2484f60742",
+    "4466b7d79e45f6e00f9192344332c8e1",
+    "dfff5c821a526964b39c870260a81027"
+  ],
+  "forecast_status": "e5ee8c160d15bcfd8314942869eca9ba",
+  "id": "2026-12-14-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-14",
+  "topic": "society",
+  "uncertainty": "A megfigyelésekből nem állapítható meg, hogy a szabályozások vagy a tanármegtartás eredményei miként változtak. A jelenlegi bemenet nem tartalmaz Kaggle-idősorokat, ezért azok alakulása sem értékelhető."
+}

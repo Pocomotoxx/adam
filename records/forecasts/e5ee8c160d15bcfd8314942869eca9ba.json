@@ -1,0 +1,51 @@
+{
+  "analysis_id": "2026-12-14-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 3,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A 2027–2028-as támogatási útmutató már megjelent, ezért egy új, „launch” jelölőt is tartalmazó cím 20 napon belül kevéssé valószínű. Ugyanakkor a támogatási téma visszatérhet új közleményben.",
+  "critic": "A tárgy a DFE-nél értelmes, megnevezett témát jelöl, és egy „launch” jelölőt tartalmazó új cím is értelmezhető. Az 947c2e0d2f89c7c0f6a92c2484f60742 igazolja a tárgy forrásbeli jelenlétét, de a közelgő cím megjelenését nem támasztja alá; ezért az esély alacsony.",
+  "deadlines": {
+    "10": "2026-12-24T10:51:58.969804+00:00",
+    "20": "2027-01-03T10:51:58.969804+00:00",
+    "3": "2026-12-17T10:51:58.969804+00:00",
+    "5": "2026-12-19T10:51:58.969804+00:00"
+  },
+  "event": {
+    "marker": "launch",
+    "source_id": "dfe",
+    "subject": "High needs funding arrangements"
+  },
+  "evidence_ids": [
+    "947c2e0d2f89c7c0f6a92c2484f60742"
+  ],
+  "id": "e5ee8c160d15bcfd8314942869eca9ba",
+  "issued_at": "2026-12-14T10:51:58.969804+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.03,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-14T10:51:40.616789+00:00",
+  "rationale": "A dfe 2026-12-14-én dátumozott bejegyzése a magas szükségletű támogatási rendszerről szól (947c2e0d2f89c7c0f6a92c2484f60742). A tárgyat szó szerint a címéből vettem; új, „launch” szót is tartalmazó cím lehetséges, de rövid távon alacsony esélyű.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}
