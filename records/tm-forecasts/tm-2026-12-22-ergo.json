@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-15T06:40:40.605105+00:00",
+  "id": "tm-2026-12-22-ergo",
+  "input_closed_at": "2026-12-15T06:40:36.275309+00:00",
+  "input_sha256": "1c8b8b2400dee68e9515c861cf2b96f86004dd3bdc19db6e217dea4705f115ba",
+  "model": {
+    "model": "meta/muse-ember-1.1:free",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "958b9b31d1363e4af31c9e0e841d7ab5c190d7b82aa23b7ea63d72c84ea73e95",
+    "provider": "openrouter"
+  },
+  "observations_counted": 3,
+  "probabilities": {
+    "attacked_au": 0.22,
+    "attacked_ca": 0.78,
+    "attacked_il": 0.22,
+    "attacked_in": 0.78,
+    "botnets_over_scanners": 0.22
+  },
+  "reasoning": "A három megfigyelt nap alapján a Laplace-simított gyakoriságokat használtam kiindulásként, csak kismértékben húzva őket a 0,5 felé a kis minta miatti bizonytalanság miatt. Az attacked_in és attacked_ca mindhárom napon igaz volt, ezért magas, de nem szélsőséges becslést kaptak. Az attacked_au, attacked_il és botnets_over_scanners mindhárom napon hamis volt, ezért alacsony, de nem nulla becslést kaptak.",
+  "request_sha256": "1c8b8b2400dee68e9515c861cf2b96f86004dd3bdc19db6e217dea4705f115ba",
+  "schema_version": 1,
+  "series": "c4462a3b1bb372a9",
+  "status": "valid",
+  "target_date": "2026-12-22",
+  "usage": {
+    "completion_tokens": 774,
+    "completion_tokens_details": {
+      "audio_tokens": 0,
+      "image_tokens": 0,
+      "reasoning_tokens": 570
+    },
+    "cost": 0,
+    "cost_details": {
+      "upstream_inference_completions_cost": 0,
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0
+    },
+    "is_byok": false,
+    "prompt_tokens": 971,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "video_tokens": 0
+    },
+    "total_tokens": 1745
+  },
+  "variant": "ergo",
+  "workflow_run": "49481233951"
+}
