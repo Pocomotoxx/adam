@@ -8,12 +8,18 @@ name: ADAM EuroJackpot Lab
 # (Monday and Thursday) and results are imported afterwards.
 on:
   schedule:
-    # Issue the next draw's forecasts on Monday and Thursday (targets Tuesday and Friday). GitHub may
-    # delay or skip scheduled runs, so each eve is attempted three times; issuing is idempotent and all
-    # attempts finish well before the 23:00 UTC deadline (midnight in Budapest).
-    - cron: "17 9 * * 1,4"
-    - cron: "17 13 * * 1,4"
-    - cron: "17 18 * * 1,4"
+    # Issue the next draw's forecasts on Monday and Thursday (targets Tuesday and Friday). GitHub
+    # delays and drops scheduled runs (on 2026-12-14 two of three attempts never ran and the third ran
+    # 21 hours late, after the draw's eve), so the eve is attempted eight times; issuing is idempotent
+    # and every attempt is before the 23:00 UTC deadline (midnight in Budapest).
+    - cron: "11 6 * * 1,4"
+    - cron: "11 8 * * 1,4"
+    - cron: "11 10 * * 1,4"
+    - cron: "11 12 * * 1,4"
+    - cron: "11 14 * * 1,4"
+    - cron: "11 16 * * 1,4"
+    - cron: "11 18 * * 1,4"
+    - cron: "11 20 * * 1,4"
     - cron: "37 23 * * 2,5"  # import the Tuesday/Friday result and score, after the draw
     - cron: "37 6 * * 3,6"   # a next-morning backstop for a late-published result
   workflow_dispatch:
@@ -44,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["17 9 * * 1,4", "17 13 * * 1,4", "17 18 * * 1,4"]'), github.event.schedule) && 'issue' || 'check') }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["11 6 * * 1,4", "11 8 * * 1,4", "11 10 * * 1,4", "11 12 * * 1,4", "11 14 * * 1,4", "11 16 * * 1,4", "11 18 * * 1,4", "11 20 * * 1,4"]'), github.event.schedule) && 'issue' || 'check') }}
       ADAM_EUROJACKPOT_AB: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.ab) || format('{0}', vars.ADAM_EUROJACKPOT_AB == 'true') }}
       ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
       ADAM_MODEL: ${{ vars.ADAM_MODEL }}
