@@ -1,0 +1,12 @@
+{
+  "id": "d86a2a2bb904b7e621ba2f15e31c0e67",
+  "markers": [],
+  "observed_at": "2026-12-15T08:46:47.964105+00:00",
+  "published_from": "2026-12-14T00:00:00.000000+00:00",
+  "published_through": "2026-12-14T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
+}
