@@ -1,0 +1,10 @@
+{
+  "commit": "66088b1b0774e41a71e2f17c6edd5217b9128d54",
+  "forecast_ids": [
+    "tm-2026-12-22-ergo"
+  ],
+  "id": "tm-pub-66088b1b0774-f3be6594",
+  "pushed_at": "2026-12-15T06:40:47.807265+00:00",
+  "schema_version": 1,
+  "workflow_run": "49481233951"
+}
