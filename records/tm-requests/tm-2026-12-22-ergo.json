@@ -1,0 +1,77 @@
+{
+  "attempt": "1",
+  "id": "tm-2026-12-22-ergo",
+  "input_sha256": "1c8b8b2400dee68e9515c861cf2b96f86004dd3bdc19db6e217dea4705f115ba",
+  "model": {
+    "model": "meta/muse-ember-1.1:free",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "958b9b31d1363e4af31c9e0e841d7ab5c190d7b82aa23b7ea63d72c84ea73e95",
+    "provider": "openrouter"
+  },
+  "request": {
+    "observations_counted": 3,
+    "questions": [
+      {
+        "frequency": 0.8,
+        "id": "attacked_in",
+        "recent_outcomes": [
+          1,
+          1,
+          1
+        ],
+        "text": "India a Top-3 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.8,
+        "id": "attacked_ca",
+        "recent_outcomes": [
+          1,
+          1,
+          1
+        ],
+        "text": "Kanada a Top-3 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.2,
+        "id": "attacked_au",
+        "recent_outcomes": [
+          0,
+          0,
+          0
+        ],
+        "text": "Ausztrália a Top-3 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.2,
+        "id": "attacked_il",
+        "recent_outcomes": [
+          0,
+          0,
+          0
+        ],
+        "text": "Izrael a Top-3 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.2,
+        "id": "botnets_over_scanners",
+        "recent_outcomes": [
+          0,
+          0,
+          0
+        ],
+        "text": "A botnets kategória meghaladja a scanners-t a napi támadásszámban"
+      }
+    ],
+    "rules": "A Radware threat map publikus, mintavételezett élő adat: a napi ablak rangsorai és kategória-számai folyamatosan változnak. A múltbeli gyakoriság valódi jel (a rangsorok részben tartósak), de a minta kicsi és zajos, ezért óvatosan térj el a megfigyelt gyakoriságtól.",
+    "target_date": "2026-12-22"
+  },
+  "request_sha256": "1c8b8b2400dee68e9515c861cf2b96f86004dd3bdc19db6e217dea4705f115ba",
+  "reserved_at": "2026-12-15T06:40:36.275309+00:00",
+  "schema_version": 1,
+  "target_date": "2026-12-22",
+  "variant": "ergo",
+  "workflow_run": "49481233951"
+}
