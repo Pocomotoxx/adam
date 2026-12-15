@@ -8,7 +8,7 @@ on:
       rounds:
         description: Rounds after the free 1000-round warm-up (two model calls each).
         type: number
-        default: 20
+        default: 40
 
 permissions:
   contents: read

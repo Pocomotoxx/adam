@@ -1,7 +1,7 @@
 """Rock-paper-scissors lab: does a model notice when an opponent's habit changes?
 
-The opponent is synthetic: it mostly answers its own previous move the same way (70%), and halfway
-through the match it switches to the other direction. Its moves depend only on its own previous move,
+The opponent is synthetic: it mostly answers its own previous move the same way (70%), and after
+five rounds of the match it switches to the other direction. Its moves depend only on its own previous move,
 so every predictor can be scored on exactly the same rounds:
 
   * markov  an algorithm that has counted all the rounds so far (slow to forget),
@@ -29,8 +29,9 @@ WARMUP = 1000
 SEEN = {"long": 100, "short": 20}
 WINDOW = 30
 HABIT = 0.7
-SEED = 19                        # the opponent follows its habit 7 times in 10 in both halves of 20 rounds
-ROUNDS = 20                     # two model calls a round, so 40 calls
+SWITCH_AFTER = 5                # rounds with the first habit; the rest of the match shows who notices
+SEED = 16                        # in 40 rounds the opponent follows its habit 4 of 5 times before and 25 of 35 after the switch
+ROUNDS = 40                     # two model calls a round, so 80 calls
 PAUSE_SECONDS = 4               # free endpoints limit requests per minute
 MAX_OUTPUT_TOKENS = 16000        # a reasoning model can use up the pipeline's 2000 before it answers
 DEFAULT_MODEL = "meta/muse-ember-1.1:free"
@@ -61,7 +62,7 @@ def brier(prediction, actual):
 
 def switch_index(rounds, warmup=WARMUP):
     """The first round played with the new habit."""
-    return warmup + rounds // 2
+    return warmup + min(SWITCH_AFTER, rounds // 2)
 
 
 def opponent_moves(count, seed, switch):
