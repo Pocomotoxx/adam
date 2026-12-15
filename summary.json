@@ -26,13 +26,13 @@
   }
  },
  "forward": {},
- "headlines": 96,
+ "headlines": 120,
  "last_week": "2026-11-30",
  "news_since": "2026-12-10",
  "news_window_days": 28,
  "topics": [
   {
-   "headlines": 0,
+   "headlines": 2,
    "phrase": "agent",
    "share": 0.34709193245778613,
    "share_4": 0.31988472622478387,
