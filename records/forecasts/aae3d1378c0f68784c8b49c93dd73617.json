@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-15-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A Decisions API-ról szóló bejegyzés ügyféltörténet, nem termékbejelentés; a következő 20 napban nem biztos, hogy új közlemény jelenik meg róla, különösen „launch” jelölővel.",
+  "critic": "A „Decisions API” megnevezett termék, és a „launch” jelölővel együtt értelmes, ellenőrizhető cím lehet az OpenAI-nál. Az d86a2a2bb904b7e621ba2f15e31c0e67 azonosítójú bejegyzés a tárgyhoz kapcsolódik; nem bizonyítja, hogy ilyen cím megjelenik, de az alacsony valószínűség önmagában nem ok az elutasításra.",
+  "deadlines": {
+    "10": "2026-12-25T08:48:10.760069+00:00",
+    "20": "2027-01-04T08:48:10.760069+00:00",
+    "3": "2026-12-18T08:48:10.760069+00:00",
+    "5": "2026-12-20T08:48:10.760069+00:00"
+  },
+  "event": {
+    "marker": "launch",
+    "source_id": "openai",
+    "subject": "Decisions API"
+  },
+  "evidence_ids": [
+    "d86a2a2bb904b7e621ba2f15e31c0e67"
+  ],
+  "id": "aae3d1378c0f68784c8b49c93dd73617",
+  "issued_at": "2026-12-15T08:48:10.760069+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.02,
+    "20": 0.04,
+    "3": 0.005,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-15T08:47:40.083496+00:00",
+  "rationale": "Alacsony valószínűségű előrejelzés: az OpenAI 2026. december 14-i, d86a2a2bb904b7e621ba2f15e31c0e67 azonosítójú bejegyzése címében szerepel a „Decisions API”, ami visszatérő terméktémává teheti, de nem jelez közelgő indulást. A becsült esemény az, hogy az OpenAI új címe szóhatáron tartalmazza a „Decisions API” tárgyat és a „launch” jelölőt is.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}

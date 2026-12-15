@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-15-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A Package firewall már támogatja a Python-csomagokat, de nincs bizonyíték arra, hogy a GitHub a következő 20 napban általánosan elérhetővé tenné a funkciót; ez lehet egy későbbi vagy egyáltalán be nem következő lépés.",
+  "critic": "A Package firewall már létező GitHub-funkció, így az általános elérhetőségéről szóló új cím egyértelmű és ellenőrizhető esemény; az 9046bde095f2e4973cf9669edc388d5f igazolja a termék relevanciáját. Nincs közvetlen ütemtervi bizonyíték, ezért a bekövetkezés bizonytalan, de ez önmagában nem indok az elutasításra.",
+  "deadlines": {
+    "10": "2026-12-25T08:48:10.760069+00:00",
+    "20": "2027-01-04T08:48:10.760069+00:00",
+    "3": "2026-12-18T08:48:10.760069+00:00",
+    "5": "2026-12-20T08:48:10.760069+00:00"
+  },
+  "event": {
+    "marker": "generally available",
+    "source_id": "github",
+    "subject": "Package firewall"
+  },
+  "evidence_ids": [
+    "9046bde095f2e4973cf9669edc388d5f",
+    "ffaefd5a97080b95608f73d672e2ce17"
+  ],
+  "id": "7f714a519f7c826c5e9bdf1afd340ccf",
+  "issued_at": "2026-12-15T08:48:10.760069+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.03,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-15T08:47:30.348268+00:00",
+  "rationale": "A 2026. december 14-i GitHub-bejegyzés szerint a Package firewall Python-csomagokat is ellenőriz. Elképzelhető, hogy a GitHub később általános elérhetőséget jelent be; a becslés rövid határidőre alacsony, mert erre nincs közvetlen ütemtervi jel. Az npm-bejelentés is mutatja, hogy a GitHub közzétesz termék- és állapotváltozásokról szóló híreket, de nem bizonyítja e funkció közelgő bejelentését.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

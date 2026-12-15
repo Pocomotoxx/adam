@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-15-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "Ellenérv: a címek útmutatókat és határidőket jeleznek, nem közelgő reformbejelentést; ezért a 20 napon belüli új, megfelelő cím bizonytalan.",
+  "critic": "Az e4fb701378fa3031cc366a2b03111b37 és b9683acac63fd5a77e959c6739e88548 a DfE-nél a School food standards témájú címeket igazolja, az e4fb701378fa3031cc366a2b03111b37 pedig új szabványok közelgő hatálybalépését jelzi. A „reform” velük együtt értelmes cím lehet; esemény még nem történt meg, és nincs bizonyíték arra, hogy a határidő utánra esne. A bizonytalanságot az alacsony valószínűség tükrözi.",
+  "deadlines": {
+    "10": "2026-12-25T08:48:10.760069+00:00",
+    "20": "2027-01-04T08:48:10.760069+00:00",
+    "3": "2026-12-18T08:48:10.760069+00:00",
+    "5": "2026-12-20T08:48:10.760069+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dfe",
+    "subject": "School food standards"
+  },
+  "evidence_ids": [
+    "e4fb701378fa3031cc366a2b03111b37",
+    "b9683acac63fd5a77e959c6739e88548"
+  ],
+  "id": "aa46fd5e3e0b4415deb8d0f33db5ed6a",
+  "issued_at": "2026-12-15T08:48:10.760069+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.01,
+    "20": 0.02,
+    "3": 0.005,
+    "5": 0.008
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-15T08:48:00.333452+00:00",
+  "rationale": "A dfe forrásban a School food standards visszatérő címügy, így elképzelhető, hogy új bejegyzés címében a reform jelölővel együtt jelenik meg, bár rövid távon ennek esélye alacsony. A 2026-12-14-i e4fb701378fa3031cc366a2b03111b37 és b9683acac63fd5a77e959c6739e88548 bejegyzések ezt a témát mutatják, de egyik sem tartalmazza a jelölőt; a javaslat tehát még nem teljesült.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

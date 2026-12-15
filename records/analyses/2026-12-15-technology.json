@@ -1,0 +1,28 @@
+{
+  "analyzed_at": "2026-12-15T08:47:13.038081+00:00",
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest két új GitHub-fejlemény látható: az npm 2027. február 28-ra tervezi a kétlépcsős azonosítást megkerülő tokenekkel történő közvetlen közzététel megszüntetését, a csomagellenőrzés pedig már Python-csomagokra is kiterjed. Ez tervezett szabályozási változás, illetve bővített védelem; a hatásukról még nincs adat. A többi cím alapján további változás nem állapítható meg.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "ffaefd5a97080b95608f73d672e2ce17",
+    "9046bde095f2e4973cf9669edc388d5f"
+  ],
+  "forecast_status": "7f714a519f7c826c5e9bdf1afd340ccf",
+  "id": "2026-12-15-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-15",
+  "topic": "technology",
+  "uncertainty": "A közlés nem igazolja, hogy az npm-módosítás már életbe lépett, és nem részletezi a Python-csomagok ellenőrzésének eredményességét. Kaggle-adatsor és Epoch AI-pillanatkép nincs, így ezekben nincs értékelhető változás. Kaggle-idősoroknál csak az első és az utolsó év ismert."
+}

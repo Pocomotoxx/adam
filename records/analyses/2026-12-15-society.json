@@ -1,0 +1,34 @@
+{
+  "analyzed_at": "2026-12-15T08:47:13.038081+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nincs bizonyítható, értelmezhető társadalmi változás. Az új közlések gyermekek védelméről, oktatási és képzési útmutatásokról, valamint iskolai étkeztetésről és árvízi felkészülésről szólnak; összehasonlítható eredményeket nem közölnek.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "40dd1c77cb12947388e3ad715af81c19",
+    "65883a4e1fdae27d20e7b21102fa240b",
+    "8773bc506543e7dad042ab5ac7ee303e",
+    "5a70030002c12803befad63e1ca14c38",
+    "0d883b57c39f2cee29e3982f769cde39",
+    "d1abfa2d7d08dc5f43205fd0ea23b2fb",
+    "e4fb701378fa3031cc366a2b03111b37",
+    "b9683acac63fd5a77e959c6739e88548"
+  ],
+  "forecast_status": "aa46fd5e3e0b4415deb8d0f33db5ed6a",
+  "id": "2026-12-15-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-15",
+  "topic": "society",
+  "uncertainty": "A megfigyelések tájékoztatók és útmutatások, ezért nem bizonyítják, hogy a kapcsolódó társadalmi eredmények vagy a korábbi trendek változtak-e. Kaggle-idősor és Epoch AI-pillanatkép nincs a bemenetben."
+}
