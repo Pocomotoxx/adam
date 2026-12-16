@@ -1,0 +1,26 @@
+{
+  "bytes": 443142,
+  "conflict_dates": [],
+  "download_sha256": "52666cd117ad1c7b5a3f5e9423d73759892d47ba9e8d359702d2d73d2a54e90a",
+  "downloaded_at": "2026-12-16T10:17:22.968441+00:00",
+  "duplicate_rows": 0,
+  "future_dates_ignored": 0,
+  "id": "ej-import-20261216t101722-52666cd1",
+  "invalid_rows": {},
+  "invalid_samples": [],
+  "meta": {
+    "content_type": "text/html",
+    "last_modified": "Tue, 15 Dec 2026 23:10:15 GMT"
+  },
+  "new_results": [
+    "ej-2026-12-15-bc8941df2685"
+  ],
+  "parser_version": 1,
+  "revisions": [],
+  "rows": 883,
+  "schema_version": 1,
+  "source_url": "https://bet.szerencsejatek.hu/cmsfiles/eurojackpot.html",
+  "status": "ok",
+  "undated_rows": 0,
+  "valid_dated_rows": 883
+}
