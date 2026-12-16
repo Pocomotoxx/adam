@@ -1,0 +1,14 @@
+{
+  "id": "6259cc04b962e5a4ea4bdf17df379af5",
+  "markers": [
+    "generally available"
+  ],
+  "observed_at": "2026-12-16T04:24:43.876201+00:00",
+  "published_from": "2026-12-15T21:10:27.000000+00:00",
+  "published_through": "2026-12-15T21:10:27.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available/"
+}

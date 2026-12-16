@@ -1,0 +1,14 @@
+{
+  "id": "70fa1780dd2d03434aa6655af9fe1764",
+  "markers": [
+    "generally available"
+  ],
+  "observed_at": "2026-12-16T04:24:43.876201+00:00",
+  "published_from": "2026-12-15T20:55:08.000000+00:00",
+  "published_through": "2026-12-15T20:55:08.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-15-github-enterprise-server-3-23-ga/"
+}
