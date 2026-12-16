@@ -1,0 +1,12 @@
+{
+  "id": "3a9101a815de21598db500761944a4d6",
+  "markers": [],
+  "observed_at": "2026-12-16T16:06:08.182179+00:00",
+  "published_from": "2026-12-16T11:50:25.000000+00:00",
+  "published_through": "2026-12-16T11:50:25.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/"
+}
