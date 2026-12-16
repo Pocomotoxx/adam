@@ -1,0 +1,51 @@
+{
+  "analysis_id": "2026-12-16-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A „Housing Benefit” című új közlemények valószínűleg útmutatók vagy frissítések lennének, nem reformbejelentések; a rendelkezésre álló adatokban nincs közelgő reformra utaló jel. Ezért a becslés alacsony.",
+  "critic": "A DWP rendszeresen tesz közzé Housing Benefithez kapcsolódó anyagokat (b3ee7d16bf2e75e65e2618e824765cd7), így egy későbbi, a témát és a „reform” jelölőt együtt tartalmazó cím megjelenése ellenőrizhető esemény. A bizonyíték nem jelez reformot, ezért az esély alacsony, de ez önmagában nem indok az elutasításra.",
+  "deadlines": {
+    "10": "2026-12-26T16:07:33.425129+00:00",
+    "20": "2027-01-05T16:07:33.425129+00:00",
+    "3": "2026-12-19T16:07:33.425129+00:00",
+    "5": "2026-12-21T16:07:33.425129+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dwp",
+    "subject": "Housing Benefit"
+  },
+  "evidence_ids": [
+    "b3ee7d16bf2e75e65e2618e824765cd7"
+  ],
+  "id": "73cf66b98ffbd0135c31524009f5b833",
+  "issued_at": "2026-12-16T16:07:33.425129+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.03,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-16T16:07:22.420349+00:00",
+  "rationale": "A dwp forrás 2026. december 16-i bejegyzése a Housing Benefit adjudikációs körleveleiről szól (b3ee7d16bf2e75e65e2618e824765cd7). Az éves témakör ismételt közlése elképzelhető, és egy későbbi címben a „reform” jelölő is előfordulhat, de erre nincs közvetlen előrejelző jel. A forrás egyéb friss bejegyzései sem támasztanak alá reformot.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

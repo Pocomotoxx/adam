@@ -1,0 +1,83 @@
+{
+  "analyzed_at": "2026-12-16T16:06:37.878443+00:00",
+  "claim_check": {
+    "checked": 10,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, 2026. december 15-i megfigyelésekhez képest új közlések jelentek meg valós idejű telefonos fordításról, AI-támogatott biztonsági vizsgálatról, kódellenőrzésről és vállalati AI-használatról; emellett emberi mérlegelés szerepéről szóló elemzés is megjelent. Az Epoch AI 2026. november 29-i pillanatképében, az összes modellt tartalmazó kategóriában 2024-ről 2025-re 37,02%-kal csökkent a megjelenések száma; a frontier kategóriában 41,67%-kal, a large_scale kategóriában 1,2%-kal csökkent, a notable kategóriában 12,12%-kal nőtt. Kaggle-statisztika nincs.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "deterministic_changes": {
+    "epoch_ai": {
+      "cohorts": [
+        {
+          "change_pct_from_2024_to_2025": -37.02,
+          "cohort": "all",
+          "days_since_last_release": 9,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 558.5,
+          "models": 3730,
+          "releases_in_2024": 940,
+          "releases_in_2025": 592,
+          "releases_in_2026_partial_year": 251
+        },
+        {
+          "change_pct_from_2024_to_2025": -41.67,
+          "cohort": "frontier",
+          "days_since_last_release": 87,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 8.5,
+          "models": 138,
+          "releases_in_2024": 12,
+          "releases_in_2025": 7,
+          "releases_in_2026_partial_year": 1
+        },
+        {
+          "change_pct_from_2024_to_2025": -1.2,
+          "cohort": "large_scale",
+          "days_since_last_release": 24,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 143.0,
+          "models": 538,
+          "releases_in_2024": 167,
+          "releases_in_2025": 165,
+          "releases_in_2026_partial_year": 41
+        },
+        {
+          "change_pct_from_2024_to_2025": 12.12,
+          "cohort": "notable",
+          "days_since_last_release": 19,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 105.0,
+          "models": 1102,
+          "releases_in_2024": 99,
+          "releases_in_2025": 111,
+          "releases_in_2026_partial_year": 103
+        }
+      ],
+      "snapshot_date": "2026-11-29"
+    },
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e",
+    "b234faa78b46b3f8e55faba0f1dd3d3d",
+    "f263035a006681e0c2800fa48d1d94d2",
+    "8f92ae6e1243975f2413d68ef072a59d",
+    "db8f05426e5409eac2953832fa7d627a",
+    "c184fe7571774bdf83d8b32ebd44d4d8"
+  ],
+  "forecast_status": "1e1d305fd71fb43495997edfab5df9b4",
+  "id": "2026-12-16-ai",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-16",
+  "topic": "ai",
+  "uncertainty": "A közlések nem igazolják önmagukban a bemutatott alkalmazások eredményességét vagy széles körű hatását. Az Epoch AI kategóriái átfedhetnek; a számításigény- és paraméterszám-adatok becslések, az adatbázis friss adatai késhetnek. A 2026-os Epoch AI-adat részleges év, ezért nem vethető össze csökkenésként a teljes 2025-ös évvel. Kaggle-idősor nincs; ilyen idősoroknál csak az első és az utolsó év ismert."
+}

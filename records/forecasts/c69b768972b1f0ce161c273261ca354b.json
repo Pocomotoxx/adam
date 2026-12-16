@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-16-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A következő 20 napban nem biztos, hogy újabb titokfelderítési bejegyzés jelenik meg, és egy esetleges cím nem feltétlenül tartalmazza a „generally available” jelölőt.",
+  "critic": "A GitHub rendszeresen közöl Secret scanninggel kapcsolatos bejegyzéseket, ezért egy új, a tárgyat és a „generally available” jelölőt együtt tartalmazó cím a határidőig érdemben lehetséges. Az 31826899ef4d3fbf0e6442fb5f49b07e releváns, bár a mostani címben a jelölő nem szerepel.",
+  "deadlines": {
+    "10": "2026-12-26T16:07:33.425129+00:00",
+    "20": "2027-01-05T16:07:33.425129+00:00",
+    "3": "2026-12-19T16:07:33.425129+00:00",
+    "5": "2026-12-21T16:07:33.425129+00:00"
+  },
+  "event": {
+    "marker": "generally available",
+    "source_id": "github",
+    "subject": "Secret scanning"
+  },
+  "evidence_ids": [
+    "31826899ef4d3fbf0e6442fb5f49b07e"
+  ],
+  "id": "c69b768972b1f0ce161c273261ca354b",
+  "issued_at": "2026-12-16T16:07:33.425129+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.04,
+    "20": 0.07,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-16T16:07:00.334930+00:00",
+  "rationale": "A „Secret scanning” tárgy az 31826899ef4d3fbf0e6442fb5f49b07e 2026-12-16-i, dátumozott GitHub-bejegyzésének címéből származik. A termék többféle felismerési képessége bővülhet, így elképzelhető, hogy 20 napon belül új bejegyzés jelenik meg e tárggyal és a „generally available” jelölővel. A jelölő mostani címben nem szerepel, ezért a javaslat nem már teljesült esemény.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

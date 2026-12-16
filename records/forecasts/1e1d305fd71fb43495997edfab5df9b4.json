@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-16-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A Skydive-ról szóló új bejegyzés nem következik szükségszerűen a bemutatásból, és a címben az „available” jelölő sem biztos, hogy szerepel; az OpenAI más témákra összpontosíthat.",
+  "critic": "A Skydive megnevezett termék, és az „available” jelölővel együtt értelmes cím lehet. Az 3f57b28a4acc7084398464dc65078c1e igazolja, hogy az OpenAI már bemutatta; egy későbbi elérhetőségi cím érdemben ellenőrizhető, bár bekövetkezése bizonytalan.",
+  "deadlines": {
+    "10": "2026-12-26T16:07:33.425129+00:00",
+    "20": "2027-01-05T16:07:33.425129+00:00",
+    "3": "2026-12-19T16:07:33.425129+00:00",
+    "5": "2026-12-21T16:07:33.425129+00:00"
+  },
+  "event": {
+    "marker": "available",
+    "source_id": "openai",
+    "subject": "Skydive"
+  },
+  "evidence_ids": [
+    "3f57b28a4acc7084398464dc65078c1e",
+    "c184fe7571774bdf83d8b32ebd44d4d8"
+  ],
+  "id": "1e1d305fd71fb43495997edfab5df9b4",
+  "issued_at": "2026-12-16T16:07:33.425129+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.02,
+    "20": 0.04,
+    "3": 0.005,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-16T16:07:12.370047+00:00",
+  "rationale": "Az OpenAI 2026. december 14-i dátumozott bejegyzése bemutatta a Skydive-ot (3f57b28a4acc7084398464dc65078c1e), ezért elképzelhető, hogy rövid időn belül új, elérhetőséget jelző közlés követi. Az esemény feltétele, hogy új bejegyzés címében szóhatáron egyezően szerepeljen a „Skydive” és az „available”; a jelenlegi cím még nem tartalmazza a jelölőt. A becslés alacsony, mert nincs bizonyíték közelgő közzétételre.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}
