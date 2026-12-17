@@ -1,0 +1,14 @@
+{
+  "id": "202666fcbef457eecfcaf980de8c67fd",
+  "markers": [
+    "generally available"
+  ],
+  "observed_at": "2026-12-17T03:20:02.049258+00:00",
+  "published_from": "2026-12-17T01:09:56.000000+00:00",
+  "published_through": "2026-12-17T01:09:56.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+}
