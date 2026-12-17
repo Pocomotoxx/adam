@@ -1,0 +1,14 @@
+{
+  "id": "60a104419d779dc2dd0cc3423da9873f",
+  "markers": [
+    "monetary policy decisions"
+  ],
+  "observed_at": "2026-12-17T16:42:21.554765+00:00",
+  "published_from": "2026-12-17T13:15:00.000000+00:00",
+  "published_through": "2026-12-17T13:15:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "ecb",
+  "topic": "economy",
+  "updated_at": null,
+  "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+}
