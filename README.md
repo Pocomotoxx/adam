@@ -7,7 +7,7 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 - Esedékes (kiadott és lejárt) nap: 0, lezárt élő értékelés (nap és változat párok): 0
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
-- Hibás modellválasz: 0, hiányzó modellválasz: 0
+- Hibás modellválasz: 1, hiányzó modellválasz: 0
 - Eredményrevízió: 0
 
 ## Eredmények (csak élő, időben közzétett becslések)
@@ -27,4 +27,4 @@ Még nincs közös, élő A–B húzás.
 - Utolsó letöltés: 2026-12-17T12:52:58.672230+00:00 (ok), sorok: 883, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-17T12:52:58.672230+00:00
+Készült: 2026-12-17T12:53:04.466300+00:00
