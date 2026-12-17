@@ -1,0 +1,31 @@
+{
+  "attacked": [
+    "US",
+    "IN",
+    "JP",
+    "AU",
+    "CA"
+  ],
+  "counts": {
+    "anonymizers": 1,
+    "botnets": 24,
+    "dDosAttackers": 1,
+    "intruders": 1,
+    "ioTBotnets": 1,
+    "scanners": 57,
+    "webAttackers": 17
+  },
+  "date": "2026-12-17",
+  "first_seen_at": "2026-12-17T00:58:31.651241+00:00",
+  "id": "tm-obs-2026-12-17-9a341a6b0b0e",
+  "outcomes": {
+    "attacked_au": false,
+    "attacked_ca": false,
+    "attacked_il": false,
+    "attacked_in": true,
+    "botnets_over_scanners": false
+  },
+  "parser_version": 1,
+  "schema_version": 1,
+  "supersedes": null
+}
