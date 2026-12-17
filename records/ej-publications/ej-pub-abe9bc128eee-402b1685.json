@@ -1,0 +1,11 @@
+{
+  "commit": "abe9bc128eee8124309c67f233943b734aa9737d",
+  "forecast_ids": [
+    "ej-2026-12-18-a",
+    "ej-2026-12-18-b"
+  ],
+  "id": "ej-pub-abe9bc128eee-402b1685",
+  "pushed_at": "2026-12-17T12:53:20.238929+00:00",
+  "schema_version": 1,
+  "workflow_run": "50057313254"
+}
