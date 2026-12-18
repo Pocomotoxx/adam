@@ -1,0 +1,82 @@
+{
+  "analyzed_at": "2026-12-18T06:46:00.766473+00:00",
+  "claim_check": {
+    "checked": 10,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A 2026. december 17-i megfigyelések új vállalati felhasználásokat és választási tájékoztatási tevékenységet említenek: telefonos fordítást, matchamárka-működés támogatását, biztonsági felülvizsgálatot, valamint választási rendszerek védelmét. Az Epoch AI 2026. november 29-i pillanatképében 2024-ről 2025-re az összes modellt tartalmazó kategóriában 37,02%-kal, a frontier kategóriában 41,67%-kal és a large_scale kategóriában 1,2%-kal kevesebb megjelenést rögzítettek; a notable kategóriában 12,12%-kal többet. Kaggle-statisztika nincs.",
+  "dataset_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "deterministic_changes": {
+    "epoch_ai": {
+      "cohorts": [
+        {
+          "change_pct_from_2024_to_2025": -37.02,
+          "cohort": "all",
+          "days_since_last_release": 9,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 558.5,
+          "models": 3730,
+          "releases_in_2024": 940,
+          "releases_in_2025": 592,
+          "releases_in_2026_partial_year": 251
+        },
+        {
+          "change_pct_from_2024_to_2025": -41.67,
+          "cohort": "frontier",
+          "days_since_last_release": 87,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 8.5,
+          "models": 138,
+          "releases_in_2024": 12,
+          "releases_in_2025": 7,
+          "releases_in_2026_partial_year": 1
+        },
+        {
+          "change_pct_from_2024_to_2025": -1.2,
+          "cohort": "large_scale",
+          "days_since_last_release": 24,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 143.0,
+          "models": 538,
+          "releases_in_2024": 167,
+          "releases_in_2025": 165,
+          "releases_in_2026_partial_year": 41
+        },
+        {
+          "change_pct_from_2024_to_2025": 12.12,
+          "cohort": "notable",
+          "days_since_last_release": 19,
+          "last_complete_year": 2025,
+          "median_releases_2022_to_2025": 105.0,
+          "models": 1102,
+          "releases_in_2024": 99,
+          "releases_in_2025": 111,
+          "releases_in_2026_partial_year": 103
+        }
+      ],
+      "snapshot_date": "2026-11-29"
+    },
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "5e442dfd1524bc3f379bae1acf71595e",
+    "6d84396a5e5cf0a64cd33d6dfa090e93",
+    "ca95533d281852e88fd9cf5b5cad87a3",
+    "b234faa78b46b3f8e55faba0f1dd3d3d",
+    "4c4b6ce757343d38c92331c9fda54918"
+  ],
+  "forecast_status": "73b5fe828fe36ba47954756ee945b0d0",
+  "id": "2026-12-18-ai",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-18",
+  "topic": "ai",
+  "uncertainty": "A vállalati és választási közlések nem bizonyítják önmagukban a megoldások hatásosságát vagy széles körű eredményét. Az Epoch AI kategóriái átfedhetnek, a számításigény- és paraméterszám-adatok becslések, a friss adatok késhetnek; 2026 részleges év, ezért nem vethető össze teljes 2025-tel. Kaggle-idősor nincs; ezeknél az idősoroknál csak az első és az utolsó év ismert."
+}

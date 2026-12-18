@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-18T06:46:00.766473+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 424,
+      "prompt_tokens": 820,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 3256,
+      "cached_tokens": 0,
+      "completion_tokens": 351,
+      "prompt_tokens": 3259,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3981,
+      "cached_tokens": 0,
+      "completion_tokens": 540,
+      "prompt_tokens": 3984,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1776,
+      "cached_tokens": 0,
+      "completion_tokens": 241,
+      "prompt_tokens": 1779,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 3904,
+      "cached_tokens": 0,
+      "completion_tokens": 342,
+      "prompt_tokens": 3907,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 4620,
+      "cached_tokens": 0,
+      "completion_tokens": 433,
+      "prompt_tokens": 4623,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 364,
+      "prompt_tokens": 989,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 1595,
+      "cached_tokens": 0,
+      "completion_tokens": 264,
+      "prompt_tokens": 1598,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 2188,
+      "cached_tokens": 0,
+      "completion_tokens": 684,
+      "prompt_tokens": 2191,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1198,
+      "cached_tokens": 0,
+      "completion_tokens": 317,
+      "prompt_tokens": 1201,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 2813,
+      "cached_tokens": 0,
+      "completion_tokens": 209,
+      "prompt_tokens": 2816,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3492,
+      "cached_tokens": 0,
+      "completion_tokens": 590,
+      "prompt_tokens": 3495,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1137,
+      "cached_tokens": 0,
+      "completion_tokens": 392,
+      "prompt_tokens": 1140,
+      "role": "critic"
+    }
+  ],
+  "id": "7499109eace8dc2a1bb9eb053cd7dcbb",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "50242494441"
+}

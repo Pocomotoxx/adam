@@ -1,0 +1,55 @@
+{
+  "analysis_id": "2026-12-18-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A GitHub-közlemények gyakran egyedi funkciókról szólnak, és a megadott címekből nem látszik, hogy a GitHub Code Quality-hoz kapcsolódó közzététel a következő 20 napban várható. A kiválasztott kifejezés és a „released” jelölő együtt ezért csak alacsony valószínűségű előrejelzés.",
+  "critic": "A GitHub Code Quality megnevezett termék, és a „released” jelölővel együtt értelmes új cím lehet a GitHub forrásában. Az ce99c1621a96a875e7b7c9229455042b igazolja a forrás releváns, friss témáját, de nem bizonyítja, hogy a jelölt cím már megjelent; a jövőbeli közzététel bizonytalanságát a valószínűség tükrözi.",
+  "deadlines": {
+    "10": "2026-12-28T06:47:12.596384+00:00",
+    "20": "2027-01-07T06:47:12.596384+00:00",
+    "3": "2026-12-21T06:47:12.596384+00:00",
+    "5": "2026-12-23T06:47:12.596384+00:00"
+  },
+  "event": {
+    "marker": "released",
+    "source_id": "github",
+    "subject": "GitHub Code Quality"
+  },
+  "evidence_ids": [
+    "ce99c1621a96a875e7b7c9229455042b",
+    "494cf7cc68cf420c74c7addfc0e3b7ea",
+    "d6308cdd41201346a5892e8ae9575682",
+    "043ba086ca94bebe042d4bd8b9a6c8fd"
+  ],
+  "id": "ed6f34719be9dc8f3a2d45b445a2a678",
+  "issued_at": "2026-12-18T06:47:12.596384+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.06,
+    "20": 0.1,
+    "3": 0.02,
+    "5": 0.035
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-18T06:46:21.015281+00:00",
+  "rationale": "A GitHub 2026. december 17-i dátumozott bejegyzése új eszközről számol be a GitHub Code Quality megállapításainak lekérdezéséhez (ce99c1621a96a875e7b7c9229455042b). Ez visszatérő terméktéma lehet, amelyhez elképzelhető egy későbbi, „released” jelölőt tartalmazó cím. A friss bejegyzés azonban önmagában nem jelzi, hogy ilyen közlés hamarosan várható; ezért alacsonyak a valószínűségek.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

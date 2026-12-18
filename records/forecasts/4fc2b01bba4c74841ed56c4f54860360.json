@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-18-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A következő éves statisztikai közzététel valószínűleg nem esik a következő 20 napra, és a forrás nem jelez előre új bejegyzést. Ezért a becslés alacsony.",
+  "critic": "A dfe forrásban értelmes cím lehet a „National Achievement Rate Tables” témát és az „announces” jelölőt együtt tartalmazó új bejegyzés; az b5d0d82693cc4aa4b8e30a8b940fcd3e igazolja, hogy a téma szerepel a forrásban. A közzététel jövőbeli és ellenőrizhető, bár időzítésére nincs közvetlen bizonyíték.",
+  "deadlines": {
+    "10": "2026-12-28T06:47:12.596384+00:00",
+    "20": "2027-01-07T06:47:12.596384+00:00",
+    "3": "2026-12-21T06:47:12.596384+00:00",
+    "5": "2026-12-23T06:47:12.596384+00:00"
+  },
+  "event": {
+    "marker": "announces",
+    "source_id": "dfe",
+    "subject": "National Achievement Rate Tables"
+  },
+  "evidence_ids": [
+    "b5d0d82693cc4aa4b8e30a8b940fcd3e",
+    "70bea03aa2f9a00c529838ae639f35aa"
+  ],
+  "id": "4fc2b01bba4c74841ed56c4f54860360",
+  "issued_at": "2026-12-18T06:47:12.596384+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.01,
+    "20": 0.02,
+    "3": 0.005,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-18T06:46:57.444062+00:00",
+  "rationale": "A dfe forrásban a „National Achievement Rate Tables” rendszeresen visszatérő hivatalos statisztikai témának tűnik; a 2026. december 17-én frissített b5d0d82693cc4aa4b8e30a8b940fcd3e bejegyzés ezt a címet viseli. Egy új, „announces” jelölőt is tartalmazó cím elképzelhető, de a közzététel időzítésére nincs közvetlen bizonyíték.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

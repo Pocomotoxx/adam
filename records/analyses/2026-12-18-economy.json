@@ -1,0 +1,27 @@
+{
+  "analyzed_at": "2026-12-18T06:46:00.766473+00:00",
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott értékelésekhez képest két új, 2026. december 17-i ECB-megfigyelés jelent meg: egy monetáris politikai nyilatkozat kérdés-válasz résszel, valamint monetáris politikai döntések. A címek alapján a témák azonosíthatók, de a döntések iránya vagy tartalma nem állapítható meg. Nincs értelmezhető Kaggle- vagy Epoch AI-változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde"
+  ],
+  "evidence_ids": [
+    "93419b64898271269cb6f5c925f160af",
+    "60a104419d779dc2dd0cc3423da9873f"
+  ],
+  "forecast_status": "critic_rejected",
+  "id": "2026-12-18-economy",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-18",
+  "topic": "economy",
+  "uncertainty": "A megfigyelésekhez nem tartozik értékelhető tartalmi kivonat, ezért a gazdasági hatásuk és az esetleges változás mértéke nem bizonyítható."
+}

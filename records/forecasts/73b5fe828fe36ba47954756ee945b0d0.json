@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-18-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A Daybreak említése egy korai tesztelésről szól, nem közelgő kiadásról; ezért a 20 napon belüli, megfelelő című új bejegyzés esélye alacsony.",
+  "critic": "A Daybreak megnevezett termék, és új, „release” jelölőt tartalmazó cím az OpenAI-nál értelmezhető esemény lenne. Az 4c4b6ce757343d38c92331c9fda54918 a termék korai tesztelését igazolja, de nem támaszt alá közeli kiadást, ezért az esély alacsony; az esemény ettől még jövőbeli és ellenőrizhető.",
+  "deadlines": {
+    "10": "2026-12-28T06:47:12.596384+00:00",
+    "20": "2027-01-07T06:47:12.596384+00:00",
+    "3": "2026-12-21T06:47:12.596384+00:00",
+    "5": "2026-12-23T06:47:12.596384+00:00"
+  },
+  "event": {
+    "marker": "release",
+    "source_id": "openai",
+    "subject": "Daybreak"
+  },
+  "evidence_ids": [
+    "4c4b6ce757343d38c92331c9fda54918"
+  ],
+  "id": "73b5fe828fe36ba47954756ee945b0d0",
+  "issued_at": "2026-12-18T06:47:12.596384+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.04,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-18T06:46:32.820058+00:00",
+  "rationale": "Az OpenAI 2026. december 16-i dátumozott bejegyzése a Daybreak biztonsági felülvizsgálati tesztelését említi (4c4b6ce757343d38c92331c9fda54918). A téma visszatérése elképzelhető, de nincs bizonyíték közeli közzétételre; ezért a valószínűségek alacsonyak.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}

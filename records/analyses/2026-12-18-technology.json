@@ -1,0 +1,30 @@
+{
+  "analyzed_at": "2026-12-18T06:46:00.766473+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új GitHub-fejlemény, hogy a Copilot használati jelentései felhasználónként az alkalmazás verzióját is jelzik, a VS Code agent-tevékenységének korábbi kettős számlálását pedig javították. Ez mérési korrekció, nem a tényleges használat változása. Új eszköz teszi lekérdezhetővé a kódminőségi megállapításokat, és a pull requestek áttekintő oldalán egyszerűbbé vált az ellenőrzések újrafuttatása és a véleményezések kezelése. A többi cím alapján további változás nem bizonyítható. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs értékelhető változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "494cf7cc68cf420c74c7addfc0e3b7ea",
+    "d6308cdd41201346a5892e8ae9575682",
+    "ce99c1621a96a875e7b7c9229455042b",
+    "043ba086ca94bebe042d4bd8b9a6c8fd"
+  ],
+  "forecast_status": "ed6f34719be9dc8f3a2d45b445a2a678",
+  "id": "2026-12-18-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-18",
+  "topic": "technology",
+  "uncertainty": "A GitHub-közlések a funkciók és a számlálás módosulását támasztják alá, de nem mutatják meg a használat mértékét vagy a funkciók hatását. A többi megfigyelés címe önmagában nem elég a technológiai változás megállapításához. Kaggle-idősorok nem szerepelnek; ezeknél csak az első és az utolsó év lenne ismert. Epoch AI-adat hiányában kategória és időszak szerinti összevetés sem végezhető."
+}
