@@ -1,0 +1,11 @@
+{
+  "id": "5976b4648d1d7ad5fd94bb7cbb87ab0d",
+  "observed_precipitation": 0.2,
+  "observed_tmax": 4.8,
+  "outcome": 0,
+  "question_id": "5976b4648d1d7ad5fd94bb7cbb87ab0d",
+  "resolved_at": "2026-12-18T15:04:52.855668+00:00",
+  "schema_version": 1,
+  "source": "Open-Meteo archive, ERA5",
+  "source_sha256": "112a857542cfd1290df1dd6440f8f69344dc1777cbd6e6e7c8ef9e4c7de12646"
+}
