@@ -1,0 +1,12 @@
+{
+  "id": "170cd65663919ac5a7a66d5a10ee989c",
+  "markers": [],
+  "observed_at": "2026-12-18T22:53:09.866027+00:00",
+  "published_from": "2026-12-18T00:00:00.000000+00:00",
+  "published_through": "2026-12-18T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/faster-inference-with-etched"
+}
