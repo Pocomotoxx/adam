@@ -1,0 +1,12 @@
+{
+  "id": "494cf7cc68cf420c74c7addfc0e3b7ea",
+  "markers": [],
+  "observed_at": "2026-12-18T06:45:20.892048+00:00",
+  "published_from": "2026-12-18T00:58:37.000000+00:00",
+  "published_through": "2026-12-18T00:58:37.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
+}

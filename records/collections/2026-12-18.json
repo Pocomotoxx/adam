@@ -1,0 +1,103 @@
+{
+  "collected_at": "2026-12-18T06:45:20.892048+00:00",
+  "coverage": {
+    "arstechnica": {
+      "from": "2026-12-15T19:44:38.000000+00:00",
+      "items": 20,
+      "ok": true,
+      "through": "2026-12-17T21:45:45.000000+00:00"
+    },
+    "dfe": {
+      "from": null,
+      "items": 20,
+      "ok": true,
+      "through": null
+    },
+    "dwp": {
+      "from": null,
+      "items": 20,
+      "ok": true,
+      "through": null
+    },
+    "ecb": {
+      "from": "2026-12-01T08:00:00.000000+00:00",
+      "items": 15,
+      "ok": true,
+      "through": "2026-12-17T14:00:00.000000+00:00"
+    },
+    "fed": {
+      "from": "2026-07-09T19:00:00.000000+00:00",
+      "items": 15,
+      "ok": true,
+      "through": "2026-12-09T19:00:00.000000+00:00"
+    },
+    "gds": {
+      "from": null,
+      "items": 20,
+      "ok": true,
+      "through": null
+    },
+    "github": {
+      "from": "2026-12-16T21:24:56.000000+00:00",
+      "items": 10,
+      "ok": true,
+      "through": "2026-12-18T00:58:37.000000+00:00"
+    },
+    "ieee-spectrum": {
+      "from": "2022-02-07T16:12:05.000000+00:00",
+      "items": 28,
+      "ok": true,
+      "through": "2026-12-16T19:00:01.000000+00:00"
+    },
+    "openai": {
+      "from": "2026-11-10T07:00:00.000000+00:00",
+      "items": 100,
+      "ok": true,
+      "through": "2026-12-17T17:00:00.000000+00:00"
+    }
+  },
+  "id": "2026-12-18",
+  "observation_ids": [
+    "494cf7cc68cf420c74c7addfc0e3b7ea",
+    "d6308cdd41201346a5892e8ae9575682"
+  ],
+  "schema_version": 1,
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 28,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  }
+}
