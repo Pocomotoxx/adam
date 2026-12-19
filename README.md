@@ -64,9 +64,9 @@
 | --- | --- | --- | --- | --- |
 | mesterséges intelligencia | 3 nap | 1 / 1 | 0.0 | 0.25 |
 | társadalmi rendszerek | 3 nap | 0 / 3 | – | – |
-| társadalmi rendszerek | 5 nap | 0 / 1 | – | – |
+| társadalmi rendszerek | 5 nap | 0 / 2 | – | – |
 | technológia | 3 nap | 0 / 4 | – | – |
-| technológia | 5 nap | 0 / 2 | – | – |
+| technológia | 5 nap | 0 / 3 | – | – |
 | technológia | 10 nap | 0 / 1 | – | – |
 
 A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontozott esetek bontása:
