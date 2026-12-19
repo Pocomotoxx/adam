@@ -2,8 +2,8 @@ name: ADAM Threat-map Lab
 
 # A genuine forecasting lab on the Radware Live Threat Map (unlike the Keno/EuroJackpot negative
 # controls). Observing the source and scoring need no API and run daily; the weekly issue publishes
-# a frequency-baseline reference, and the model variant (Amazon Ergo on OpenRouter, wired only in
-# this lab) runs only when ADAM_THREATMAP_MODEL is true. State lives on its own `threatmap-lab`
+# a frequency-baseline reference, and the model variant (the same main model as the Keno and
+# EuroJackpot labs, the repository's ADAM_PROVIDER) runs only when ADAM_THREATMAP_MODEL is true. State lives on its own `threatmap-lab`
 # branch. Scheduled runs are off until the repository variable ADAM_THREATMAP_LAB is true; a manual
 # run always works.
 on:
@@ -25,7 +25,7 @@ on:
         default: observe
         required: true
       model:
-        description: Also call the Ergo model variant (needs OPENROUTER_API_KEY).
+        description: Also call the model variant (uses the repository's main provider and its API key).
         type: boolean
         default: false
 
@@ -46,7 +46,9 @@ jobs:
     env:
       MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (contains(fromJSON('["17 9 * * 1", "17 13 * * 1", "17 18 * * 1"]'), github.event.schedule) && 'issue' || 'observe') }}
       ADAM_THREATMAP_MODEL: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.model) || format('{0}', vars.ADAM_THREATMAP_MODEL == 'true') }}
-      ADAM_THREATMAP_MODEL_ID: ${{ vars.ADAM_THREATMAP_MODEL_ID }}
+      ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
+      ADAM_MODEL: ${{ vars.ADAM_MODEL }}
+      ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -60,7 +62,11 @@ jobs:
         if: env.MODE == 'probe'
         run: python -m adam.threatmap probe
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ vars.ADAM_PROVIDER == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          ADAM_API_KEY: ${{ vars.ADAM_PROVIDER == 'custom' && secrets.ADAM_API_KEY || '' }}
 
       - name: Check out the threatmap-lab branch (or start it)
         if: env.MODE != 'probe'
@@ -90,11 +96,15 @@ jobs:
         env:
           TM_TOKEN: ${{ github.token }}
 
-      - name: Call the Ergo model variant once
+      - name: Call the model variant once
         if: env.MODE == 'issue' && env.ADAM_THREATMAP_MODEL == 'true'
         run: python -m adam.threatmap run --state "$RUNNER_TEMP/threatmap" --mode issue --phase call --model
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ (vars.ADAM_PROVIDER == '' || vars.ADAM_PROVIDER == 'groq') && secrets.GROQ_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ vars.ADAM_PROVIDER == 'openrouter' && secrets.OPENROUTER_API_KEY || '' }}
+          NVIDIA_API_KEY: ${{ vars.ADAM_PROVIDER == 'nvidia-nim' && secrets.NVIDIA_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ vars.ADAM_PROVIDER == 'openai' && secrets.OPENAI_API_KEY || '' }}
+          ADAM_API_KEY: ${{ vars.ADAM_PROVIDER == 'custom' && secrets.ADAM_API_KEY || '' }}
       - id: second
         name: Publish the model forecast
         if: env.MODE == 'issue' && env.ADAM_THREATMAP_MODEL == 'true'

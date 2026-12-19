@@ -32,7 +32,7 @@ def answer(values, reasoning="A gyakoriságból indulok ki."):
 
 
 class FakeClient:
-    provider, name, output_format = "openrouter", tm.MODEL, "json_schema"
+    provider, name, output_format = "openai", "test-model", "json_schema"
     settings = {"max_output_tokens": 2000}
 
     def __init__(self, answers=None, error=None, received=False):
@@ -170,16 +170,16 @@ class IssueTests(ThreatCase):
         self.load_history()
         client = FakeClient([answer({"attacked_jp_top5": 0.9})])
         self.issue(client=client, model=True)
-        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
-        self.assertEqual((forecast["status"], forecast["variant"]), ("valid", "ergo"))
+        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "model"))
+        self.assertEqual((forecast["status"], forecast["variant"]), ("valid", "model"))
         self.assertEqual(forecast["probabilities"]["attacked_jp_top5"], 0.9)
-        self.assertEqual(forecast["model"]["model"], tm.MODEL)
+        self.assertEqual(forecast["model"]["model"], "test-model")
 
     def test_an_out_of_range_answer_is_recorded_invalid(self):
         self.load_history()
         client = FakeClient([answer({"attacked_jp_top5": 4.0})], received=True)
         self.issue(client=client, model=True)
-        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
+        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "model"))
         self.assertEqual((forecast["status"], forecast["reason"]), ("invalid", "range"))
         self.assertIsNone(forecast["probabilities"])
 
@@ -187,7 +187,7 @@ class IssueTests(ThreatCase):
         self.load_history()
         client = FakeClient(error=RuntimeError("boom"), received=False)
         self.issue(client=client, model=True)
-        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
+        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "model"))
         self.assertEqual(forecast["status"], "missing")
 
     def test_a_request_from_another_run_is_not_called_but_closed(self):
@@ -195,7 +195,7 @@ class IssueTests(ThreatCase):
         self.issue(client=FakeClient(), model=True, phase="reserve")
         client = FakeClient([answer({})])
         tm.call_models(self.ledger, NOW, lambda: client, "run2", "1")
-        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
+        forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "model"))
         self.assertEqual((forecast["status"], client.calls), ("missing", 0))
 
     def test_an_already_observed_target_is_skipped(self):
@@ -214,7 +214,7 @@ class EvaluateTests(ThreatCase):
         self.assertEqual(tm.evaluate(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC)), 2)
         evaluations = {item["variant"]: item for item in self.ledger.records("tm-evaluations")}
         self.assertTrue(all(item["live"] for item in evaluations.values()))
-        self.assertAlmostEqual(evaluations["ergo"]["briers"]["attacked_jp_top5"], (0.9 - 1) ** 2)
+        self.assertAlmostEqual(evaluations["model"]["briers"]["attacked_jp_top5"], (0.9 - 1) ** 2)
 
     def test_a_forecast_of_a_retired_question_set_is_not_scored(self):
         self.load_history()
@@ -265,7 +265,7 @@ class ReportTests(ThreatCase):
         text = tm.report(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC))
         self.assertIn("scanners_ge_58", text)
         self.assertIn("reference", text)
-        self.assertIn("Ergo mínusz referencia", text)
+        self.assertIn("Modell mínusz referencia", text)
 
 
 class CommandLineTests(ThreatCase):
@@ -297,7 +297,7 @@ class ProbeTests(ThreatCase):
         with patch.object(tm, "take_snapshot", return_value=LEAD):
             result = tm.probe(lambda: FakeClient([answer({})]), NOW)
         self.assertTrue(result["valid"])
-        self.assertEqual(result["model"], tm.MODEL)
+        self.assertEqual(result["model"], "test-model")
 
     def test_an_invalid_probe_answer_is_flagged(self):
         with patch.object(tm, "take_snapshot", return_value=LEAD):

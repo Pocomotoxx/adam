@@ -4,7 +4,7 @@ Unlike the Keno and EuroJackpot negative controls, this is a genuine forecasting
 public threat-map rankings carry real structure (persistence) AND real volatility, so there is a
 frequency baseline for a model to beat. The lab asks a handful of binary, resolvable questions about
 the day-interval state a week ahead, scores them with Brier against the frequency baseline, and lets
-a model (Amazon Ergo, via OpenRouter, wired only here) try to beat that baseline.
+the main model try to beat that baseline.
 
   * the reference forecasts each question's recent frequency (Laplace-smoothed),
   * the model variant receives the same frozen history and forecasts its own probabilities,
@@ -49,13 +49,7 @@ HORIZON_DAYS = 7
 WINDOW = 20                 # how many recent observations the baseline and the model history use
 PENDING_ALERT_DAYS = 9      # a weekly target that is this overdue and still unresolved is flagged
 OBSERVE_FLOOR_DAYS = 60     # ignore observations older than this when scoring
-# The lab's model variant runs on OpenRouter, forced here regardless of the global ADAM_PROVIDER.
-# The default is a free model, because the OpenRouter account is unfunded (a paid model such as
-# amazon/ergo-1.0 returns HTTP 402). Set ADAM_THREATMAP_MODEL_ID to switch models (for example to
-# amazon/ergo-1.0 once the account has credit) without a code change.
-DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
-MODEL = os.environ.get("ADAM_THREATMAP_MODEL_ID") or DEFAULT_MODEL
-VARIANTS = ("reference", "ergo")
+VARIANTS = ("reference", "model")
 KINDS = {"tm-observations", "tm-forecasts", "tm-requests", "tm-publications", "tm-evaluations"}
 BRANCH = "threatmap-lab"
 
@@ -414,8 +408,8 @@ def issue(ledger, now, run_id=None, model=False, phase="all", client_factory=Non
             except Exception as error:
                 identity = {"provider": None, "model": None, "output_format": None, "prompt_sha256": None,
                             "parameters": {}, "error": type(error).__name__}
-            if reserve(ledger, now, target, "ergo", snapshot, run_id, attempt, identity):
-                summary["created"].append("reserved:ergo")
+            if reserve(ledger, now, target, "model", snapshot, run_id, attempt, identity):
+                summary["created"].append("reserved:model")
     if phase in {"call", "all"} and model and client_factory is not None:
         outcomes = call_models(ledger, now, client_factory, run_id, attempt)
         summary["created"] += [f"called:{key}" for key in outcomes]
@@ -517,14 +511,14 @@ def report(ledger, now):
     by_date = {}
     for item in live:
         by_date.setdefault(item["date"], {})[item["variant"]] = item
-    paired = [(row["reference"], row["ergo"]) for row in by_date.values()
-              if "reference" in row and "ergo" in row and row["reference"]["brier"] is not None
-              and row["ergo"]["brier"] is not None]
+    paired = [(row["reference"], row["model"]) for row in by_date.values()
+              if "reference" in row and "model" in row and row["reference"]["brier"] is not None
+              and row["model"]["brier"] is not None]
     lines += ["", "## Modell kontra referencia (párosított, élő napok)", ""]
     if paired:
-        difference = [ergo["brier"] - ref["brier"] for ref, ergo in paired]
+        difference = [other["brier"] - ref["brier"] for ref, other in paired]
         lines += [f"- Közös napok száma: {len(paired)}",
-                  f"- Ergo mínusz referencia átlagos Brier: {fmt(mean(difference), 6, True)} "
+                  f"- Modell mínusz referencia átlagos Brier: {fmt(mean(difference), 6, True)} "
                   "(negatív érték a modell javára szól)"]
         if len(paired) < 30:
             lines.append("- 30 közös nap alatt az eredmény csak működési próba, nem következtetés.")
@@ -566,12 +560,12 @@ def confirm(ledger, state, commit, now, run_id=None, verify=verify_remote, listi
 
 
 def client_factory_from_settings():
-    """Force Amazon Ergo on OpenRouter, regardless of the global ADAM_PROVIDER, so this lab never
-    touches the main pipeline's provider and stays within the model-spend budget."""
+    """The repository's main model, like the Keno and EuroJackpot labs, so the lab stays inside the same
+    spend budget (a handful of small calls a week)."""
     from .model import ModelClient
     settings = read_json(ROOT / "config" / "settings.json")
     prompts = read_json(ROOT / "config" / "prompts.json")
-    return (lambda: ModelClient({**settings, "max_calls": 2}, prompts, provider="openrouter", model=MODEL)), prompts
+    return (lambda: ModelClient({**settings, "max_calls": 2}, prompts)), prompts
 
 
 def probe(client_factory, now):
