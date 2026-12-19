@@ -1,0 +1,100 @@
+{
+  "attacked": [
+    "US",
+    "IN",
+    "CA",
+    "AU",
+    "JP"
+  ],
+  "counts": {
+    "anonymizers": 1,
+    "botnets": 25,
+    "dDosAttackers": 1,
+    "intruders": 1,
+    "ioTBotnets": 1,
+    "scanners": 55,
+    "webAttackers": 19
+  },
+  "date": "2026-12-19",
+  "extra": {
+    "attacked_hour": [
+      {
+        "name": "US",
+        "value": 8
+      },
+      {
+        "name": "CA",
+        "value": 5
+      },
+      {
+        "name": "IN",
+        "value": 4
+      },
+      {
+        "name": "AU",
+        "value": 4
+      },
+      {
+        "name": "JP",
+        "value": 3
+      }
+    ],
+    "attackers_day": [
+      {
+        "name": "US",
+        "value": 52
+      },
+      {
+        "name": "CA",
+        "value": 5
+      },
+      {
+        "name": "GB",
+        "value": 5
+      },
+      {
+        "name": "SG",
+        "value": 5
+      },
+      {
+        "name": "FR",
+        "value": 5
+      }
+    ],
+    "attackers_hour": [
+      {
+        "name": "US",
+        "value": 46
+      },
+      {
+        "name": "CA",
+        "value": 11
+      },
+      {
+        "name": "FR",
+        "value": 6
+      },
+      {
+        "name": "SG",
+        "value": 6
+      },
+      {
+        "name": "GB",
+        "value": 4
+      }
+    ]
+  },
+  "first_seen_at": "2026-12-19T13:23:50.278027+00:00",
+  "id": "tm-obs-2026-12-19-aa7787bcc10d",
+  "outcomes": {
+    "attacked_ca_top3": true,
+    "attacked_il_top5": false,
+    "attacked_jp_top5": true,
+    "botnets_ge_22": true,
+    "scanners_ge_58": false,
+    "web_ge_19": true
+  },
+  "parser_version": 2,
+  "schema_version": 1,
+  "supersedes": null
+}

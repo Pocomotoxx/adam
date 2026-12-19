@@ -4,17 +4,19 @@ Valódi előrejelzési próba zajos, de nem véletlen adaton: a Radware threat m
 
 ## Kérdések
 
-- `attacked_in`: India a Top-3 támadott ország között (napi ablak)
-- `attacked_ca`: Kanada a Top-3 támadott ország között (napi ablak)
-- `attacked_au`: Ausztrália a Top-3 támadott ország között (napi ablak)
-- `attacked_il`: Izrael a Top-3 támadott ország között (napi ablak)
-- `botnets_over_scanners`: A botnets kategória meghaladja a scanners-t a napi támadásszámban
+- `attacked_jp_top5`: Japán a Top-5 támadott ország között (napi ablak)
+- `attacked_il_top5`: Izrael a Top-5 támadott ország között (napi ablak)
+- `attacked_ca_top3`: Kanada a Top-3 támadott ország között (napi ablak)
+- `botnets_ge_22`: A botnets a napi támadások legalább 22%-a
+- `scanners_ge_58`: A scanners a napi támadások legalább 58%-a
+- `web_ge_19`: A webAttackers a napi támadások legalább 19%-a
 
 ## Működés
 
-- Tárolt megfigyelés: 6, esedékes cél: 0, lezárt élő értékelés: 0
+- Tárolt megfigyelés: 7, esedékes cél: 0, lezárt élő értékelés: 0
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Hibás modellválasz: 0, hiányzó: 1
+- Kérdéskészlet: 2. verzió; a korábbi verzió becslései nem kerülnek értékelésre (visszavont: 4)
 
 ## Eredmények (csak élő, időben közzétett becslések)
 
@@ -31,4 +33,4 @@ Még nincs közös, élő nap.
 - Forrás: https://livethreatmap.radware.com/api (napi ablak), tárolt saját megfigyelésekből lezárva.
 - Lejárt, még lezáratlan cél (nincs megfigyelés a célnapra): nincs
 
-Készült: 2026-12-18T14:03:15.614078+00:00
+Készült: 2026-12-19T13:23:50.278027+00:00
