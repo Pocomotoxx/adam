@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-19T08:08:13.106636+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 460,
+      "prompt_tokens": 820,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 1287,
+      "cached_tokens": 0,
+      "completion_tokens": 707,
+      "prompt_tokens": 1290,
+      "role": "reviewer"
+    },
+    {
+      "cache_write_tokens": 3306,
+      "cached_tokens": 0,
+      "completion_tokens": 307,
+      "prompt_tokens": 3309,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3985,
+      "cached_tokens": 0,
+      "completion_tokens": 526,
+      "prompt_tokens": 3988,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 4648,
+      "cached_tokens": 0,
+      "completion_tokens": 373,
+      "prompt_tokens": 4651,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 5395,
+      "cached_tokens": 0,
+      "completion_tokens": 625,
+      "prompt_tokens": 5398,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 2444,
+      "cached_tokens": 0,
+      "completion_tokens": 139,
+      "prompt_tokens": 2447,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 2666,
+      "cached_tokens": 0,
+      "completion_tokens": 298,
+      "prompt_tokens": 2669,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3380,
+      "cached_tokens": 0,
+      "completion_tokens": 609,
+      "prompt_tokens": 3383,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1560,
+      "cached_tokens": 0,
+      "completion_tokens": 294,
+      "prompt_tokens": 1563,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 2826,
+      "cached_tokens": 0,
+      "completion_tokens": 240,
+      "prompt_tokens": 2829,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3536,
+      "cached_tokens": 0,
+      "completion_tokens": 449,
+      "prompt_tokens": 3539,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1195,
+      "cached_tokens": 0,
+      "completion_tokens": 319,
+      "prompt_tokens": 1198,
+      "role": "critic"
+    }
+  ],
+  "id": "3e1026f53083b13e28d658412965d169",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "50463432130"
+}

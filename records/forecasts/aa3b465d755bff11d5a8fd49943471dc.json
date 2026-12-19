@@ -1,0 +1,56 @@
+{
+  "analysis_id": "2026-12-19-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.33333333,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 3,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A ChatGPT gyakori terméknév, de a következő 20 napban nem biztos, hogy új hivatalos bejegyzés jelenik meg, amelynek címe a „ChatGPT” mellett a „launch” jelölőt is tartalmazza. A közelmúlt címei inkább műszaki bemutatók és elemzések voltak.",
+  "critic": "A ChatGPT megnevezett termék, és új, ChatGPT-t és „launch” jelölőt egyaránt tartalmazó cím az OpenAI forrásánál értelmes, a határidőig ellenőrizhető esemény. A közelmúlt címei igazolják, hogy a ChatGPT rendszeresen szerepel a forrás címeiben (f86d1c0b94d7a47e2002d0b03ccc6c67, 9e6cff83285721d3337daeafda2a39ab), bár a közelgő indításra nincs közvetlen bizonyíték; ez a bizonytalanságot, nem az esemény egyértelműségét érinti.",
+  "deadlines": {
+    "10": "2026-12-29T08:09:17.547758+00:00",
+    "20": "2027-01-08T08:09:17.547758+00:00",
+    "3": "2026-12-22T08:09:17.547758+00:00",
+    "5": "2026-12-24T08:09:17.547758+00:00"
+  },
+  "event": {
+    "marker": "launch",
+    "source_id": "openai",
+    "subject": "ChatGPT"
+  },
+  "evidence_ids": [
+    "251d397ae940d9e65911289611eca29a",
+    "f86d1c0b94d7a47e2002d0b03ccc6c67",
+    "9e6cff83285721d3337daeafda2a39ab",
+    "170cd65663919ac5a7a66d5a10ee989c",
+    "5e442dfd1524bc3f379bae1acf71595e"
+  ],
+  "id": "aa3b465d755bff11d5a8fd49943471dc",
+  "issued_at": "2026-12-19T08:09:17.547758+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.08,
+    "20": 0.15,
+    "3": 0.02,
+    "5": 0.04
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-19T08:08:43.213421+00:00",
+  "rationale": "Az OpenAI-forrásban a ChatGPT visszatérő címbeli tárgy: például a 2026. december 18-i, ChatGPT-t említő bejegyzés az Intelligent UI fejlesztéséről szól (f86d1c0b94d7a47e2002d0b03ccc6c67), és ugyanezen a napon megjelent egy ChatGPT-t említő, valós idejű videóról szóló bejegyzés is (9e6cff83285721d3337daeafda2a39ab). Egy új ChatGPT-indítás közeli közzététele elképzelhető, de a bizonyíték nem jelzi, hogy tervben van. Az Epoch AI 2024 és 2025 közti számai történeti háttér, nem támasztják alá ezt a rövid távú eseményt (5e442dfd1524bc3f379bae1acf71595e).",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}

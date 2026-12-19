@@ -1,0 +1,29 @@
+{
+  "analyzed_at": "2026-12-19T08:08:13.106636+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új fejlemény, hogy a Gemini Helium általánosan elérhetővé vált a GitHub Copilotban, és egy másik közlés Copilot-modellek kivezetéséről számol be. Emellett GitHub Actions-munkafolyamatokhoz új hitelesítési lehetőség jelent meg nyilvános előzetesként. Ezek termék- és hozzáférési változásokat bizonyítanak, de nem azok használatát vagy hatását. A többi új cím önmagában nem igazol további változást. Kaggle-adat és Epoch AI-pillanatkép nincs, ezért ezekben nincs értékelhető változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "5cb20533701f3c95b40cf2a985d221a1",
+    "1356403431f5ca04c82aacc0c4f2b409",
+    "5e7998028d473954516056550cf49c1f"
+  ],
+  "forecast_status": "duplicate_open",
+  "id": "2026-12-19-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-19",
+  "topic": "technology",
+  "uncertainty": "A közlésekből nem derül ki, milyen mértékben használják az új funkciókat, illetve milyen következményei vannak a modellek kivezetésének. A többi megfigyelés címe önmagában nem elegendő a változás megállapításához. Kaggle-idősorok hiányoznak; ha szerepelnének, csak az első és az utolsó év lenne ismert. Epoch AI-adat hiányában kategória és időszak szerint sem végezhető összevetés."
+}
