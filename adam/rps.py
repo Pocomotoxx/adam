@@ -32,9 +32,8 @@ HABIT = 0.7
 SWITCH_AFTER = 5                # rounds with the first habit; the rest of the match shows who notices
 SEED = 16                        # in 40 rounds the opponent follows its habit 4 of 5 times before and 25 of 35 after the switch
 ROUNDS = 40                     # two model calls a round, so 80 calls
-PAUSE_SECONDS = 4               # free endpoints limit requests per minute
-MAX_OUTPUT_TOKENS = 16000        # a reasoning model can use up the pipeline's 2000 before it answers
-DEFAULT_MODEL = "meta/muse-ember-1.1:free"
+PAUSE_SECONDS = 0.5             # a short pause between calls; the main provider has no tight request limit
+MAX_OUTPUT_TOKENS = 4000         # room for a short answer even when the model reasons first
 VARIANTS = ("long", "short")
 BASELINES = ("markov", "window")
 
@@ -164,8 +163,8 @@ def main():
     settings = {**read_json(ROOT / "config" / "settings.json"), "max_calls": args.rounds + 2,
                 "max_output_tokens": MAX_OUTPUT_TOKENS}
     prompts = read_json(ROOT / "config" / "prompts.json")
-    model = os.environ.get("ADAM_RPS_MODEL_ID") or DEFAULT_MODEL
-    clients = {v: ModelClient(settings, prompts, provider="openrouter", model=model) for v in VARIANTS}
+    clients = {v: ModelClient(settings, prompts) for v in VARIANTS}   # the main provider, like the other labs
+    model = f"{clients[VARIANTS[0]].provider}/{clients[VARIANTS[0]].name}"
     rows, stopped = play(clients, args.rounds, pause=lambda: time.sleep(PAUSE_SECONDS))
     atomic_text(args.out, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
     text = f"Modell: {model}\n\n{table(rows, stopped)}"
