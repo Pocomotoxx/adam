@@ -9,6 +9,19 @@ on:
         description: Rounds after the free 1000-round warm-up (two model calls each).
         type: number
         default: 40
+      characters:
+        description: Character mode - the same model under different instructions, on several seeds (many calls).
+        type: boolean
+        default: false
+      seeds:
+        description: Seed set for character mode. Tune on main, confirm a winner on holdout.
+        type: choice
+        options: [main, holdout]
+        default: main
+      seed_count:
+        description: Use only the first N seeds of the set (0 = all eight).
+        type: number
+        default: 0
 
 permissions:
   contents: read
@@ -21,7 +34,7 @@ jobs:
   rps:
     if: github.repository == 'Pocomotoxx/adam' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -31,9 +44,17 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -r requirements.txt
       - name: Play the match
-        run: python -m adam.rps --rounds "$ROUNDS" --out "$RUNNER_TEMP/rps.jsonl"
+        run: |
+          if [ "$CHARACTERS" = "true" ]; then
+            python -m adam.rps --ab --rounds "$ROUNDS" --seeds "$SEEDS" --seed-count "$SEED_COUNT" --out "$RUNNER_TEMP/rps.jsonl"
+          else
+            python -m adam.rps --rounds "$ROUNDS" --out "$RUNNER_TEMP/rps.jsonl"
+          fi
         env:
           ROUNDS: ${{ inputs.rounds }}
+          CHARACTERS: ${{ inputs.characters }}
+          SEEDS: ${{ inputs.seeds }}
+          SEED_COUNT: ${{ inputs.seed_count }}
           ADAM_PROVIDER: ${{ vars.ADAM_PROVIDER || 'groq' }}
           ADAM_MODEL: ${{ vars.ADAM_MODEL }}
           ADAM_BASE_URL: ${{ vars.ADAM_BASE_URL }}
