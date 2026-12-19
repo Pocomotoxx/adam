@@ -68,6 +68,7 @@
 | technológia | 3 nap | 0 / 5 | – | – |
 | technológia | 5 nap | 0 / 3 | – | – |
 | technológia | 10 nap | 0 / 1 | – | – |
+| technológia | 20 nap | 0 / 1 | – | – |
 
 A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontozott esetek bontása:
 
