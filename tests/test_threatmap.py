@@ -19,9 +19,9 @@ def snap(attacked, counts):
     return {"attacked": list(attacked), "counts": dict(counts)}
 
 
-# A day on which India, Canada and Australia lead, botnets beat scanners.
-LEAD = snap(["US", "IN", "CA", "AU", "IL"], {"botnets": 40, "scanners": 10, "webAttackers": 5})
-# A day on which the challengers drop out of the top three and scanners dominate.
+# A day on which Japan, Canada and Israel are all in the top five and botnets and web attacks are large.
+LEAD = snap(["US", "JP", "CA", "AU", "IL"], {"botnets": 40, "scanners": 10, "webAttackers": 25})
+# A day on which the challengers drop out of the ranking and scanners dominate.
 QUIET = snap(["US", "DE", "FR", "IN", "CA"], {"botnets": 5, "scanners": 60, "webAttackers": 9})
 
 
@@ -84,17 +84,23 @@ class ThreatCase(unittest.TestCase):
 
 class ResolveTests(ThreatCase):
     def test_top3_membership_is_read_from_the_first_three_ranked_countries(self):
-        self.assertTrue(tm.resolve(tm.QUESTIONS[0], LEAD))      # IN is 2nd
-        self.assertFalse(tm.resolve(tm.QUESTIONS[0], QUIET))    # IN is 4th
-        self.assertFalse(tm.resolve(tm.QUESTIONS[3], LEAD))     # IL is 5th
+        self.assertTrue(tm.resolve(tm.QUESTIONS[2], LEAD))      # CA is 3rd
+        self.assertFalse(tm.resolve(tm.QUESTIONS[2], QUIET))    # CA is 5th
+        self.assertTrue(tm.resolve(tm.QUESTIONS[0], LEAD))      # JP is 2nd, top 5
+        self.assertTrue(tm.resolve(tm.QUESTIONS[1], LEAD))      # IL is 5th, still top 5
+        self.assertFalse(tm.resolve(tm.QUESTIONS[1], QUIET))    # IL is absent
 
-    def test_a_count_question_compares_the_two_named_categories(self):
-        self.assertTrue(tm.resolve(tm.QUESTIONS[4], LEAD))
-        self.assertFalse(tm.resolve(tm.QUESTIONS[4], QUIET))
+    def test_a_share_question_compares_one_category_with_its_threshold(self):
+        self.assertTrue(tm.resolve(tm.QUESTIONS[3], LEAD))      # botnets 40 >= 22
+        self.assertFalse(tm.resolve(tm.QUESTIONS[3], QUIET))    # botnets 5
+        self.assertTrue(tm.resolve(tm.QUESTIONS[4], QUIET))     # scanners 60 >= 58
+        self.assertFalse(tm.resolve(tm.QUESTIONS[4], LEAD))
+        self.assertTrue(tm.resolve(tm.QUESTIONS[5], LEAD))      # web 25 >= 19
 
     def test_a_question_is_unresolvable_when_the_snapshot_lacks_the_data(self):
         self.assertIsNone(tm.resolve(tm.QUESTIONS[0], snap(["US", "IN"], {})))
         self.assertIsNone(tm.resolve(tm.QUESTIONS[4], snap(["US", "IN", "CA"], {"botnets": 3})))
+        self.assertIsNone(tm.resolve(tm.QUESTIONS[2], snap(["US", "IN"], {})))
 
     def test_resolve_all_covers_every_question(self):
         self.assertEqual(set(tm.resolve_all(LEAD)), set(tm.QUESTION_IDS))
@@ -109,18 +115,18 @@ class ScoreTests(ThreatCase):
     def test_valid_probabilities_rejects_each_defect(self):
         good = {qid: 0.5 for qid in tm.QUESTION_IDS}
         self.assertIsNone(tm.valid_probabilities(good))
-        self.assertEqual(tm.valid_probabilities({"attacked_in": 0.5}), "keys")
-        self.assertEqual(tm.valid_probabilities({**good, "attacked_in": 1.5}), "range")
-        self.assertEqual(tm.valid_probabilities({**good, "attacked_in": True}), "type")
+        self.assertEqual(tm.valid_probabilities({"attacked_jp_top5": 0.5}), "keys")
+        self.assertEqual(tm.valid_probabilities({**good, "attacked_jp_top5": 1.5}), "range")
+        self.assertEqual(tm.valid_probabilities({**good, "attacked_jp_top5": True}), "type")
         self.assertEqual(tm.valid_probabilities([0.5]), "shape")
 
     def test_brier_is_per_question_and_skips_unresolved_outcomes(self):
         probabilities = {qid: 0.25 for qid in tm.QUESTION_IDS}
         outcomes = {qid: True for qid in tm.QUESTION_IDS}
-        outcomes["botnets_over_scanners"] = None
+        outcomes["scanners_ge_58"] = None
         result = tm.score(probabilities, outcomes)
-        self.assertEqual(result["resolved"], 4)
-        self.assertNotIn("botnets_over_scanners", result["briers"])
+        self.assertEqual(result["resolved"], len(tm.QUESTIONS) - 1)
+        self.assertNotIn("scanners_ge_58", result["briers"])
         self.assertAlmostEqual(result["brier"], (0.25 - 1) ** 2)
 
     def test_score_of_an_empty_resolution_is_none(self):
@@ -147,7 +153,7 @@ class ObservationTests(ThreatCase):
         days, history = tm.recent_history(observations, TARGET.isoformat())
         self.assertEqual(len(days), tm.WINDOW)
         self.assertNotIn(TARGET.isoformat(), days)
-        self.assertEqual(len(history["attacked_in"]), tm.WINDOW)
+        self.assertEqual(len(history["attacked_jp_top5"]), tm.WINDOW)
 
 
 class IssueTests(ThreatCase):
@@ -156,22 +162,22 @@ class IssueTests(ThreatCase):
         summary = self.issue()
         forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "reference"))
         self.assertEqual(forecast["variant"], "reference")
-        # Over the 20-day window ending before the target, IN is in the top three on the 14 lead days.
-        self.assertAlmostEqual(forecast["probabilities"]["attacked_in"], tm.laplace(14, 20))
+        # Over the 20-day window ending before the target, JP is in the top five on the 14 lead days.
+        self.assertAlmostEqual(forecast["probabilities"]["attacked_jp_top5"], tm.laplace(14, 20))
         self.assertIn(tm.forecast_key(TARGET, "reference"), summary["created"])
 
     def test_the_model_variant_is_reserved_then_recorded_valid(self):
         self.load_history()
-        client = FakeClient([answer({"attacked_in": 0.9})])
+        client = FakeClient([answer({"attacked_jp_top5": 0.9})])
         self.issue(client=client, model=True)
         forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
         self.assertEqual((forecast["status"], forecast["variant"]), ("valid", "ergo"))
-        self.assertEqual(forecast["probabilities"]["attacked_in"], 0.9)
+        self.assertEqual(forecast["probabilities"]["attacked_jp_top5"], 0.9)
         self.assertEqual(forecast["model"]["model"], tm.MODEL)
 
     def test_an_out_of_range_answer_is_recorded_invalid(self):
         self.load_history()
-        client = FakeClient([answer({"attacked_in": 4.0})], received=True)
+        client = FakeClient([answer({"attacked_jp_top5": 4.0})], received=True)
         self.issue(client=client, model=True)
         forecast = self.ledger.get("tm-forecasts", tm.forecast_key(TARGET, "ergo"))
         self.assertEqual((forecast["status"], forecast["reason"]), ("invalid", "range"))
@@ -202,13 +208,35 @@ class IssueTests(ThreatCase):
 class EvaluateTests(ThreatCase):
     def test_a_forecast_is_scored_against_its_target_day_observation(self):
         self.load_history()
-        self.issue(client=FakeClient([answer({"attacked_in": 0.9})]), model=True)
+        self.issue(client=FakeClient([answer({"attacked_jp_top5": 0.9})]), model=True)
         self.publish(NOW)
         self.store_obs(TARGET.isoformat(), LEAD)
         self.assertEqual(tm.evaluate(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC)), 2)
         evaluations = {item["variant"]: item for item in self.ledger.records("tm-evaluations")}
         self.assertTrue(all(item["live"] for item in evaluations.values()))
-        self.assertAlmostEqual(evaluations["ergo"]["briers"]["attacked_in"], (0.9 - 1) ** 2)
+        self.assertAlmostEqual(evaluations["ergo"]["briers"]["attacked_jp_top5"], (0.9 - 1) ** 2)
+
+    def test_a_forecast_of_a_retired_question_set_is_not_scored(self):
+        self.load_history()
+        self.issue()
+        self.publish(NOW)
+        key = tm.forecast_key(TARGET, "reference")
+        old = dict(self.ledger.get("tm-forecasts", key))
+        old.update({"id": "tm-old", "questions_version": 1, "target_date": TARGET.isoformat()})
+        self.ledger.put("tm-forecasts", "tm-old", old)
+        self.store_obs(TARGET.isoformat(), LEAD)
+        tm.evaluate(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC))
+        scored = {item["forecast_id"] for item in self.ledger.records("tm-evaluations")}
+        self.assertIn(self.ledger.get("tm-forecasts", key)["id"], scored)
+        self.assertNotIn("tm-old", scored)
+
+    def test_outcomes_are_recomputed_from_the_stored_reading(self):
+        stale = {"date": "2026-12-01", "attacked": LEAD["attacked"], "counts": LEAD["counts"],
+                 "outcomes": {"attacked_in": True}, "first_seen_at": tm.timestamp(NOW), "supersedes": None,
+                 "parser_version": tm.PARSER_VERSION}
+        self.ledger.put("tm-observations", "tm-obs-stale", stale)
+        observation = tm.active_observations(self.ledger)["2026-12-01"]
+        self.assertEqual(set(tm.resolve_all(observation)), set(tm.QUESTION_IDS))
 
     def test_a_forecast_published_after_the_deadline_is_not_live(self):
         self.load_history()
@@ -230,12 +258,12 @@ class EvaluateTests(ThreatCase):
 class ReportTests(ThreatCase):
     def test_the_report_lists_the_questions_and_the_live_results(self):
         self.load_history()
-        self.issue(client=FakeClient([answer({"attacked_in": 0.9})]), model=True)
+        self.issue(client=FakeClient([answer({"attacked_jp_top5": 0.9})]), model=True)
         self.publish(NOW)
         self.store_obs(TARGET.isoformat(), LEAD)
         tm.evaluate(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC))
         text = tm.report(self.ledger, datetime(2026, 12, 20, 13, 0, tzinfo=UTC))
-        self.assertIn("botnets_over_scanners", text)
+        self.assertIn("scanners_ge_58", text)
         self.assertIn("reference", text)
         self.assertIn("Ergo mínusz referencia", text)
 

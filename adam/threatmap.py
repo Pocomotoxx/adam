@@ -44,7 +44,7 @@ TIMEOUT = 30
 DEADLINE_SECONDS = 90
 ZONE = ZoneInfo("Europe/Budapest")
 PARSER_VERSION = 1
-QUESTIONS_VERSION = 1
+QUESTIONS_VERSION = 2
 HORIZON_DAYS = 7
 WINDOW = 20                 # how many recent observations the baseline and the model history use
 PENDING_ALERT_DAYS = 9      # a weekly target that is this overdue and still unresolved is flagged
@@ -59,18 +59,23 @@ VARIANTS = ("reference", "ergo")
 KINDS = {"tm-observations", "tm-forecasts", "tm-requests", "tm-publications", "tm-evaluations"}
 BRANCH = "threatmap-lab"
 
-# The thin, discriminating slice: binary, resolvable questions on the day-interval state. The near-
-# certain ones (US #1 attacked, flood vectors dominant) are deliberately excluded.
+# Version 2 (2026-12-19). Version 1 asked about India, Canada, Australia, Israel and botnets over scanners,
+# and in the first six days those answers were almost constant, so the frequency baseline was nearly
+# perfect. These questions mix rank and share thresholds that actually flip between days. The category
+# counts of the source are percentage shares of the day's attacks.
 QUESTIONS = (
-    {"id": "attacked_in", "kind": "top3", "code": "IN", "text": "India a Top-3 támadott ország között (napi ablak)"},
-    {"id": "attacked_ca", "kind": "top3", "code": "CA", "text": "Kanada a Top-3 támadott ország között (napi ablak)"},
-    {"id": "attacked_au", "kind": "top3", "code": "AU", "text": "Ausztrália a Top-3 támadott ország között (napi ablak)"},
-    {"id": "attacked_il", "kind": "top3", "code": "IL", "text": "Izrael a Top-3 támadott ország között (napi ablak)"},
-    {"id": "botnets_over_scanners", "kind": "count_gt", "a": "botnets", "b": "scanners",
-     "text": "A botnets kategória meghaladja a scanners-t a napi támadásszámban"},
+    {"id": "attacked_jp_top5", "kind": "top", "code": "JP", "n": 5, "text": "Japán a Top-5 támadott ország között (napi ablak)"},
+    {"id": "attacked_il_top5", "kind": "top", "code": "IL", "n": 5, "text": "Izrael a Top-5 támadott ország között (napi ablak)"},
+    {"id": "attacked_ca_top3", "kind": "top", "code": "CA", "n": 3, "text": "Kanada a Top-3 támadott ország között (napi ablak)"},
+    {"id": "botnets_ge_22", "kind": "share_ge", "key": "botnets", "value": 22,
+     "text": "A botnets a napi támadások legalább 22%-a"},
+    {"id": "scanners_ge_58", "kind": "share_ge", "key": "scanners", "value": 58,
+     "text": "A scanners a napi támadások legalább 58%-a"},
+    {"id": "web_ge_19", "kind": "share_ge", "key": "webAttackers", "value": 19,
+     "text": "A webAttackers a napi támadások legalább 19%-a"},
 )
 QUESTION_IDS = tuple(question["id"] for question in QUESTIONS)
-RULES = ("A Radware threat map publikus, mintavételezett élő adat: a napi ablak rangsorai és kategória-számai "
+RULES = ("A Radware threat map publikus, mintavételezett élő adat: a napi ablak rangsorai és kategória-arányai "
          "folyamatosan változnak. A múltbeli gyakoriság valódi jel (a rangsorok részben tartósak), de a minta "
          "kicsi és zajos, ezért óvatosan térj el a megfigyelt gyakoriságtól.")
 
@@ -139,16 +144,16 @@ def take_snapshot(fetch=fetch_json):
 
 def resolve(question, snapshot):
     """True/False for a question on a snapshot, or None when the snapshot cannot answer it."""
-    if question["kind"] == "top3":
+    if question["kind"] == "top":
         ranked = snapshot.get("attacked") or []
-        if len(ranked) < 3:
+        if len(ranked) < question["n"]:
             return None
-        return question["code"] in ranked[:3]
-    if question["kind"] == "count_gt":
+        return question["code"] in ranked[:question["n"]]
+    if question["kind"] == "share_ge":
         counts = snapshot.get("counts") or {}
-        if question["a"] not in counts or question["b"] not in counts:
+        if question["key"] not in counts:
             return None
-        return counts[question["a"]] > counts[question["b"]]
+        return counts[question["key"]] >= question["value"]
     return None
 
 
@@ -247,7 +252,7 @@ def recent_history(observations, before, limit=WINDOW):
     days = sorted(day for day in observations if day < before)[-limit:]
     history = {qid: [] for qid in QUESTION_IDS}
     for day in days:
-        for qid, outcome in observations[day]["outcomes"].items():
+        for qid, outcome in resolve_all(observations[day]).items():
             if qid in history and outcome is not None:
                 history[qid].append(int(outcome))
     return days, history
@@ -288,7 +293,7 @@ def issue_reference(ledger, now, target, snapshot, run_id=None, input_sha=None):
     ledger.put("tm-forecasts", key, {
         "target_date": target.isoformat(), "variant": "reference", "series": "reference", "status": "valid",
         "probabilities": reference_probabilities(snapshot), "reasoning": None, "generated_at": timestamp(now),
-        "input_closed_at": timestamp(now), "input_sha256": input_sha,
+        "input_closed_at": timestamp(now), "input_sha256": input_sha, "questions_version": QUESTIONS_VERSION,
         "observations_counted": snapshot["observations_counted"], "workflow_run": run_id})
     return key, True
 
@@ -306,7 +311,7 @@ def reserve(ledger, now, target, variant, payload, run_id, attempt, identity):
     ledger.put("tm-requests", key, {
         "target_date": target.isoformat(), "variant": variant, "reserved_at": timestamp(now),
         "workflow_run": run_id, "attempt": attempt, "input_sha256": sha(payload), "request": payload,
-        "request_sha256": sha(payload), "model": identity})
+        "request_sha256": sha(payload), "model": identity, "questions_version": QUESTIONS_VERSION})
     return True
 
 
@@ -330,7 +335,8 @@ def record_forecast(ledger, now, request, status, probabilities=None, reasoning=
         "generated_at": timestamp(now), "input_closed_at": request["reserved_at"],
         "input_sha256": request["input_sha256"], "request_sha256": request["request_sha256"],
         "observations_counted": request["request"]["observations_counted"],
-        "workflow_run": request["workflow_run"], "model": identity, **extra})
+        "workflow_run": request["workflow_run"], "model": identity,
+        "questions_version": request.get("questions_version", 1), **extra})
     return key
 
 
@@ -432,6 +438,8 @@ def evaluate(ledger, now):
         observation = observations.get(forecast["target_date"])
         if forecast["status"] != "valid" or observation is None:
             continue
+        if forecast.get("questions_version", 1) != QUESTIONS_VERSION:
+            continue   # asked about a retired question set; the keys no longer match
         previous = current.get(forecast["id"])
         if previous and previous["observation_id"] == observation["id"]:
             continue
@@ -440,7 +448,7 @@ def evaluate(ledger, now):
         key = f"tm-eval-{identifier([forecast['id'], observation['id']])[:20]}"
         if ledger.get("tm-evaluations", key):
             continue
-        outcome = score(forecast["probabilities"], observation["outcomes"])
+        outcome = score(forecast["probabilities"], resolve_all(observation))
         ledger.put("tm-evaluations", key, {
             "forecast_id": forecast["id"], "observation_id": observation["id"], "date": forecast["target_date"],
             "variant": forecast["variant"], "series": forecast["series"], **outcome,
@@ -472,7 +480,9 @@ def report(ledger, now):
               f"- Tárolt megfigyelés: {len(observations)}, esedékes cél: {len(due)}, lezárt élő értékelés: {len(live)}",
               f"- Késői vagy nem igazolt közzététel (nem élő): {sum(not item['live'] for item in current)}",
               f"- Hibás modellválasz: {sum(item['status'] == 'invalid' for item in forecasts)}, "
-              f"hiányzó: {sum(item['status'] == 'missing' for item in forecasts)}"]
+              f"hiányzó: {sum(item['status'] == 'missing' for item in forecasts)}",
+              f"- Kérdéskészlet: {QUESTIONS_VERSION}. verzió; a korábbi verzió becslései nem kerülnek értékelésre "
+              f"(visszavont: {sum(item.get('questions_version', 1) != QUESTIONS_VERSION for item in forecasts)})"]
     lines += ["", "## Eredmények (csak élő, időben közzétett becslések)", "",
               "| Változat | Sorozat | Lezárt nap | Átlagos Brier | Megválaszolt kérdés |",
               "| --- | --- | --- | --- | --- |"]

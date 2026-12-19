@@ -100,7 +100,7 @@ SCHEMAS = {
     # Threat-map lab: one probability in [0, 1] per binary question, plus free-text reasoning. The question
     # ids are fixed and must stay in step with threatmap.QUESTION_IDS (the lab validates the key set).
     "threatmap": fields(reasoning=TEXT, **{qid: {"type": "number", "minimum": 0, "maximum": 1} for qid in (
-        "attacked_in", "attacked_ca", "attacked_au", "attacked_il", "botnets_over_scanners")}),
+        "attacked_jp_top5", "attacked_il_top5", "attacked_ca_top3", "botnets_ge_22", "scanners_ge_58", "web_ge_19")}),
     # Rock-paper-scissors lab: the predicted opponent distribution, the chosen move and why.
     "rps": fields(**{name: {"type": "number", "minimum": 0, "maximum": 1} for name in ("ko", "papir", "ollo")},
                   move={"type": "string", "enum": ["ko", "papir", "ollo"]}, reasoning=TEXT),
