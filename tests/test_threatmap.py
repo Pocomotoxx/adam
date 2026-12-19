@@ -331,6 +331,28 @@ class StructureTests(ThreatCase):
         self.assertEqual(snapshot["attacked"], ["US", "IN"])
         self.assertEqual(snapshot["counts"], {"botnets": 20, "scanners": 40})
 
+    def test_extra_lists_are_collected_but_a_failing_one_never_costs_the_observation(self):
+        def fetch(path):
+            if path == "top/attackers?interval=day":
+                return [{"name": "US", "value": 53}, {"name": "GB", "value": 5}, {"name": "x", "value": "bad"}]
+            if path == "top/attacked?interval=hour":
+                raise tm.ThreatError("bad_json")
+            if path.startswith("top/"):
+                return [{"name": "US", "value": 9}]
+            return {"botnets": 20}
+        snapshot = tm.take_snapshot(fetch)
+        self.assertEqual(snapshot["extra"]["attackers_day"], [{"name": "US", "value": 53}, {"name": "GB", "value": 5}])
+        self.assertNotIn("attacked_hour", snapshot["extra"])
+        self.assertIn("attackers_hour", snapshot["extra"])
+
+    def test_the_extra_lists_are_stored_with_the_observation_and_change_no_outcome(self):
+        snapshot = dict(LEAD, extra={"attackers_day": [{"name": "US", "value": 53}]})
+        key, created = tm.observe(self.ledger, NOW, snapshot)
+        self.assertTrue(created)
+        record = self.ledger.get("tm-observations", key)
+        self.assertEqual(record["extra"], snapshot["extra"])
+        self.assertEqual(record["outcomes"], tm.resolve_all(LEAD))
+
     def test_an_unexpected_shape_is_refused(self):
         with self.assertRaises(tm.ThreatError):
             tm.take_snapshot(lambda path: "not-json")

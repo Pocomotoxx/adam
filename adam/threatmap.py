@@ -43,7 +43,7 @@ MAX_BYTES = 2_000_000
 TIMEOUT = 30
 DEADLINE_SECONDS = 90
 ZONE = ZoneInfo("Europe/Budapest")
-PARSER_VERSION = 1
+PARSER_VERSION = 2          # 2: observations also carry the extra lists (no question uses them yet)
 QUESTIONS_VERSION = 2
 HORIZON_DAYS = 7
 WINDOW = 20                 # how many recent observations the baseline and the model history use
@@ -137,7 +137,27 @@ def take_snapshot(fetch=fetch_json):
         raise ThreatError("unexpected_shape")
     ranked = [str(item["name"]) for item in attacked if isinstance(item, dict) and "name" in item]
     clean_counts = {str(key): value for key, value in counts.items() if isinstance(value, (int, float))}
-    return {"attacked": ranked, "counts": clean_counts}
+    return {"attacked": ranked, "counts": clean_counts, "extra": take_extra(fetch)}
+
+
+# Collected for a later question set about surprises (a country entering a top list). Nothing scores
+# these yet, and a failure here never costs the day's observation.
+EXTRA_LISTS = {"attackers_day": "top/attackers?interval=day", "attacked_hour": "top/attacked?interval=hour",
+               "attackers_hour": "top/attackers?interval=hour"}
+
+
+def take_extra(fetch):
+    extra = {}
+    for name, path in EXTRA_LISTS.items():
+        try:
+            rows = fetch(path)
+        except Exception:      # a missing side list must not stop the observation
+            continue
+        if isinstance(rows, list):
+            extra[name] = [{"name": str(row["name"]), "value": row.get("value")} for row in rows
+                           if isinstance(row, dict) and "name" in row
+                           and isinstance(row.get("value"), (int, float)) and not isinstance(row.get("value"), bool)]
+    return extra
 
 
 # ---------------------------------------------------------------- questions and scoring
@@ -236,7 +256,7 @@ def observe(ledger, now, snapshot):
     key = f"tm-obs-{today}-{identifier([today, snapshot])[:12]}"
     ledger.put("tm-observations", key, {
         "date": today, "attacked": snapshot["attacked"], "counts": snapshot["counts"],
-        "outcomes": resolve_all(snapshot), "first_seen_at": timestamp(now), "supersedes": None,
+        "extra": snapshot.get("extra", {}), "outcomes": resolve_all(snapshot), "first_seen_at": timestamp(now), "supersedes": None,
         "parser_version": PARSER_VERSION})
     return key, True
 
