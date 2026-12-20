@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-20T06:36:30.871202+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "completion_tokens": 344,
+      "prompt_tokens": 820,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 1287,
+      "cached_tokens": 0,
+      "completion_tokens": 637,
+      "prompt_tokens": 1290,
+      "role": "reviewer"
+    },
+    {
+      "cache_write_tokens": 3290,
+      "cached_tokens": 0,
+      "completion_tokens": 270,
+      "prompt_tokens": 3293,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3930,
+      "cached_tokens": 0,
+      "completion_tokens": 555,
+      "prompt_tokens": 3933,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1350,
+      "cached_tokens": 0,
+      "completion_tokens": 208,
+      "prompt_tokens": 1353,
+      "role": "critic"
+    },
+    {
+      "cache_write_tokens": 4504,
+      "cached_tokens": 0,
+      "completion_tokens": 375,
+      "prompt_tokens": 4507,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 5253,
+      "cached_tokens": 0,
+      "completion_tokens": 589,
+      "prompt_tokens": 5256,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 2876,
+      "cached_tokens": 0,
+      "completion_tokens": 319,
+      "prompt_tokens": 2879,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3591,
+      "cached_tokens": 0,
+      "completion_tokens": 584,
+      "prompt_tokens": 3594,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 1331,
+      "cached_tokens": 0,
+      "completion_tokens": 342,
+      "prompt_tokens": 1334,
+      "role": "critic"
+    }
+  ],
+  "id": "20af6f21b736c40659f0363efd023934",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "50591918213"
+}

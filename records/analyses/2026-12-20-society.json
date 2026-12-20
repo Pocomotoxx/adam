@@ -1,0 +1,34 @@
+{
+  "analyzed_at": "2026-12-20T06:36:30.871202+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nincs bizonyítható, értelmezhető változás a társadalmi rendszerek eredményeiben. A december 20-i közlések oltási jogosultságról, gyermekvédelmi információmegosztásról, szakmai hálózatokról, foglalkoztatási segítségről, fiatalokról szóló kutatásról, szolgáltatáskiesésről és jóléti jelentésről szólnak, de összehasonlítható kimeneti adatot nem adnak.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "e3e51827109ff09bf37f4b99a97d7fbe",
+    "a858514e505de80afa32d08323765251",
+    "59b247d5bce521abed5399a6d09b593f",
+    "0819d0d0ab72b7c2bd74a1c808faaddb",
+    "e5e846b6aa81192146ee0e7d3eb7ac31",
+    "0226af60d0046059b652c49fc4fc0f34",
+    "bb5684b417e4cd924afc4b791d194a31",
+    "2360363fc1ccd645674a4ec4c2b9279a"
+  ],
+  "forecast_status": "e965101c3e8cb84ed66d9f7933f1dab3",
+  "id": "2026-12-20-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-20",
+  "topic": "society",
+  "uncertainty": "A közlésekből nem állapítható meg, hogy a társadalmi kimenetek változtak-e. Nincs aktuális Kaggle-idősor vagy Epoch AI-pillanatkép; a korábbi Kaggle-idősoroknál csak az első és az utolsó év ismert."
+}

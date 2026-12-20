@@ -1,0 +1,28 @@
+{
+  "analyzed_at": "2026-12-20T06:36:30.871202+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új közlés a GitHub Copilot-modellek kivezetéséről, illetve a GitHub Actions-munkafolyamatokhoz kapcsolódó új hitelesítési lehetőség nyilvános előzeteséről szól. Ezek közölt termék- és hozzáférési változások; a tényleges használat vagy hatás nem bizonyítható. A többi új megfigyelés címéből önmagában nem állapítható meg értelmezhető technológiai változás. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs értékelhető változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "5cb20533701f3c95b40cf2a985d221a1",
+    "1356403431f5ca04c82aacc0c4f2b409"
+  ],
+  "forecast_status": "105d446f1680a3bb9f9a30666bc2713b",
+  "id": "2026-12-20-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-20",
+  "topic": "technology",
+  "uncertainty": "A megfigyelések nem mutatják meg, hányan használják az új lehetőséget, illetve milyen következménye van a modellek kivezetésének. Kaggle-idősor nem szerepel; ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória- és időszak szerinti összehasonlítás nem végezhető."
+}

@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-20-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A Disability Confident sorozat következő, „reform” jelölőt tartalmazó bejegyzésére nincs közvetlen bejelentés, és az ünnepi időszak csökkentheti a közzététel esélyét. Az e5e846b6aa81192146ee0e7d3eb7ac31 csak szolgáltatókról szóló útmutató, nem reformot jelez.",
+  "critic": "A Disability Confident a DWP-nél már megnevezett téma, ezt az e5e846b6aa81192146ee0e7d3eb7ac31 alátámasztja. Egy új, a tárgyat és a „reform” jelölőt együtt tartalmazó cím megjelenése egyértelműen ellenőrizhető jövőbeli esemény; a közvetlen előrejelzés hiánya a valószínűséget csökkenti, nem indokolja az elutasítást.",
+  "deadlines": {
+    "10": "2026-12-30T06:37:18.454448+00:00",
+    "20": "2027-01-09T06:37:18.454448+00:00",
+    "3": "2026-12-23T06:37:18.454448+00:00",
+    "5": "2026-12-25T06:37:18.454448+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dwp",
+    "subject": "Disability Confident"
+  },
+  "evidence_ids": [
+    "e5e846b6aa81192146ee0e7d3eb7ac31",
+    "bb5684b417e4cd924afc4b791d194a31",
+    "2360363fc1ccd645674a4ec4c2b9279a"
+  ],
+  "id": "e965101c3e8cb84ed66d9f7933f1dab3",
+  "issued_at": "2026-12-20T06:37:18.454448+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.02,
+    "20": 0.04,
+    "3": 0.01,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-20T06:37:06.233416+00:00",
+  "rationale": "Alacsony, de nem nulla esélyű javaslat: a DWP közzétehet új bejegyzést, amelynek címe szóhatáron tartalmazza a „Disability Confident” tárgyat és a „reform” jelölőt. Az e5e846b6aa81192146ee0e7d3eb7ac31 címe igazolja a tárgyat; a friss, dátumozott hírelemek közül az bb5684b417e4cd924afc4b791d194a31 2026. december 18-i bejegyzés, az 2360363fc1ccd645674a4ec4c2b9279a pedig decemberi jóléti jelentés. Ezek nem jelzik előre ezt a közzétételt, ezért a valószínűségek alacsonyak.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

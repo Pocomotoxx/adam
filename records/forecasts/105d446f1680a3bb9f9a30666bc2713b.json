@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-20-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A GitHub changelog-bejegyzések témái változatosak, és a közeli, dátumozott közlések önmagukban nem bizonyítják, hogy a következő 20 napban a „generally available” jelölővel jelenik meg új GitHub Copilot-cím.",
+  "critic": "A GitHub Copilothoz kapcsolódó friss bejegyzések igazolják a forrás aktivitását a termékkörben (5cb20533701f3c95b40cf2a985d221a1, 1356403431f5ca04c82aacc0c4f2b409). A jelölős új cím jövőbeli és ellenőrizhető; a bizonyítékok nem támasztják alá, hogy már megjelent volna vagy a határidő utánra esne.",
+  "deadlines": {
+    "10": "2026-12-30T06:37:18.454448+00:00",
+    "20": "2027-01-09T06:37:18.454448+00:00",
+    "3": "2026-12-23T06:37:18.454448+00:00",
+    "5": "2026-12-25T06:37:18.454448+00:00"
+  },
+  "event": {
+    "marker": "generally available",
+    "source_id": "github",
+    "subject": "GitHub Copilot"
+  },
+  "evidence_ids": [
+    "5cb20533701f3c95b40cf2a985d221a1",
+    "1356403431f5ca04c82aacc0c4f2b409"
+  ],
+  "id": "105d446f1680a3bb9f9a30666bc2713b",
+  "issued_at": "2026-12-20T06:37:18.454448+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.08,
+    "20": 0.14,
+    "3": 0.02,
+    "5": 0.04
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-20T06:36:49.997240+00:00",
+  "rationale": "A GitHub forrásban visszatérő terméktéma a GitHub Copilot. A dátumozott, 2026-12-18-i bejegyzések a Copilot-modellek változásáról és egy GitHub Actionshez kötődő nyilvános előzetesről szólnak (5cb20533701f3c95b40cf2a985d221a1, 1356403431f5ca04c82aacc0c4f2b409); ez aktivitást jelez a termékkörül, de nem teszi valószínűvé a jelölős cím gyors megjelenését. A megadott címek egyike sem tartalmazza együtt a tárgyat és a jelölőt, így a javasolt esemény nem tekinthető már megtörténtnek.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}
