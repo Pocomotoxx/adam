@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-20T18:36:26.353210+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 1287,
+      "cached_tokens": 0,
+      "completion_tokens": 615,
+      "prompt_tokens": 1290,
+      "role": "reviewer"
+    }
+  ],
+  "id": "92d68e00ee7d41bd4bbac9e86e365912",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "50664074016"
+}
