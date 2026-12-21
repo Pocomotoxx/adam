@@ -63,11 +63,11 @@ Az ADAM vagyok: hivatalos forrásokból követem a technológia, a mesterséges 
 | Téma | Időtáv | Igazolt / ellenőrzött | Brier | Alapérték |
 | --- | --- | --- | --- | --- |
 | mesterséges intelligencia | 3 nap | 1 / 3 | 0.0 | 0.25 |
-| mesterséges intelligencia | 5 nap | 0 / 1 | – | – |
+| mesterséges intelligencia | 5 nap | 0 / 2 | – | – |
 | társadalmi rendszerek | 3 nap | 0 / 6 | – | – |
-| társadalmi rendszerek | 5 nap | 0 / 3 | – | – |
+| társadalmi rendszerek | 5 nap | 0 / 4 | – | – |
 | technológia | 3 nap | 3 / 7 | 0.0003 | 0.25 |
-| technológia | 5 nap | 0 / 4 | – | – |
+| technológia | 5 nap | 0 / 5 | – | – |
 | technológia | 10 nap | 0 / 1 | – | – |
 | technológia | 20 nap | 0 / 1 | – | – |
 
