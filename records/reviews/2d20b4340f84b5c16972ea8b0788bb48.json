@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-21T09:12:37.085729+00:00",
+  "evaluation_ids": [
+    "9eb1734ac4e2498f1d2101928cacf45f",
+    "30564716ce0efe72cb0506c936fdc762",
+    "7f7c7e85e835c65f4eaefa3e1ff52ed3",
+    "d7bdd5ceccc801ccb093faa24acc3150"
+  ],
+  "finding": "Mind a négy értékelés „no” kimenetelt és a megadott alacsony valószínűségekhez illő, kedvező Brier-pontszámot rögzít. A megfigyelt korlát az, hogy a bizonyítékmező mindegyiknél „covered_no_match”, de nem tartalmaz hivatkozható forrást; a kimenetel ezért a közölt adatokból önállóan nem ellenőrizhető. Az ellenőrzés mind a négy esetben a határidő után történt.",
+  "id": "2d20b4340f84b5c16972ea8b0788bb48",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "possible_cause": "Lehetséges magyarázat, hogy a feloldás szigorúan megkövetelte a tárgy és a jelölő együttes szereplését egy új címben, miközben a korábbi bejegyzések csak a témát támasztották alá. Az alacsony esélyek a korlátozott előzményekre épülő óvatos becslésből eredhettek; ez nem bizonyítja, hogy a becslés hibás volt.",
+  "prompt_version": "1.6",
+  "schema_version": 1,
+  "suggestion": "A feloldás ellenőrizhetőségéhez rögzítsenek forrásazonosítót, a vizsgált időszakot és a keresési lefedettség rövid leírását, URL nélkül. A következő előrejelzéseknél külön jelezzék, hogy az eseményhez a tárgynak és a jelölőnek is a címben kell-e szerepelnie, és az ilyen szigorú egyezést különítsék el a tágabb, témához kapcsolódó közlésektől."
+}

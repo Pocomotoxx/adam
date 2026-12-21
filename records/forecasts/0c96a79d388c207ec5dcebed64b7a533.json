@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-21-technology",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.2,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A SARIF-feldolgozási webhookról szóló friss közlés nem jelzi, hogy a funkció később általánosan elérhetővé válik, és a 20 napos időablak rövid. A címek ismétlődése önmagában nem garantál új bejegyzést.",
+  "critic": "A Code scanning webhook megnevezett funkció; a „generally available” jelölővel együtt értelmes új cím lehet a GitHubnál. Az ff5aa123390f4f042aa71eff87b3837c a funkcióhoz kapcsolódik, és az esemény még nem történt meg, illetve nem esik a határidő utánra. Közvetlen GA-bejelentés hiányában az esély alacsony.",
+  "deadlines": {
+    "10": "2026-12-31T09:13:16.548412+00:00",
+    "20": "2027-01-10T09:13:16.548412+00:00",
+    "3": "2026-12-24T09:13:16.548412+00:00",
+    "5": "2026-12-26T09:13:16.548412+00:00"
+  },
+  "event": {
+    "marker": "generally available",
+    "source_id": "github",
+    "subject": "Code scanning webhook"
+  },
+  "evidence_ids": [
+    "ff5aa123390f4f042aa71eff87b3837c"
+  ],
+  "id": "0c96a79d388c207ec5dcebed64b7a533",
+  "issued_at": "2026-12-21T09:13:16.548412+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.02,
+    "20": 0.04,
+    "3": 0.005,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-21T09:13:02.803994+00:00",
+  "rationale": "A GitHub rendszeresen közöl termékfunkciókról híreket; ezért elképzelhető, hogy a SARIF-feltöltések feldolgozását jelző webhook később általános elérhetőségűvé válik, bár erre nincs közvetlen bizonyíték. A dátumozott ff5aa123390f4f042aa71eff87b3837c bejegyzés 2026-12-21-én jelent meg, és a SARIF-feldolgozáshoz kapcsolódik. A becslés bizonytalan, és a határidőn belüli új cím megjelenésének alacsony esélyét tükrözi.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

@@ -1,0 +1,16 @@
+{
+  "baseline_brier": 0.25,
+  "brier": 0.0001,
+  "checked_at": "2026-12-21T09:12:37.085729+00:00",
+  "deadline": "2026-12-19T16:07:33.425129+00:00",
+  "evidence": {
+    "reason": "covered_no_match",
+    "urls": []
+  },
+  "forecast_id": "c69b768972b1f0ce161c273261ca354b",
+  "horizon_days": 3,
+  "id": "7f7c7e85e835c65f4eaefa3e1ff52ed3",
+  "outcome": "no",
+  "schema_version": 1,
+  "supersedes": "2aa5c8a2cb6c8d641629aba930e0687e"
+}
