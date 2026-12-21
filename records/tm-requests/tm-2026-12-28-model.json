@@ -1,0 +1,124 @@
+{
+  "attempt": "1",
+  "id": "tm-2026-12-28-model",
+  "input_sha256": "7e7305eda2dc1cdf29a2626e2f2631861565f61b7557961ddc3d6c63917bb072",
+  "model": {
+    "model": "gpt-6-luna",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "958b9b31d1363e4af31c9e0e841d7ab5c190d7b82aa23b7ea63d72c84ea73e95",
+    "provider": "openai"
+  },
+  "questions_version": 2,
+  "request": {
+    "observations_counted": 9,
+    "questions": [
+      {
+        "frequency": 0.727273,
+        "id": "attacked_jp_top5",
+        "recent_outcomes": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "text": "Japán a Top-5 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.272727,
+        "id": "attacked_il_top5",
+        "recent_outcomes": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "text": "Izrael a Top-5 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.818182,
+        "id": "attacked_ca_top3",
+        "recent_outcomes": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "text": "Kanada a Top-3 támadott ország között (napi ablak)"
+      },
+      {
+        "frequency": 0.636364,
+        "id": "botnets_ge_22",
+        "recent_outcomes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "text": "A botnets a napi támadások legalább 22%-a"
+      },
+      {
+        "frequency": 0.363636,
+        "id": "scanners_ge_58",
+        "recent_outcomes": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "text": "A scanners a napi támadások legalább 58%-a"
+      },
+      {
+        "frequency": 0.545455,
+        "id": "web_ge_19",
+        "recent_outcomes": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "text": "A webAttackers a napi támadások legalább 19%-a"
+      }
+    ],
+    "rules": "A Radware threat map publikus, mintavételezett élő adat: a napi ablak rangsorai és kategória-arányai folyamatosan változnak. A múltbeli gyakoriság valódi jel (a rangsorok részben tartósak), de a minta kicsi és zajos, ezért óvatosan térj el a megfigyelt gyakoriságtól.",
+    "target_date": "2026-12-28"
+  },
+  "request_sha256": "7e7305eda2dc1cdf29a2626e2f2631861565f61b7557961ddc3d6c63917bb072",
+  "reserved_at": "2026-12-21T18:58:07.069332+00:00",
+  "schema_version": 1,
+  "target_date": "2026-12-28",
+  "variant": "model",
+  "workflow_run": "50874995430"
+}
