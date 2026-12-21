@@ -1,0 +1,69 @@
+{
+  "daily": {
+    "2026-12-21": {
+      "precipitation": 11.2,
+      "tmax": 11.4
+    },
+    "2026-12-22": {
+      "precipitation": 10.5,
+      "tmax": 8.0
+    },
+    "2026-12-23": {
+      "precipitation": 0.7,
+      "tmax": 7.9
+    },
+    "2026-12-24": {
+      "precipitation": 1.7,
+      "tmax": 6.1
+    },
+    "2026-12-25": {
+      "precipitation": 0.2,
+      "tmax": 8.4
+    },
+    "2026-12-26": {
+      "precipitation": 0.0,
+      "tmax": 5.6
+    },
+    "2026-12-27": {
+      "precipitation": 0.2,
+      "tmax": 8.8
+    },
+    "2026-12-28": {
+      "precipitation": 0.0,
+      "tmax": 9.2
+    },
+    "2026-12-29": {
+      "precipitation": 0.0,
+      "tmax": 8.3
+    },
+    "2026-12-30": {
+      "precipitation": 2.2,
+      "tmax": 7.4
+    },
+    "2026-12-31": {
+      "precipitation": 3.8,
+      "tmax": 4.7
+    },
+    "2027-01-01": {
+      "precipitation": 1.6,
+      "tmax": 4.2
+    },
+    "2027-01-02": {
+      "precipitation": 0.0,
+      "tmax": 4.0
+    },
+    "2027-01-03": {
+      "precipitation": 0.0,
+      "tmax": 3.2
+    },
+    "2027-01-04": {
+      "precipitation": 0.0,
+      "tmax": 2.7
+    }
+  },
+  "id": "2026-12-21",
+  "issued_at": "2026-12-21T17:57:38.545559+00:00",
+  "model": "ecmwf_ifs025",
+  "schema_version": 1,
+  "source_sha256": "bd381bc46136ededd10e641faaff697791ca2d8df617cf9d19cfe12537543edc"
+}
