@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "evaluation_id": "9eb1734ac4e2498f1d2101928cacf45f",
+    "topic": "ai",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (openai forrás): a(z) Decisions API és a(z) launch együttes megjelenése 3 napon belül. Adott valószínűség 0%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A feloldás ellenőrizhetőségéhez rögzítsenek forrásazonosítót, a vizsgált időszakot és a keresési lefedettség rövid leírását, URL nélkül. A következő előrejelzéseknél külön jelezzék, hogy az eseményhez a tárgynak és a jelölőnek is a címben kell-e szerepelnie, és az ilyen szigorú egyezést különítsék el a tágabb, témához kapcsolódó közlésektől."
+  },
+  {
+    "evaluation_id": "3c96462cbe2ceb1d9c5c68631456d095",
+    "topic": "ai",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (openai forrás): a(z) Decisions API és a(z) launch együttes megjelenése 5 napon belül. Adott valószínűség 1%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A következő értékeléseknél rögzítsék ellenőrizhetően, mely forrásokat és időszakot fedte le a keresés, és mely címfeltételek alapján született a nem kimenet. A kapcsolódó bejegyzést különítsék el a közelgő eseményre utaló bizonyítéktól; a pontszámokat pedig a mostani mintán túl további előrejelzések alapján kalibrálják."
+  },
+  {
+    "evaluation_id": "f991f4492ff2af707f0010ab93148e48",
+    "topic": "ai",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (openai forrás): a(z) Skydive és a(z) available együttes megjelenése 3 napon belül. Adott valószínűség 0%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A következő értékeléseknél rögzítsék ellenőrizhetően, mely forrásokat és időszakot fedte le a keresés, és mely címfeltételek alapján született a nem kimenet. A kapcsolódó bejegyzést különítsék el a közelgő eseményre utaló bizonyítéktól; a pontszámokat pedig a mostani mintán túl további előrejelzések alapján kalibrálják."
+  },
+  {
+    "evaluation_id": "7f7c7e85e835c65f4eaefa3e1ff52ed3",
+    "topic": "technology",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (github forrás): a(z) Secret scanning és a(z) generally available együttes megjelenése 3 napon belül. Adott valószínűség 1%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A feloldás ellenőrizhetőségéhez rögzítsenek forrásazonosítót, a vizsgált időszakot és a keresési lefedettség rövid leírását, URL nélkül. A következő előrejelzéseknél külön jelezzék, hogy az eseményhez a tárgynak és a jelölőnek is a címben kell-e szerepelnie, és az ilyen szigorú egyezést különítsék el a tágabb, témához kapcsolódó közlésektől."
+  },
+  {
+    "evaluation_id": "83c0a3fde39636cae41829b97ec88764",
+    "topic": "technology",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (github forrás): a(z) Secret scanning és a(z) generally available együttes megjelenése 5 napon belül. Adott valószínűség 2%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A következő értékeléseknél rögzítsék ellenőrizhetően, mely forrásokat és időszakot fedte le a keresés, és mely címfeltételek alapján született a nem kimenet. A kapcsolódó bejegyzést különítsék el a közelgő eseményre utaló bizonyítéktól; a pontszámokat pedig a mostani mintán túl további előrejelzések alapján kalibrálják."
+  },
+  {
+    "evaluation_id": "d7bdd5ceccc801ccb093faa24acc3150",
+    "topic": "technology",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (github forrás): a(z) GitHub CLI és a(z) released együttes megjelenése 3 napon belül. Adott valószínűség 2%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A feloldás ellenőrizhetőségéhez rögzítsenek forrásazonosítót, a vizsgált időszakot és a keresési lefedettség rövid leírását, URL nélkül. A következő előrejelzéseknél külön jelezzék, hogy az eseményhez a tárgynak és a jelölőnek is a címben kell-e szerepelnie, és az ilyen szigorú egyezést különítsék el a tágabb, témához kapcsolódó közlésektől."
+  },
+  {
+    "evaluation_id": "283ce9bc29eb06f8266bba411c5be67b",
+    "topic": "ai",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (openai forrás): a(z) Daybreak és a(z) release együttes megjelenése 3 napon belül. Adott valószínűség 1%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A következő értékeléseknél rögzítsék ellenőrizhetően, mely forrásokat és időszakot fedte le a keresés, és mely címfeltételek alapján született a nem kimenet. A kapcsolódó bejegyzést különítsék el a közelgő eseményre utaló bizonyítéktól; a pontszámokat pedig a mostani mintán túl további előrejelzések alapján kalibrálják."
+  },
+  {
+    "evaluation_id": "30564716ce0efe72cb0506c936fdc762",
+    "topic": "technology",
+    "purpose": "prompt",
+    "lesson": "Korábbi előrejelzés (github forrás): a(z) GitHub Code Quality és a(z) released együttes megjelenése 3 napon belül. Adott valószínűség 2%, a kimenet: nem következett be. Brier 0.000, alapérték 0.250, ez jobb az alapértéknél. Hibaanalízis javaslata: A feloldás ellenőrizhetőségéhez rögzítsenek forrásazonosítót, a vizsgált időszakot és a keresési lefedettség rövid leírását, URL nélkül. A következő előrejelzéseknél külön jelezzék, hogy az eseményhez a tárgynak és a jelölőnek is a címben kell-e szerepelnie, és az ilyen szigorú egyezést különítsék el a tágabb, témához kapcsolódó közlésektől."
+  }
+]
