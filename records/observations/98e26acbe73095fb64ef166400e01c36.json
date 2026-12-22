@@ -1,0 +1,12 @@
+{
+  "id": "98e26acbe73095fb64ef166400e01c36",
+  "markers": [],
+  "observed_at": "2026-12-22T22:09:58.220684+00:00",
+  "published_from": "2026-12-22T17:03:34.000000+00:00",
+  "published_through": "2026-12-22T17:03:34.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/"
+}
