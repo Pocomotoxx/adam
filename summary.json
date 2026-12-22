@@ -35,7 +35,7 @@
    "cases": 12
   }
  },
- "headlines": 249,
+ "headlines": 255,
  "last_week": "2026-12-07",
  "news_since": "2026-12-10",
  "news_window_days": 28,
@@ -104,7 +104,7 @@
    "trend_4": 0.5026
   },
   {
-   "headlines": 0,
+   "headlines": 1,
    "phrase": "safety",
    "share": 0.048354600402955,
    "share_4": 0.042727272727272725,
