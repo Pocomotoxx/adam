@@ -65,9 +65,9 @@
 | mesterséges intelligencia | 3 nap | 3 / 4 | 0.0001 | 0.25 |
 | mesterséges intelligencia | 5 nap | 1 / 2 | 0.0001 | 0.25 |
 | társadalmi rendszerek | 3 nap | 0 / 7 | – | – |
-| társadalmi rendszerek | 5 nap | 0 / 4 | – | – |
+| társadalmi rendszerek | 5 nap | 0 / 5 | – | – |
 | technológia | 3 nap | 3 / 7 | 0.0003 | 0.25 |
-| technológia | 5 nap | 1 / 5 | 0.0004 | 0.25 |
+| technológia | 5 nap | 1 / 6 | 0.0004 | 0.25 |
 | technológia | 10 nap | 0 / 1 | – | – |
 | technológia | 20 nap | 0 / 1 | – | – |
 
