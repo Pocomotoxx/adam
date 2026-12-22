@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-22T09:10:13.221974+00:00",
+  "evaluation_ids": [
+    "283ce9bc29eb06f8266bba411c5be67b",
+    "3c96462cbe2ceb1d9c5c68631456d095",
+    "83c0a3fde39636cae41829b97ec88764",
+    "f991f4492ff2af707f0010ab93148e48"
+  ],
+  "finding": "Megfigyelt eredményként mind a négy esemény „nem” lett, a Brier-pontszámok pedig mind jobbak a 0,25-ös alapértéknél; ezért az értékelés önmagában nem mutat előrejelzési hibát. Ugyanakkor a „covered_no_match” indok mellett nincs rögzített forráslista, így a lefedettség és a keresés teljessége ezekből az adatokból nem ellenőrizhető.",
+  "id": "771572c8a924c02bf19907a049ea3dcd",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "possible_cause": "Lehetséges magyarázat, hogy a becslések a kapcsolódó, de nem közelgő eseményt igazoló bejegyzésekből indultak ki, majd a rövid határidőt és a címben elvárt tárgy-jelölő párost együtt alacsony esélyűnek tekintették. Ez összhangban van a nem kimenetekkel, de a forráslefedettség hiányában a kis valószínűségek indokoltsága külön nem auditálható.",
+  "prompt_version": "1.6",
+  "schema_version": 1,
+  "suggestion": "A következő értékeléseknél rögzítsék ellenőrizhetően, mely forrásokat és időszakot fedte le a keresés, és mely címfeltételek alapján született a nem kimenet. A kapcsolódó bejegyzést különítsék el a közelgő eseményre utaló bizonyítéktól; a pontszámokat pedig a mostani mintán túl további előrejelzések alapján kalibrálják."
+}

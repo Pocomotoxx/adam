@@ -1,0 +1,54 @@
+{
+  "analysis_id": "2026-12-22-ai",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.2,
+    "5": 0.33333333
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A GPT-Ada-val kapcsolatos közlések és a visszatérő terméknév önmagukban nem garantálják, hogy 20 napon belül új bejegyzés jelenik meg a kiválasztott jelölővel; az utóbbi napok sűrű publikálása is lehet átmeneti.",
+  "critic": "A GPT-Ada-hoz kapcsolódó új cím megjelenése az „Introducing” jelölővel egyértelműen ellenőrizhető esemény, és értelmes címet alkot ennél a forrásnál. A közelmúltbeli GPT-Ada-közlés és az „Introducing” címminta kapcsolódó bizonyíték (64a5fc0e74992ebf07960b0f753817e0, 213ef6d75c1b0b340836f503d119b4c1); az esemény még jövőbeli, és a határidő előttre eshet.",
+  "deadlines": {
+    "10": "2027-01-01T09:11:21.815315+00:00",
+    "20": "2027-01-11T09:11:21.815315+00:00",
+    "3": "2026-12-25T09:11:21.815315+00:00",
+    "5": "2026-12-27T09:11:21.815315+00:00"
+  },
+  "event": {
+    "marker": "introducing",
+    "source_id": "openai",
+    "subject": "GPT-Ada"
+  },
+  "evidence_ids": [
+    "64a5fc0e74992ebf07960b0f753817e0",
+    "213ef6d75c1b0b340836f503d119b4c1",
+    "c7ceedc92ca7854849c69686faf162f1"
+  ],
+  "id": "b7d5c7c26f099e092707869030d3af63",
+  "issued_at": "2026-12-22T09:11:21.815315+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.08,
+    "20": 0.13,
+    "3": 0.02,
+    "5": 0.04
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-22T09:10:44.454106+00:00",
+  "rationale": "Az OpenAI 2026. december 21-i híre a „GPT-Ada” nevet tartalmazza, és ugyanazon a napon új programot is bemutatott „Introducing” címmel (64a5fc0e74992ebf07960b0f753817e0, 213ef6d75c1b0b340836f503d119b4c1). Ez alátámasztja, hogy a témához kapcsolódó új közlés elképzelhető, de nem bizonyítja a következő közzététel időzítését. A GPT-Ada kifejezés szó szerint szerepel a címben, és nem tartalmazza a választott jelölőt.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}

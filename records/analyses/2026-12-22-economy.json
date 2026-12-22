@@ -1,0 +1,28 @@
+{
+  "analyzed_at": "2026-12-22T09:10:13.221974+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, december 21-i értékeléshez képest három új ECB-megfigyelés jelent meg december 21-ről. Címük az uniós prudenciális keret reformjára tett javaslatokra, a banki tőkepufferek makroprudenciális stratégiájára és a decemberi monetáris politikai döntésre utal. Ez a témák megjelenését bizonyítja, a döntések tartalmát vagy gazdasági hatását nem; számszerű változás nem állapítható meg.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde"
+  ],
+  "evidence_ids": [
+    "288afcfe3fd18862eac98656da783f96",
+    "24f598a89b367218f0632f6c08ab0f65",
+    "5b81015cd577a268c59b7fa091cf5afb"
+  ],
+  "forecast_status": "a05c83838280d3be1e39a88b902d6e18",
+  "id": "2026-12-22-economy",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-22",
+  "topic": "economy",
+  "uncertainty": "A megfigyelések kivonata üres, ezért a címeken túli részletek és a lehetséges következmények bizonytalanok. Nincs Kaggle- vagy Epoch AI-adat, így ezekről nem értékelhető változás."
+}

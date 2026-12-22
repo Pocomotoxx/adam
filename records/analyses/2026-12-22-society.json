@@ -1,0 +1,123 @@
+{
+  "analyzed_at": "2026-12-22T09:10:13.221974+00:00",
+  "claim_check": {
+    "checked": 8,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nincs bizonyítható, értelmezhető változás a társadalmi kimenetekben. Az új közlések kiadási ellenőrzésekről, oktatási felülvizsgálatról, adatleadási útmutatóról, webinársorozatról és lakhatási támogatási útmutatásról szólnak, összehasonlítható eredményadat nélkül. A történeti adatokban Magyarország népessége 2000 és 2017 között 423 005 fővel csökkent, az Egyesült Királyságé 7 130 776 fővel nőtt. Kenyában és Dél-Afrikában a villamos energiához hozzáférők aránya 2000 és 2023 között rendre 61,0 és 15,3 százalékponttal emelkedett.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "deterministic_changes": {
+    "kaggle_country_gaps": [
+      {
+        "countries": [
+          "GBR",
+          "HUN"
+        ],
+        "first_year": 2000,
+        "gap_change": 7553781.0,
+        "gap_first": 48681543.0,
+        "gap_is": "az első ország értéke mínusz a másodiké",
+        "gap_last": 56235324.0,
+        "gap_trend": "nőtt",
+        "last_year": 2017,
+        "metric": "Népesség",
+        "unit": "fő"
+      },
+      {
+        "countries": [
+          "KEN",
+          "ZAF"
+        ],
+        "first_year": 2000,
+        "gap_change": 45.7,
+        "gap_first": -57.2,
+        "gap_is": "az első ország értéke mínusz a másodiké",
+        "gap_last": -11.5,
+        "gap_trend": "szűkült",
+        "last_year": 2023,
+        "metric": "Villamos energiához hozzáférők aránya",
+        "unit": "%"
+      }
+    ],
+    "kaggle_series_changes": [
+      {
+        "cagr_pct": -0.25,
+        "change": -423005.0,
+        "change_per_year": -24882.6471,
+        "country": "HUN",
+        "first_value": 10210971.0,
+        "first_year": 2000,
+        "last_value": 9787966.0,
+        "last_year": 2017,
+        "metric": "Népesség",
+        "relative_change_pct": -4.14,
+        "unit": "fő"
+      },
+      {
+        "cagr_pct": 0.67,
+        "change": 7130776.0,
+        "change_per_year": 419457.4118,
+        "country": "GBR",
+        "first_value": 58892514.0,
+        "first_year": 2000,
+        "last_value": 66023290.0,
+        "last_year": 2017,
+        "metric": "Népesség",
+        "relative_change_pct": 12.11,
+        "unit": "fő"
+      },
+      {
+        "cagr_pct": 7.26,
+        "change": 61.0,
+        "change_per_year": 2.6522,
+        "country": "KEN",
+        "first_value": 15.2,
+        "first_year": 2000,
+        "last_value": 76.2,
+        "last_year": 2023,
+        "metric": "Villamos energiához hozzáférők aránya",
+        "relative_change_pct": 401.32,
+        "unit": "%"
+      },
+      {
+        "cagr_pct": 0.84,
+        "change": 15.3,
+        "change_per_year": 0.6652,
+        "country": "ZAF",
+        "first_value": 72.4,
+        "first_year": 2000,
+        "last_value": 87.7,
+        "last_year": 2023,
+        "metric": "Villamos energiához hozzáférők aránya",
+        "relative_change_pct": 21.13,
+        "unit": "%"
+      }
+    ],
+    "note": "Előre kiszámolt tények modellhívás nélkül. A Kaggle-idősoroknál csak az első és az utolsó év értéke ismert, a köztes évek nem. Az Epoch AI legutolsó naptári éve részleges, és a legutóbbi évek darabszáma az adatbázis késése miatt alulbecsült lehet. A change_pct_from_X_to_Y mező kizárólag az X és Y teljes év közti változás; a részleges évre nincs kiszámolt változás."
+  },
+  "evidence_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd",
+    "7bb7f38de68a495622883fdc21c7f4f3",
+    "0cbcbbc7491d6860e478c91daef09182",
+    "f3148a25e49254d2647bb919b92a7437",
+    "5f980ffc7a8af994048721a954b68e3c",
+    "30cd3b8fff624f4fbcb7a84a23f8fdd6"
+  ],
+  "forecast_status": "054a20bdbc9f52fadbe56ea70f6c6bbb",
+  "id": "2026-12-22-society",
+  "kaggle_shown": true,
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-22",
+  "topic": "society",
+  "uncertainty": "A Kaggle-idősoroknál csak a megadott első és utolsó év ismert, a köztes évek alakulása nem. Az idősorok történeti adatok, ezért nem bizonyítják a mostani közlések hatását. Az új megfigyelésekből társadalmi kimenetek változása nem állapítható meg."
+}

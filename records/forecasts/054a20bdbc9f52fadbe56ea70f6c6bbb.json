@@ -1,0 +1,55 @@
+{
+  "analysis_id": "2026-12-22-society",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A DfE új címei jelenleg útmutatókról, adatspecifikációkról és webinárokról szólnak, nem pedig egy újabb Reception quality közlésről; a következő 20 napban ilyen cím megjelenése ezért bizonytalan.",
+  "critic": "Az 5f980ffc7a8af994048721a954b68e3c a DfE-nél dokumentált Reception quality témát mutatja, így egy új, ezt a tárgyat és a „launch” jelölőt tartalmazó cím értelmes és ellenőrizhető esemény. Ilyen megjelenés még nem történt; az alacsony esélyt a bizonytalanság fejezi ki.",
+  "deadlines": {
+    "10": "2027-01-01T09:11:21.815315+00:00",
+    "20": "2027-01-11T09:11:21.815315+00:00",
+    "3": "2026-12-25T09:11:21.815315+00:00",
+    "5": "2026-12-27T09:11:21.815315+00:00"
+  },
+  "event": {
+    "marker": "launch",
+    "source_id": "dfe",
+    "subject": "Reception quality"
+  },
+  "evidence_ids": [
+    "5f980ffc7a8af994048721a954b68e3c",
+    "7bb7f38de68a495622883fdc21c7f4f3",
+    "0cbcbbc7491d6860e478c91daef09182",
+    "f3148a25e49254d2647bb919b92a7437",
+    "30cd3b8fff624f4fbcb7a84a23f8fdd6"
+  ],
+  "id": "054a20bdbc9f52fadbe56ea70f6c6bbb",
+  "issued_at": "2026-12-22T09:11:21.815315+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.03,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-22T09:11:05.732934+00:00",
+  "rationale": "A DfE hírfolyamában a 2026-12-21-i, dátumozott „Reception quality webinar series” bejegyzés (5f980ffc7a8af994048721a954b68e3c) egy visszatérhető oktatási témát mutat. Elképzelhető, bár kevéssé valószínű, hogy a DfE határidőig új címet tesz közzé, amelyben szóhatáron szerepel a „Reception quality” és a „launch” jelölő. A többi friss DfE- és DWP-cím (7bb7f38de68a495622883fdc21c7f4f3–f3148a25e49254d2647bb919b92a7437, 30cd3b8fff624f4fbcb7a84a23f8fdd6) nem ad erősebb jelzést. A valószínűségek az új, megfelelő című bejegyzés megjelenésére vonatkoznak.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}

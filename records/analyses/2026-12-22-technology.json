@@ -1,0 +1,29 @@
+{
+  "analyzed_at": "2026-12-22T09:10:13.221974+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új GitHub-közlések két Claude-modell Copilotban való általános elérhetőségéről, e-mailes értesítések javításáról, valamint az issue-idővonal előnézetének alapértelmezett bekapcsolásáról számolnak be. Ezek közölt termék- és funkcióváltozások; használatuk vagy hatásuk nem bizonyítható. A többi új megfigyelésből nem állapítható meg egyértelmű további változás. Kaggle-adat és Epoch AI-pillanatkép nincs, ezért ezekben nincs értelmezhető változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "dadde3ce45f5f55edfd3efd1a3e41c3d",
+    "7cf61b38c9686aa4cb7f090a4f087d7b",
+    "ec596041db3c3ff0f41fdc8afe6f4dab"
+  ],
+  "forecast_status": "duplicate_open",
+  "id": "2026-12-22-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-22",
+  "topic": "technology",
+  "uncertainty": "A közlések nem igazolják, hogy a felhasználók milyen mértékben vették igénybe az új vagy módosított funkciókat, és azok milyen hatással jártak. Kaggle-idősorok nem szerepelnek; ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória és időszak szerinti összehasonlítás sem végezhető."
+}

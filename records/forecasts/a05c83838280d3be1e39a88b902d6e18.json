@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-22-economy",
+  "baseline": {
+    "10": 0.5,
+    "20": 0.5,
+    "3": 0.5,
+    "5": 0.5
+  },
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "Az ECB későbbi címei lehet, hogy nem említik újra az uniós prudenciális keretet, és az „economic bulletin” jelölővel való együttes címelőfordulás különösen bizonytalan.",
+  "critic": "Az „EU prudential framework” megnevezett tárgyként szerepel az ECB egyik címében (288afcfe3fd18862eac98656da783f96), így egy későbbi címben az „economic bulletin” jelölővel együtt is értelmes és ellenőrizhető esemény. A közös előfordulás bizonytalan, de ez önmagában nem indok az elutasításra.",
+  "deadlines": {
+    "10": "2027-01-01T09:11:21.815315+00:00",
+    "20": "2027-01-11T09:11:21.815315+00:00",
+    "3": "2026-12-25T09:11:21.815315+00:00",
+    "5": "2026-12-27T09:11:21.815315+00:00"
+  },
+  "event": {
+    "marker": "economic bulletin",
+    "source_id": "ecb",
+    "subject": "EU prudential framework"
+  },
+  "evidence_ids": [
+    "288afcfe3fd18862eac98656da783f96",
+    "24f598a89b367218f0632f6c08ab0f65",
+    "5b81015cd577a268c59b7fa091cf5afb"
+  ],
+  "id": "a05c83838280d3be1e39a88b902d6e18",
+  "issued_at": "2026-12-22T09:11:21.815315+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.01,
+    "20": 0.02,
+    "3": 0.002,
+    "5": 0.005
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-22T09:10:54.957603+00:00",
+  "rationale": "Az „EU prudential framework” pontosan szerepel az ECB december 21-i címében (288afcfe3fd18862eac98656da783f96), és egy későbbi gazdasági közleményben a téma visszatérése elképzelhető. Az esemény feltétele azonban az, hogy egy új cím a tárgyat és az „economic bulletin” jelölőt is tartalmazza; ezt a rendelkezésre álló adatok nem támasztják alá. Az 24f598a89b367218f0632f6c08ab0f65 és 5b81015cd577a268c59b7fa091cf5afb ugyanazon a napon megjelent, dátumozott ECB-bejegyzések, amelyek más témák cím szerinti visszatérését mutatják.",
+  "resolution_hosts": [
+    "www.ecb.europa.eu"
+  ],
+  "rules_version": "3",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "economy"
+}
