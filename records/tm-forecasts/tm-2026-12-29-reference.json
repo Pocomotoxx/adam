@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-22T00:46:58.447973+00:00",
+  "id": "tm-2026-12-29-reference",
+  "input_closed_at": "2026-12-22T00:46:58.447973+00:00",
+  "input_sha256": "eafeedb1fedd9d721ceee0fb15d64390d98dce415bc9f999ce3c24e7378105c9",
+  "observations_counted": 10,
+  "probabilities": {
+    "attacked_ca_top3": 0.833333,
+    "attacked_il_top5": 0.25,
+    "attacked_jp_top5": 0.75,
+    "botnets_ge_22": 0.666667,
+    "scanners_ge_58": 0.333333,
+    "web_ge_19": 0.583333
+  },
+  "questions_version": 2,
+  "reasoning": null,
+  "schema_version": 1,
+  "series": "reference",
+  "status": "valid",
+  "target_date": "2026-12-29",
+  "variant": "reference",
+  "workflow_run": "50938311251"
+}
