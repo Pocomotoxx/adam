@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-22T00:47:04.128148+00:00",
+  "id": "tm-2026-12-29-model",
+  "input_closed_at": "2026-12-22T00:46:58.447973+00:00",
+  "input_sha256": "eafeedb1fedd9d721ceee0fb15d64390d98dce415bc9f999ce3c24e7378105c9",
+  "model": {
+    "model": "gpt-6-luna",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "958b9b31d1363e4af31c9e0e841d7ab5c190d7b82aa23b7ea63d72c84ea73e95",
+    "provider": "openai"
+  },
+  "observations_counted": 10,
+  "probabilities": {
+    "attacked_ca_top3": 0.86,
+    "attacked_il_top5": 0.22,
+    "attacked_jp_top5": 0.78,
+    "botnets_ge_22": 0.72,
+    "scanners_ge_58": 0.28,
+    "web_ge_19": 0.63
+  },
+  "questions_version": 2,
+  "reasoning": "A gyakoriságokat vettem alapul, és csak mérsékelten igazítottam a becsléseken a közelmúltbeli sorozatok irányába. A kis minta miatt a tartósnak látszó mintázatok sem indokolnak nagy elmozdulást.",
+  "request_sha256": "eafeedb1fedd9d721ceee0fb15d64390d98dce415bc9f999ce3c24e7378105c9",
+  "schema_version": 1,
+  "series": "bc36dac8ea588d0e",
+  "status": "valid",
+  "target_date": "2026-12-29",
+  "usage": {
+    "completion_tokens": 345,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 203,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens": 1202,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1199,
+      "cached_tokens": 0
+    },
+    "total_tokens": 1547
+  },
+  "variant": "model",
+  "workflow_run": "50938311251"
+}
