@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-23T17:58:37.068734+00:00",
+  "evaluation_ids": [
+    "0b8ec1544a0261a2316bbc4a4014f345",
+    "17163bf7cc9b7bc5c9bc1bab923a6e09",
+    "3cd6c0bd527d24a4a7436be04343bed3"
+  ],
+  "finding": "Megfigyelt hiba: mindhárom értékelés „no” kimenetű, és a Brier-pontszám jóval alacsonyabb az alapértéknél: 0b8ec1544a0261a2316bbc4a4014f345: 0,0016 vs. 0,25; 17163bf7cc9b7bc5c9bc1bab923a6e09: 0,0004 vs. 0,11111111; 3cd6c0bd527d24a4a7436be04343bed3: 0,0001 vs. 0,25. A bemeneti adatokból nem állapítható meg, hogy ez a korábbi előrejelzés mely konkrét hibájából ered.",
+  "id": "e890ec1049a5c2748ec783abc94c19d5",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "possible_cause": "Lehetséges magyarázat, hogy a nagyon alacsony valószínűségek a kimenetekhez jól illeszkedtek, miközben a kritika a terméknevek és a címfeltételek értelmezhetőségére összpontosított, nem pedig a bekövetkezés valószínűségére: dd511eed3c8a56502f09ff150e374a10, aa3b465d755bff11d5a8fd49943471dc, 1e1d305fd71fb43495997edfab5df9b4. Az előrejelzések a közelmúltbeli említésekből és általános termékaktivitásból következtettek, közvetlen, közelgő bejegyzésre utaló bizonyíték nélkül: 9d2d1f3bf0349f772521d8d02c9a09a8, 202666fcbef457eecfcaf980de8c67fd, 264836be9c542afa2af264a499569753, f86d1c0b94d7a47e2002d0b03ccc6c67, 9e6cff83285721d3337daeafda2a39ab, 3f57b28a4acc7084398464dc65078c1e, c184fe7571774bdf83d8b32ebd44d4d8. Ez lehetséges magyarázat, nem igazolt hiba.",
+  "prompt_version": "1.6",
+  "schema_version": 1,
+  "suggestion": "Ellenőrizhető javítás: a következő értékelésnél a forrás lefedettségét és a határidőig megjelent címeket külön rögzíteni, majd ellenőrizni, hogy a címben a megadott tárgy és jelölő egyaránt szerepel-e. Az „új bejegyzés” időbeli feltételét is pontosan alkalmazni kell; az értékelések határideje után végzett ellenőrzés önmagában nem bizonyítja, hogy a határidő előtt történt-e közzététel: 0b8ec1544a0261a2316bbc4a4014f345, 17163bf7cc9b7bc5c9bc1bab923a6e09, 3cd6c0bd527d24a4a7436be04343bed3."
+}

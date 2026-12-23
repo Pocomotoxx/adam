@@ -80,6 +80,7 @@ A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontoz
 
 ## Hibaanalízis
 
+- Megfigyelt hiba: mindhárom értékelés „no” kimenetű, és a Brier-pontszám jóval alacsonyabb az alapértéknél: 0b8ec1544a0261a2316bbc4a4014f345: 0,0016 vs. 0,25; 17163bf7cc9b7bc5c9bc1bab923a6e09: 0,0004 vs. 0,11111111; 3cd6c0bd527d24a4a7436be04343bed3: 0,0001 vs. 0,25. A bemeneti adatokból nem állapítható meg, hogy ez a korábbi előrejelzés mely konkrét hibájából ered. [Részletek](records/reviews/e890ec1049a5c2748ec783abc94c19d5.json)
 - Megfigyelt eredményként mind a négy esemény „nem” lett, a Brier-pontszámok pedig mind jobbak a 0,25-ös alapértéknél; ezért az értékelés önmagában nem mutat előrejelzési hibát. Ugyanakkor a „covered\_no\_match” indok mellett nincs rögzített forráslista, így a lefedettség és a keresés teljessége ezekből az adatokból nem ellenőrizhető. [Részletek](records/reviews/771572c8a924c02bf19907a049ea3dcd.json)
 - Mind a négy értékelés „no” kimenetelt és a megadott alacsony valószínűségekhez illő, kedvező Brier-pontszámot rögzít. A megfigyelt korlát az, hogy a bizonyítékmező mindegyiknél „covered\_no\_match”, de nem tartalmaz hivatkozható forrást; a kimenetel ezért a közölt adatokból önállóan nem ellenőrizhető. Az ellenőrzés mind a négy esetben a határidő után történt. [Részletek](records/reviews/2d20b4340f84b5c16972ea8b0788bb48.json)
 
