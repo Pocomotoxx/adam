@@ -4,7 +4,7 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 2, lezárt élő értékelés (nap és változat párok): 2
+- Esedékes (kiadott és lejárt) nap: 2, lezárt élő értékelés (nap és változat párok): 4
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
 - Hibás modellválasz: 2, hiányzó modellválasz: 0
@@ -15,7 +15,8 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 | Változat | Sorozat | Lezárt nap | Brier (fő) | Brier (euro) | Eltérés (fő) | Eltérés (euro) | Kerülő találat | Mind kikerülve |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | `628a59a466bf2baa` | 1 | 0.090000 | 0.138878 | 0.000000 | 0.000000 | 1.00 | 0/1 |
-| reference | `reference` | 1 | 0.090000 | 0.138878 | 0.000000 | 0.000000 | 1.00 | 0/1 |
+| b | `57207a3acd45c0fd` | 1 | 0.090000 | 0.138878 | 0.000000 | 0.000000 | 1.00 | 0/1 |
+| reference | `reference` | 2 | 0.090000 | 0.138894 | 0.000000 | 0.000000 | 1.50 | 0/2 |
 
 A tisztességes referencia Brier-pontja 0.0900 (fő) és 0.1389 (euro); a kisebb a jobb. A 'kerülő szelvény' a legkevésbé valószínűnek becsült 5 fő + 2 euroszám. Tiszta szerencséből a találatszám várható értéke 0.83, és a húzás 39%-ában egyetlen talált szám sincs — tehát a 'mind kikerülve' önmagában főleg szerencse, nem képesség.
 
@@ -25,7 +26,7 @@ Még nincs közös, élő A–B húzás.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-22T00:30:29.447327+00:00 (ok), sorok: 884, dátum nélküli régi sor: 0, érvénytelen: 0
+- Utolsó letöltés: 2026-12-23T03:35:45.002495+00:00 (ok), sorok: 885, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-22T00:30:29.447327+00:00
+Készült: 2026-12-23T03:35:45.002495+00:00

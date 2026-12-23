@@ -1,0 +1,33 @@
+{
+  "avoid_euro": [
+    1,
+    2
+  ],
+  "avoid_hits": 1,
+  "avoid_main": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "avoided_all": false,
+  "date": "2026-12-22",
+  "euro_brier": 0.13887778,
+  "euro_deviation": 2.2e-09,
+  "euro_excess_brier": -1.11089e-05,
+  "evaluated_at": "2026-12-23T03:35:45.002495+00:00",
+  "forecast_id": "ej-2026-12-22-b",
+  "id": "ej-eval-26ff91e74c207a578ad0",
+  "live": true,
+  "live_reason": "ok",
+  "main_brier": 0.09,
+  "main_deviation": 0.0,
+  "main_excess_brier": -0.0,
+  "publication_id": "ej-pub-7e804adfd17e-24198222",
+  "result_id": "ej-2026-12-22-f9572eb8e44a",
+  "schema_version": 1,
+  "series": "57207a3acd45c0fd",
+  "supersedes": null,
+  "variant": "b"
+}
