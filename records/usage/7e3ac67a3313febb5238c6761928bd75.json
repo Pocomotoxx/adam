@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-23T10:26:29.531913+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 1066,
+      "cached_tokens": 0,
+      "completion_tokens": 439,
+      "prompt_tokens": 1069,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 3217,
+      "cached_tokens": 0,
+      "completion_tokens": 643,
+      "prompt_tokens": 3220,
+      "role": "reviewer"
+    },
+    {
+      "cache_write_tokens": 3141,
+      "cached_tokens": 0,
+      "completion_tokens": 254,
+      "prompt_tokens": 3144,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3765,
+      "cached_tokens": 0,
+      "completion_tokens": 526,
+      "prompt_tokens": 3768,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 4408,
+      "cached_tokens": 0,
+      "completion_tokens": 392,
+      "prompt_tokens": 4411,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 5182,
+      "cached_tokens": 0,
+      "completion_tokens": 418,
+      "prompt_tokens": 5185,
+      "role": "forecaster"
+    },
+    {
+      "cache_write_tokens": 2678,
+      "cached_tokens": 0,
+      "completion_tokens": 416,
+      "prompt_tokens": 2681,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3435,
+      "cached_tokens": 0,
+      "completion_tokens": 626,
+      "prompt_tokens": 3438,
+      "role": "forecaster"
+    }
+  ],
+  "id": "7e3ac67a3313febb5238c6761928bd75",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "51309041807"
+}

@@ -1,0 +1,34 @@
+{
+  "analyzed_at": "2026-12-23T10:26:29.531913+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új közlések jelentek meg a hideg időjárási támogatás becsléseiről Angliában és Walesben, a kisgyermekkori intézmények digitális eszközökkel, MI-vel és adatvédelemmel kapcsolatos útmutatásáról, valamint több állami digitális szolgáltatás értékeléséről. Egy korábbi gyermekvédelmi irányelv visszavonását is jelzik. Ezekből társadalmi kimenetek változása nem bizonyítható; nincs értelmezhető, összehasonlítható eredményadat.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "adcb67ab220d67f9a23554f39d3a66a5",
+    "4737b99a1ea5dd27c3ee3cff090a631c",
+    "aa36754679153a0a4eff39388d8b44fb",
+    "663859d1f4716c9511d1a063fa5316cf",
+    "3a69cd113e7578adc4f6aa565e277f14",
+    "bbb0249c9b74635ff12e060c5f38cf21",
+    "bf10521a8cd59fb7a41f18b5a302a4bb",
+    "30cd3b8fff624f4fbcb7a84a23f8fdd6"
+  ],
+  "forecast_status": "duplicate_open",
+  "id": "2026-12-23-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "3",
+  "schema_version": 1,
+  "slot": "2026-12-23",
+  "topic": "society",
+  "uncertainty": "A támogatási adatok becslések, a szolgáltatási közlések pedig értékeléseket vagy útmutatást ismertetnek, nem mérhető társadalmi eredményeket. Aktuális Kaggle-idősor és Epoch AI-pillanatkép nincs megadva. A korábbi Kaggle-idősoroknál csak az első és az utolsó év ismert, ezért a köztes alakulásuk nem követhető."
+}
