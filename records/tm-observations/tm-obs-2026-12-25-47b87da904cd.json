@@ -1,0 +1,100 @@
+{
+  "attacked": [
+    "US",
+    "IN",
+    "CA",
+    "AU",
+    "JP"
+  ],
+  "counts": {
+    "anonymizers": 1,
+    "botnets": 25,
+    "dDosAttackers": 1,
+    "intruders": 1,
+    "ioTBotnets": 1,
+    "scanners": 54,
+    "webAttackers": 19
+  },
+  "date": "2026-12-25",
+  "extra": {
+    "attacked_hour": [
+      {
+        "name": "US",
+        "value": 8
+      },
+      {
+        "name": "IN",
+        "value": 4
+      },
+      {
+        "name": "CA",
+        "value": 4
+      },
+      {
+        "name": "JP",
+        "value": 3
+      },
+      {
+        "name": "AU",
+        "value": 3
+      }
+    ],
+    "attackers_day": [
+      {
+        "name": "US",
+        "value": 51
+      },
+      {
+        "name": "FR",
+        "value": 6
+      },
+      {
+        "name": "DE",
+        "value": 6
+      },
+      {
+        "name": "CA",
+        "value": 6
+      },
+      {
+        "name": "GB",
+        "value": 5
+      }
+    ],
+    "attackers_hour": [
+      {
+        "name": "US",
+        "value": 55
+      },
+      {
+        "name": "DE",
+        "value": 6
+      },
+      {
+        "name": "GB",
+        "value": 6
+      },
+      {
+        "name": "CA",
+        "value": 4
+      },
+      {
+        "name": "FR",
+        "value": 4
+      }
+    ]
+  },
+  "first_seen_at": "2026-12-24T23:38:51.467510+00:00",
+  "id": "tm-obs-2026-12-25-47b87da904cd",
+  "outcomes": {
+    "attacked_ca_top3": true,
+    "attacked_il_top5": false,
+    "attacked_jp_top5": true,
+    "botnets_ge_22": true,
+    "scanners_ge_58": false,
+    "web_ge_19": true
+  },
+  "parser_version": 2,
+  "schema_version": 1,
+  "supersedes": null
+}
