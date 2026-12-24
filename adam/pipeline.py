@@ -4,7 +4,7 @@ from .core import HORIZONS, ROLES, TOPICS, daily_slot, identifier, instant, time
 from .datasets import collect_datasets, context_for_topic
 from .epoch import baseline_context, publish_baseline
 from .evaluation import (
-    baseline,
+    baselines,
     capture_matches,
     current_evaluations,
     evaluate,
@@ -28,8 +28,9 @@ ANALYSIS_LIMIT = 1200
 SUBJECT_WORDS = 6
 # Version of the rules the code itself applies (what gets accepted, what counts as support). Raise it
 # whenever such a rule changes, so records made under different rules are not compared blindly.
-# Records without the field predate version 2.
-RULES_VERSION = "3"
+# Records without the field predate version 2. Version 4: the baseline looks at the subject and the
+# marker together, no longer at the marker alone.
+RULES_VERSION = "4"
 PRESS_MAX_AGE_DAYS = 7
 
 
@@ -394,8 +395,7 @@ class Pipeline:
             "topic": topic, "analysis_id": analysis_id, "event": event, "resolution_hosts": source["hosts"],
             "issued_at": timestamp(issued), "deadlines": {
                 str(day): timestamp(issued + timedelta(days=day)) for day in HORIZONS},
-            "probabilities": likelihoods, "baseline": {
-                str(day): baseline(topic, day, self.ledger, issued, source["id"], marker) for day in HORIZONS},
+            "probabilities": likelihoods, "baseline": baselines(self.ledger, topic, event, issued),
             "evidence_ids": refs, "rationale": rationale, "counterargument": counterargument,
             **({"claim_check": claim_check} if claim_check is not None else {}),
             "critic": public_text(verdict["reason"]), "model": self.model.name,
