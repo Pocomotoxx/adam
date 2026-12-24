@@ -26,7 +26,7 @@ Még nincs közös, élő A–B húzás.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-23T03:35:45.002495+00:00 (ok), sorok: 885, dátum nélküli régi sor: 0, érvénytelen: 0
+- Utolsó letöltés: 2026-12-24T13:42:27.577260+00:00 (ok), sorok: 885, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-23T03:35:45.002495+00:00
+Készült: 2026-12-24T13:42:27.577260+00:00
