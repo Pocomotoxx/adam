@@ -1,0 +1,12 @@
+{
+  "id": "4bdc3fb7570c477fedc9e4cd3b1c6fbd",
+  "markers": [],
+  "observed_at": "2026-12-24T03:28:06.741542+00:00",
+  "published_from": "2026-12-23T00:00:00.000000+00:00",
+  "published_through": "2026-12-23T00:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "openai",
+  "topic": "ai",
+  "updated_at": null,
+  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+}
