@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .core import HORIZONS, Ledger, instant, read_json, timestamp
-from .evaluation import baseline
+from .evaluation import baselines
 from .report import write_report
 
 REF = "refs/heads/ledger"
@@ -55,8 +55,8 @@ def apply_delta(ledger, patch, stage, now):
             record = {
                 **record, "proposal_at": generated, "issued_at": timestamp(issued),
                 "deadlines": {str(day): timestamp(issued + timedelta(days=day)) for day in HORIZONS},
-                "baseline": existing["baseline"] if existing else {
-                    str(day): baseline(record["topic"], day, ledger, issued) for day in HORIZONS},
+                "baseline": existing["baseline"] if existing else baselines(
+                    ledger, record["topic"], record["event"], issued),
             }
         ledger.put(kind, key, record)
 

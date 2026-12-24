@@ -1,13 +1,14 @@
+import math
 import re
 import unicodedata
 from collections import defaultdict
 from datetime import timedelta
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from .core import HORIZONS, canonical_url, identifier, instant, timestamp
 
 BASELINE_WINDOW_DAYS = 180
-BASELINE_MIN_DAYS = 10
+BASELINE_MIN_TITLES = 20
 
 
 def normalize(value):
@@ -35,38 +36,49 @@ def current_evaluations(ledger, as_of=None):
             for item in records if item["id"] not in replaced}
 
 
-def marker_daily_rate(ledger, source_id, marker, as_of):
-    """Over a trailing window, the share of this source's observed days on which a title carrying
-    this marker appeared. Only observations recorded since marker capture began count (they have a
-    "markers" field), so the pre-capture history does not read as zero-marker days."""
+def event_daily_rate(ledger, event, as_of):
+    """How many new titles a day are expected to name the event's subject and carry its marker, or
+    None while too few titles are known: how often the subject turns up, times the share of the
+    source's titles with the marker.
+
+    The ledger stores no titles, so the subject is looked up in the page address, whose words follow
+    the title on most sources. It counts at least once, because a forecast subject is always copied
+    from a title the source has printed. Only observations recorded since marker capture began (they
+    have a "markers" field) count for the marker share, so older ones do not read as marker-free."""
     start = as_of - timedelta(days=BASELINE_WINDOW_DAYS)
-    observed_days, marker_days = set(), set()
+    first, named, marked = as_of, set(), {}
     for item in ledger.records("observations"):
-        if item["source_id"] != source_id or "markers" not in item:
+        if item["source_id"] != event["source_id"] or instant(item["observed_at"]) > as_of:
             continue
         when = instant(item.get("published_from") or item["observed_at"])
         if not start <= when <= as_of:
             continue
-        observed_days.add(when.date())
-        if marker in item["markers"]:
-            marker_days.add(when.date())
-    return len(marker_days), len(observed_days)
+        first, url = min(first, when), item["url"]
+        if title_contains(unquote(urlsplit(url).path), event["subject"]):
+            named.add(url)
+        if "markers" in item:
+            marked[url] = marked.get(url, False) or event["marker"] in item["markers"]
+    if len(marked) < BASELINE_MIN_TITLES:
+        return None
+    days = max(1, (as_of - first).total_seconds() / 86400)
+    return max(1, len(named)) / days * (1 + sum(marked.values())) / (2 + len(marked))
 
 
-def baseline(topic, horizon, ledger, as_of, source_id=None, marker=None):
-    """How often the forecast event would occur by chance. When enough per-day history exists for
-    the source and marker, it is the chance that a matching title appears within the horizon, from
-    the daily appearance rate: 1 - (1 - p)^horizon. Otherwise it falls back to the topic's own
-    Laplace-smoothed rate of resolved "yes" outcomes, which with no history is 0.5."""
-    if source_id and marker:
-        marker_days, observed_days = marker_daily_rate(ledger, source_id, marker, as_of)
-        if observed_days >= BASELINE_MIN_DAYS:
-            daily = (1 + marker_days) / (2 + observed_days)
-            return round(1 - (1 - daily) ** horizon, 8)
-    forecasts = {item["id"]: item for item in ledger.records("forecasts") if item["topic"] == topic}
-    scored = [item for (key, day), item in current_evaluations(ledger, as_of).items()
-              if key in forecasts and day == horizon and item["outcome"] in {"yes", "no"}]
-    return round((1 + sum(item["outcome"] == "yes" for item in scored)) / (2 + len(scored)), 8)
+def baselines(ledger, topic, event, as_of):
+    """Per horizon, how likely the forecast event is by chance: 1 - exp(-rate * days) from the
+    event's daily rate. Without enough titles it falls back to the topic's own Laplace-smoothed rate
+    of resolved "yes" outcomes, which with no history is 0.5. The analysis and the publication both
+    call this function, so the published baseline follows the same formula as the proposed one."""
+    rate = event_daily_rate(ledger, event, as_of)
+    if rate is not None:
+        return {str(day): round(1 - math.exp(-rate * day), 8) for day in HORIZONS}
+    topics = {item["id"]: item["topic"] for item in ledger.records("forecasts")}
+    result = {}
+    for horizon in HORIZONS:
+        scored = [item["outcome"] for (key, day), item in current_evaluations(ledger, as_of).items()
+                  if topics.get(key) == topic and day == horizon and item["outcome"] in {"yes", "no"}]
+        result[str(horizon)] = round((1 + scored.count("yes")) / (2 + len(scored)), 8)
+    return result
 
 
 def resolution_decisions(raw, forecasts, settings, now):
@@ -246,7 +258,7 @@ def scorecard(ledger):
 def version_scorecard(ledger):
     """The per-topic scorecard mixes forecasts from different models, prompt versions and rules
     versions. This breaks the scored cases down along those axes, so a change in any of them does
-    not hide inside one average. The baseline stays comparable across versions."""
+    not hide inside one average. The baseline formula itself changed with rules version 4."""
     forecasts = {item["id"]: item for item in ledger.records("forecasts")}
     groups = defaultdict(list)
     for (key, day), record in current_evaluations(ledger).items():

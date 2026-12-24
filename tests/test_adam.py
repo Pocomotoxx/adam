@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import tempfile
 import unittest
@@ -9,7 +10,7 @@ from xml.sax.saxutils import escape
 
 from adam import observer
 from adam.core import ROOT, TOPICS, Ledger, daily_slot, instant, read_json, timestamp
-from adam.evaluation import current_evaluations, evaluate, scorecard, window_covered
+from adam.evaluation import baselines, current_evaluations, evaluate, scorecard, window_covered
 from adam.feeds import govuk_publication, parse_feed, read_sources
 from adam.gitops import apply_delta, git, publish, snapshot
 from adam.learning import benchmark, verified_cases
@@ -115,7 +116,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(forecast["probabilities"], {"3": 0.2, "5": 0.4, "10": 0.6, "20": 0.8})
         self.assertEqual(forecast["baseline"]["3"], 0.5)
         for kind in ("forecasts", "analyses", "self-checks"):
-            self.assertEqual({item["rules_version"] for item in self.state.records(kind)}, {"3"}, kind)
+            self.assertEqual({item["rules_version"] for item in self.state.records(kind)}, {"4"}, kind)
         self.assertEqual(forecast["issued_at"], timestamp(START))
         self.assertEqual(self.model.roles[:4], ["self_check", "analyst", "forecaster", "critic"])
         observation, = self.state.records("observations")
@@ -542,8 +543,10 @@ class VersionScorecardTests(unittest.TestCase):
 
 
 class MarkerBaselineTests(unittest.TestCase):
-    """M9: observations keep the markers matched in the title (not the title), and the baseline
-    becomes the chance such a title appears within the horizon, from the per-day rate."""
+    """M9: observations keep the markers matched in the title (not the title), and the baseline is the
+    chance that a title with both the subject and the marker appears within the horizon."""
+
+    EVENT = {"source_id": "github", "subject": "GitHub CLI", "marker": "released"}
 
     def test_public_observation_keeps_matched_markers_without_the_title(self):
         from adam.feeds import public_observation
@@ -555,28 +558,72 @@ class MarkerBaselineTests(unittest.TestCase):
         self.assertEqual(public_observation({"title": "t"}, [])["markers"], [])  # recorded, none matched
         self.assertNotIn("markers", public_observation({"title": "t"}))  # pre-capture record
 
-    def build(self, observed_days, marker_days):
+    def build(self, titles, subject=0, marker=0):
+        """One title a day; the first `subject` of them name GitHub CLI, the first `marker` carry the marker."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         ledger = Ledger(Path(temp.name))
-        for index in range(observed_days):
-            when = timestamp(START + timedelta(days=index))
-            ledger.put("observations", f"o{index}", {
-                "source_id": "github", "topic": "technology", "published_from": when, "observed_at": when,
-                "markers": ["released"] if index < marker_days else []})
+        for index in range(titles):
+            self.observe(ledger, index, "github-cli-news" if index < subject else "other-news",
+                         ["released"] if index < marker else [])
         return ledger
 
-    def test_marker_frequency_sets_the_baseline_when_history_is_enough(self):
-        from adam.evaluation import baseline
-        ledger = self.build(15, 3)
-        daily = (1 + 3) / (2 + 15)
-        self.assertEqual(baseline("technology", 5, ledger, START + timedelta(days=20), "github", "released"),
-                         round(1 - (1 - daily) ** 5, 8))
+    def observe(self, ledger, index, slug, markers, **extra):
+        when = timestamp(START + timedelta(days=index))
+        ledger.put("observations", f"o{index}", {
+            "source_id": "github", "topic": "technology", "published_from": when, "observed_at": when,
+            "url": f"https://github.blog/changelog/{index}-{slug}/", "markers": markers, **extra})
 
-    def test_thin_history_falls_back_to_the_half_baseline(self):
-        from adam.evaluation import baseline
-        ledger = self.build(5, 2)
-        self.assertEqual(baseline("technology", 5, ledger, START + timedelta(days=20), "github", "released"), 0.5)
+    def expected(self, rate):
+        return {str(day): round(1 - math.exp(-rate * day), 8) for day in (3, 5, 10, 20)}
+
+    def test_the_baseline_needs_the_subject_and_the_marker_together(self):
+        ledger, now = self.build(40, subject=4, marker=10), START + timedelta(days=40)
+        self.assertEqual(baselines(ledger, "technology", self.EVENT, now), self.expected(4 / 40 * 11 / 42))
+        rare = baselines(ledger, "technology", {**self.EVENT, "subject": "Package firewall"}, now)
+        self.assertEqual(rare, self.expected(1 / 40 * 11 / 42))  # copied from a title, so seen at least once
+
+    def test_an_updated_page_counts_once_and_later_titles_do_not_count(self):
+        ledger, now = self.build(40, subject=4, marker=10), START + timedelta(days=40)
+        before = baselines(ledger, "technology", self.EVENT, now)
+        first = ledger.get("observations", "o0")
+        ledger.put("observations", "o0-updated", {key: value for key, value in first.items()
+                                                  if key not in {"id", "schema_version"}})
+        self.observe(ledger, 41, "github-cli-news", ["released"])
+        self.assertEqual(baselines(ledger, "technology", self.EVENT, now), before)
+
+    def test_too_few_titles_fall_back_to_the_topic_rate(self):
+        ledger = self.build(19, subject=5, marker=5)
+        self.assertEqual(set(baselines(ledger, "technology", self.EVENT, START + timedelta(days=20)).values()), {0.5})
+
+    def test_titles_from_before_marker_capture_do_not_count_for_the_marker(self):
+        ledger, now = self.build(40, subject=4, marker=10), START + timedelta(days=40)
+        for index in range(40):
+            record = {key: value for key, value in ledger.get("observations", f"o{index}").items()
+                      if key not in {"id", "schema_version", "markers"}}
+            ledger.put("observations", f"old{index}", {**record, "url": f"https://github.blog/changelog/old-{index}/"})
+        self.assertEqual(baselines(ledger, "technology", self.EVENT, now), self.expected(4 / 40 * 11 / 42))
+
+    def published(self, ledger, now):
+        """Publish the same proposed forecast the way the publish job does, and read it back."""
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        delta = Ledger(Path(temp.name))
+        delta.put("forecasts", "f1", {
+            "topic": "technology", "event": self.EVENT, "issued_at": timestamp(START + timedelta(days=39)),
+            "deadlines": {}, "baseline": {}})
+        apply_delta(ledger, delta.output, "analyze", now)
+        return ledger.get("forecasts", "f1")
+
+    def test_publication_keeps_the_event_baseline(self):
+        ledger, issued = self.build(40, subject=4, marker=10), START + timedelta(days=40)
+        self.assertEqual(self.published(ledger, issued)["baseline"], self.expected(4 / 40 * 11 / 42))
+
+    def test_republication_does_not_change_the_baseline(self):
+        ledger, issued = self.build(40, subject=4, marker=10), START + timedelta(days=40)
+        first = self.published(ledger, issued)
+        self.observe(ledger, 41, "github-cli-news", ["released"])
+        self.assertEqual(self.published(ledger, issued + timedelta(days=2)), first)
 
 
 class FeedOrderingTests(unittest.TestCase):
