@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-24-ai",
+  "baseline": {
+    "10": 0.00489744,
+    "20": 0.00977089,
+    "3": 0.00147176,
+    "5": 0.00245172
+  },
+  "claim_check": {
+    "checked": 4,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A téma üzleti jelentősége ellenére nincs bizonyíték arra, hogy a következő 20 napban új, a kiválasztott jelölőt tartalmazó cím jelenik meg; a bejelentés önmagában nem jelez közeli ismételt közlést.",
+  "critic": "Az 0fabdaf273d34cd4e664089897e804db igazolja, hogy az OpenAI nemrég közölt címet a ChatGPT for Financial Services témájában. Egy új, „available” jelölőt is tartalmazó cím ennél a forrásnál értelmes és ellenőrizhető esemény; a rövid távú esély alacsony, de a bizonytalanság önmagában nem indok az elutasításra.",
+  "deadlines": {
+    "10": "2027-01-03T11:43:04.941165+00:00",
+    "20": "2027-01-13T11:43:04.941165+00:00",
+    "3": "2026-12-27T11:43:04.941165+00:00",
+    "5": "2026-12-29T11:43:04.941165+00:00"
+  },
+  "event": {
+    "marker": "available",
+    "source_id": "openai",
+    "subject": "ChatGPT for Financial Services"
+  },
+  "evidence_ids": [
+    "0fabdaf273d34cd4e664089897e804db"
+  ],
+  "id": "0ca3b54b8a579edde888947cfee99e1e",
+  "issued_at": "2026-12-24T11:43:04.941165+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.03,
+    "20": 0.06,
+    "3": 0.01,
+    "5": 0.02
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-24T11:42:30.919156+00:00",
+  "rationale": "A 2026. december 22-i dátumú 0fabdaf273d34cd4e664089897e804db bejegyzés címe a ChatGPT pénzügyi szolgáltatásokra szánt változatát emeli ki. Ez visszatérő terméktéma lehet, ezért elképzelhető egy új, a „available” jelölőt is tartalmazó cím, de a rövid távú esély alacsony. Háttérként az Epoch AI 2024–2025-ös teljes modellmegjelenéseinek előre kiszámolt változása −37,02% (5e442dfd1524bc3f379bae1acf71595e); ez nem közvetlen előrejelzője az OpenAI közlésének.",
+  "resolution_hosts": [
+    "openai.com",
+    "www.openai.com"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "ai"
+}

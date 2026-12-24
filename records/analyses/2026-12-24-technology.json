@@ -1,0 +1,34 @@
+{
+  "analyzed_at": "2026-12-24T11:41:58.621531+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új GitHub-közlések több titokészlelési bővítést jeleznek: új szolgáltatóspecifikus detektorokat, valamint általános mintákra vonatkozó riasztásokat a nyilvános monitorozásban. Ez a funkciók közölt bővülését bizonyítja, tényleges használatukat vagy hatásukat nem. A többi új megfigyelésből nem állapítható meg egyértelmű technológiai változás. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs értelmezhető változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "15c82153a12a816c7398cb241657a3e9",
+    "e2e9d8f69c8690c38276789846087069",
+    "98e26acbe73095fb64ef166400e01c36",
+    "4b1ecbc425c310f1061d3de7f9531372",
+    "381398040321390eabe340cc34a999d0",
+    "bddb5d0c1ed2eea32ced897dbbbecd1b",
+    "eba3341225235a7806bd64cd29d1ea83",
+    "ab48b12f90e2e949700e6d2566a7ff02"
+  ],
+  "forecast_status": "0beecf8e099153008960e599e29f3ca8",
+  "id": "2026-12-24-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2026-12-24",
+  "topic": "technology",
+  "uncertainty": "A közlések nem mutatják meg, hogy a detektorok milyen eredményességgel működnek, vagy milyen gyakran veszik igénybe őket. Kaggle-idősor nincs; az ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória és időszak szerinti összehasonlítás nem végezhető."
+}

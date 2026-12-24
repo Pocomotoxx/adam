@@ -1,0 +1,54 @@
+{
+  "analysis_id": "2026-12-24-technology",
+  "baseline": {
+    "10": 0.04621963,
+    "20": 0.09030301,
+    "3": 0.01409626,
+    "5": 0.0233832
+  },
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A GitHubon a közelmúltban több, titokészleléshez kapcsolódó közlemény jelent meg (15c82153a12a816c7398cb241657a3e9, e2e9d8f69c8690c38276789846087069, 98e26acbe73095fb64ef166400e01c36), de ezek nem jeleznek előre kiadást vagy „released” című bejegyzést. Lehetséges, hogy a következő 20 napban nem jelenik meg ilyen cím.",
+  "critic": "A GitHubon rendszeresen jelennek meg Secret scanninggel kapcsolatos címek (15c82153a12a816c7398cb241657a3e9, e2e9d8f69c8690c38276789846087069), így a tárgy és a „released” jelölő együtt is alkothat ellenőrizhető új címet a határidőig. Közvetlen előrejelzés nincs, ezért az esemény bizonytalan.",
+  "deadlines": {
+    "10": "2027-01-03T11:43:04.941165+00:00",
+    "20": "2027-01-13T11:43:04.941165+00:00",
+    "3": "2026-12-27T11:43:04.941165+00:00",
+    "5": "2026-12-29T11:43:04.941165+00:00"
+  },
+  "event": {
+    "marker": "released",
+    "source_id": "github",
+    "subject": "Secret scanning"
+  },
+  "evidence_ids": [
+    "15c82153a12a816c7398cb241657a3e9",
+    "e2e9d8f69c8690c38276789846087069",
+    "98e26acbe73095fb64ef166400e01c36"
+  ],
+  "id": "0beecf8e099153008960e599e29f3ca8",
+  "issued_at": "2026-12-24T11:43:04.941165+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.02,
+    "20": 0.04,
+    "3": 0.005,
+    "5": 0.01
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-24T11:42:20.562926+00:00",
+  "rationale": "A GitHub 2026-12-23-i bejegyzése új Secret scanning detektorokról szól (15c82153a12a816c7398cb241657a3e9); a 2026-12-22-i bejegyzések is rokon fejlesztéseket mutatnak (e2e9d8f69c8690c38276789846087069, 98e26acbe73095fb64ef166400e01c36). Ez visszatérő témává teszi a „Secret scanning” tárgyat, ezért elképzelhető, hogy új bejegyzés címében a „released” jelölővel együtt szerepel, bár erre nincs közvetlen előrejelzés.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}
