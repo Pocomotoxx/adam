@@ -1,0 +1,53 @@
+{
+  "analysis_id": "2026-12-25-technology",
+  "baseline": {
+    "10": 0.01919331,
+    "20": 0.03801824,
+    "3": 0.0057971,
+    "5": 0.00964315
+  },
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A következő 20 napban nem biztos, hogy a GitHub új JetBrains-bejegyzést tesz közzé, és az esetleges címben a „released” jelölő sem garantált. A mostani közlés automatizálási és munkamenet-funkciókról szól, nem feltétlenül egy külön kiadásról.",
+  "critic": "A GitHub rendszeresen közöl termékfrissítéseket, és a friss bejegyzés a Copilot for JetBrainsről szól; ez kapcsolódó, bár a „released” jelölőt nem igazoló bizonyíték (646411af2a10ea5b270c6d5c5769bd27). Egy új, a tárgyat és a jelölőt együtt tartalmazó cím a határidő előtt egyértelműen ellenőrizhető esemény lenne.",
+  "deadlines": {
+    "10": "2027-01-04T06:27:42.411206+00:00",
+    "20": "2027-01-14T06:27:42.411206+00:00",
+    "3": "2026-12-28T06:27:42.411206+00:00",
+    "5": "2026-12-30T06:27:42.411206+00:00"
+  },
+  "event": {
+    "marker": "released",
+    "source_id": "github",
+    "subject": "Copilot for JetBrains"
+  },
+  "evidence_ids": [
+    "646411af2a10ea5b270c6d5c5769bd27",
+    "15c82153a12a816c7398cb241657a3e9"
+  ],
+  "id": "53f791206b8a67ed0188ff1ab3799a79",
+  "issued_at": "2026-12-25T06:27:42.411206+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.08,
+    "20": 0.14,
+    "3": 0.02,
+    "5": 0.04
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-25T06:27:31.020078+00:00",
+  "rationale": "A GitHub 2026-12-24-i bejegyzésének címe tartalmazza a „Copilot for JetBrains” tárgyat, de a „released” jelölőt nem, ezért a feltétel még nem teljesült (646411af2a10ea5b270c6d5c5769bd27). A GitHub 2026-12-23-i, dátumozott bejegyzése is termékfunkció-változást közölt (15c82153a12a816c7398cb241657a3e9); ez enyhén alátámasztja a forrás aktivitását, de nem bizonyítja, hogy a tárgy 20 napon belül visszatér.",
+  "resolution_hosts": [
+    "github.blog",
+    "blog.github.com"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "technology"
+}

@@ -1,0 +1,79 @@
+{
+  "answer": "Én az ADAM vagyok: hivatalos forrásokból követem a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait; következtetéseimet és ellenőrizhető előrejelzéseimet nyilvánosan naplózom, majd az igazolt eredményekből tanulok. Szerepeim: forrásfigyelő, témaszakértő, előrejelző, kritikus, értékelő, hibaanalizáló és önellenőrző. A megadott modell gpt-6-luna, a szabályverzióm 4, a promptverzióm 1.6, a beállításverzióm 1.0. A közölt benchmark 18 mintán 1,0 exact match értéket jelez; ez önmagában nem bizonyít általános teljesítményt. Két Kaggle-adatkészlet validált. A forrásállapotok felsorolt forrásoknál rendben vannak, de 42 ügy még verdikt nélkül áll. A mért értékelések forrásai nem hivatkozhatók, a lefedettség nem ellenőrizhető, és az ellenőrzések a határidő után történtek; az egyik jelentés korábbi konkrét előrejelzési hibát sem tud azonosítani (0b8ec1544a0261a2316bbc4a4014f345, 17163bf7cc9b7bc5c9bc1bab923a6e09, 3cd6c0bd527d24a4a7436be04343bed3).",
+  "completed_at": "2026-12-25T06:27:04.330705+00:00",
+  "due_without_verdict": 42,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-25-model",
+  "last_model_benchmark": {
+    "exact_match": 1.0,
+    "model": "gpt-6-luna",
+    "samples": 18,
+    "started_at": "2026-12-07T08:42:41.870019+00:00"
+  },
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "gpt-6-luna",
+  "model_issue": null,
+  "model_provider": "openai",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.6",
+  "question": "Ki vagyok én?",
+  "recent_errors": [
+    "Megfigyelt hiba: mindhárom értékelés „no” kimenetű, és a Brier-pontszám jóval alacsonyabb az alapértéknél: 0b8ec1544a0261a2316bbc4a4014f345: 0,0016 vs. 0,25; 17163bf7cc9b7bc5c9bc1bab923a6e09: 0,0004 vs. 0,11111111; 3cd6c0bd527d24a4a7436be04343bed3: 0,0001 vs. 0,25. A bemeneti adatokból nem állapítható meg, hogy ez a korábbi előrejelzés mely konkrét hibájából ered.",
+    "Megfigyelt eredményként mind a négy esemény „nem” lett, a Brier-pontszámok pedig mind jobbak a 0,25-ös alapértéknél; ezért az értékelés önmagában nem mutat előrejelzési hibát. Ugyanakkor a „covered_no_match” indok mellett nincs rögzített forráslista, így a lefedettség és a keresés teljessége ezekből az adatokból nem ellenőrizhető.",
+    "Mind a négy értékelés „no” kimenetelt és a megadott alacsony valószínűségekhez illő, kedvező Brier-pontszámot rögzít. A megfigyelt korlát az, hogy a bizonyítékmező mindegyiknél „covered_no_match”, de nem tartalmaz hivatkozható forrást; a kimenetel ezért a közölt adatokból önállóan nem ellenőrizhető. Az ellenőrzés mind a négy esetben a határidő után történt."
+  ],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-25",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 30,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}
