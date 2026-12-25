@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-25T20:39:39.909864+00:00",
+  "evaluation_ids": [
+    "6fb1b48d9f8c6e3227f4b1c5ca4c6732",
+    "daaee0e26a040bf199302db0aa20d7d5",
+    "ecc9752dc9958c81652c0b4b9c4178b5"
+  ],
+  "finding": "Megfigyelt eredmény: mindhárom esemény kimenetele „no”, a Brier-pontszámok pedig jóval alacsonyabbak a megadott alapértékeknél. Az értékelések a határidők után készültek, így az időzítés önmagában nem magyaráz eltérést. (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5)",
+  "id": "0b37b92ef79f0312d9e4f4247a90d316",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "possible_cause": "Nincs látható téves kimeneti előrejelzés. Lehetséges gyenge pont, hogy a friss, de csak kapcsolódó termékhírekből a becslések mégis némi esélyt vezettek le egy új, pontos tárgyat és jelölőt tartalmazó címre. A közvetlen jelzés hiányát mindhárom indoklás felismerte; a megfigyelt „no” ezt az óvatosságot támasztja alá. (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5)",
+  "prompt_version": "1.6",
+  "schema_version": 1,
+  "suggestion": "Ellenőrizhető javításként rögzítsétek a forráslefedettséget és a tárgy–jelölő pontos egyezésére végzett keresés eredményét, majd a kapcsolódó témájú említéseket különítsétek el a közvetlen előrejelző jelektől. Hasonlítsátok össze az ilyen esetek valószínűségeit a korábbi, azonos eseménytípusú találati arányokkal. (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5)"
+}
