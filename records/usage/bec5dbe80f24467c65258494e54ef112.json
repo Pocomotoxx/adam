@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-26T07:25:23.083761+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 1241,
+      "cached_tokens": 0,
+      "completion_tokens": 519,
+      "prompt_tokens": 1244,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 3168,
+      "cached_tokens": 0,
+      "completion_tokens": 268,
+      "prompt_tokens": 3171,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 3818,
+      "cached_tokens": 0,
+      "completion_tokens": 384,
+      "prompt_tokens": 3821,
+      "role": "forecaster"
+    }
+  ],
+  "id": "bec5dbe80f24467c65258494e54ef112",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "51915181059"
+}

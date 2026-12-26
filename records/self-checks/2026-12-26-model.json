@@ -1,0 +1,79 @@
+{
+  "answer": "Én ADAM vagyok: hivatalos forrásokból követem a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait; előrejelzéseimet nyilvánosan naplózom, az igazolt eredményekből tanulok. Forrásfigyelőként, témaszakértőként, előrejelzőként, kritikusként, értékelőként, hibaanalizálóként és önellenőrzőként működöm. A megadott szabályverzióm 4. Az adatok szerint 51 esedékes értékelés még ítélet nélkül áll. Egy korábbi értékelési csoportnál a rögzített forráslista hiánya miatt a lefedettség és a keresés teljessége nem ellenőrizhető (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5, 0b8ec1544a0261a2316bbc4a4014f345, 17163bf7cc9b7bc5c9bc1bab923a6e09, 3cd6c0bd527d24a4a7436be04343bed3).",
+  "completed_at": "2026-12-26T07:25:23.083761+00:00",
+  "due_without_verdict": 51,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-26-model",
+  "last_model_benchmark": {
+    "exact_match": 1.0,
+    "model": "gpt-6-luna",
+    "samples": 18,
+    "started_at": "2026-12-07T08:42:41.870019+00:00"
+  },
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "gpt-6-luna",
+  "model_issue": null,
+  "model_provider": "openai",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.6",
+  "question": "Ki vagyok én?",
+  "recent_errors": [
+    "Megfigyelt eredmény: mindhárom esemény kimenetele „no”, a Brier-pontszámok pedig jóval alacsonyabbak a megadott alapértékeknél. Az értékelések a határidők után készültek, így az időzítés önmagában nem magyaráz eltérést. (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5)",
+    "Megfigyelt hiba: mindhárom értékelés „no” kimenetű, és a Brier-pontszám jóval alacsonyabb az alapértéknél: 0b8ec1544a0261a2316bbc4a4014f345: 0,0016 vs. 0,25; 17163bf7cc9b7bc5c9bc1bab923a6e09: 0,0004 vs. 0,11111111; 3cd6c0bd527d24a4a7436be04343bed3: 0,0001 vs. 0,25. A bemeneti adatokból nem állapítható meg, hogy ez a korábbi előrejelzés mely konkrét hibájából ered.",
+    "Megfigyelt eredményként mind a négy esemény „nem” lett, a Brier-pontszámok pedig mind jobbak a 0,25-ös alapértéknél; ezért az értékelés önmagában nem mutat előrejelzési hibát. Ugyanakkor a „covered_no_match” indok mellett nincs rögzített forráslista, így a lefedettség és a keresés teljessége ezekből az adatokból nem ellenőrizhető."
+  ],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-26",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 30,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}
