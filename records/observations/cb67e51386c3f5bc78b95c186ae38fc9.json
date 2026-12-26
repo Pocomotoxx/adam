@@ -1,0 +1,12 @@
+{
+  "id": "cb67e51386c3f5bc78b95c186ae38fc9",
+  "markers": [],
+  "observed_at": "2026-12-26T23:46:19.742514+00:00",
+  "published_from": "2026-12-26T20:43:11.000000+00:00",
+  "published_through": "2026-12-26T20:43:11.000000+00:00",
+  "schema_version": 1,
+  "source_id": "github",
+  "topic": "technology",
+  "updated_at": null,
+  "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+}
