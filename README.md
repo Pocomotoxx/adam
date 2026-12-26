@@ -70,7 +70,7 @@
 | társadalmi rendszerek | 5 nap | 0 / 8 | – | – |
 | társadalmi rendszerek | 10 nap | 0 / 3 | – | – |
 | technológia | 3 nap | 5 / 9 | 0.0003 | 0.208 |
-| technológia | 5 nap | 3 / 8 | 0.0011 | 0.25 |
+| technológia | 5 nap | 3 / 9 | 0.0011 | 0.25 |
 | technológia | 10 nap | 0 / 4 | – | – |
 | technológia | 20 nap | 0 / 1 | – | – |
 
