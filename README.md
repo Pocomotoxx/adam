@@ -64,14 +64,14 @@
 | --- | --- | --- | --- | --- |
 | mesterséges intelligencia | 3 nap | 4 / 5 | 0.0001 | 0.2153 |
 | mesterséges intelligencia | 5 nap | 2 / 4 | 0.0001 | 0.25 |
-| mesterséges intelligencia | 10 nap | 0 / 1 | – | – |
+| mesterséges intelligencia | 10 nap | 0 / 2 | – | – |
 | gazdaság | 3 nap | 0 / 1 | – | – |
 | társadalmi rendszerek | 3 nap | 0 / 9 | – | – |
 | társadalmi rendszerek | 5 nap | 0 / 8 | – | – |
-| társadalmi rendszerek | 10 nap | 0 / 3 | – | – |
+| társadalmi rendszerek | 10 nap | 0 / 4 | – | – |
 | technológia | 3 nap | 5 / 9 | 0.0003 | 0.208 |
 | technológia | 5 nap | 3 / 9 | 0.0011 | 0.25 |
-| technológia | 10 nap | 0 / 4 | – | – |
+| technológia | 10 nap | 0 / 5 | – | – |
 | technológia | 20 nap | 0 / 1 | – | – |
 
 A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontozott esetek bontása:
