@@ -4,7 +4,7 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 26, lezárt élő értékelés (nap és változat párok): 75
+- Esedékes (kiadott és lejárt) nap: 27, lezárt élő értékelés (nap és változat párok): 75
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 1 (2026-12-02)
 - Hibás modellválasz: 0, hiányzó modellválasz: 0
@@ -33,7 +33,7 @@ A referencia Brier-pontja minden szabályos húzáson pontosan 0.1875. A Brier-p
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-26T03:17:56.533451+00:00 (ok), sorok: 10597, dátum nélküli régi sor: 653, érvénytelen: 0
+- Utolsó letöltés: 2026-12-27T02:45:55.334428+00:00 (ok), sorok: 10597, dátum nélküli régi sor: 653, érvénytelen: 0
 - Két napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-26T03:17:56.533451+00:00
+Készült: 2026-12-27T02:45:55.334428+00:00
