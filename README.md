@@ -13,7 +13,7 @@ Valódi előrejelzési próba zajos, de nem véletlen adaton: a Radware threat m
 
 ## Működés
 
-- Tárolt megfigyelés: 15, esedékes cél: 2, lezárt élő értékelés: 0
+- Tárolt megfigyelés: 16, esedékes cél: 3, lezárt élő értékelés: 2
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Hibás modellválasz: 0, hiányzó: 1
 - Kérdéskészlet: 2. verzió; a korábbi verzió becslései nem kerülnek értékelésre (visszavont: 4)
@@ -22,15 +22,18 @@ Valódi előrejelzési próba zajos, de nem véletlen adaton: a Radware threat m
 
 | Változat | Sorozat | Lezárt nap | Átlagos Brier | Megválaszolt kérdés |
 | --- | --- | --- | --- | --- |
-| – | – | 0 | – | – |
+| model | `bc36dac8ea588d0e` | 1 | 0.229867 | 6 |
+| reference | `reference` | 1 | 0.230028 | 6 |
 
 ## Modell kontra referencia (párosított, élő napok)
 
-Még nincs közös, élő nap.
+- Közös napok száma: 1
+- Modell mínusz referencia átlagos Brier: -0.000161 (negatív érték a modell javára szól)
+- 30 közös nap alatt az eredmény csak működési próba, nem következtetés.
 
 ## Forrás
 
 - Forrás: https://livethreatmap.radware.com/api (napi ablak), tárolt saját megfigyelésekből lezárva.
 - Lejárt, még lezáratlan cél (nincs megfigyelés a célnapra): nincs
 
-Készült: 2026-12-27T14:41:57.023821+00:00
+Készült: 2026-12-27T23:01:51.074483+00:00
