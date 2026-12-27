@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-27T13:38:21.760415+00:00",
+  "calls": [
+    {
+      "cache_write_tokens": 1241,
+      "cached_tokens": 0,
+      "completion_tokens": 483,
+      "prompt_tokens": 1244,
+      "role": "self_check"
+    },
+    {
+      "cache_write_tokens": 3096,
+      "cached_tokens": 0,
+      "completion_tokens": 680,
+      "prompt_tokens": 3099,
+      "role": "reviewer"
+    },
+    {
+      "cache_write_tokens": 2246,
+      "cached_tokens": 0,
+      "completion_tokens": 359,
+      "prompt_tokens": 2249,
+      "role": "analyst"
+    },
+    {
+      "cache_write_tokens": 2860,
+      "cached_tokens": 0,
+      "completion_tokens": 405,
+      "prompt_tokens": 2863,
+      "role": "forecaster"
+    }
+  ],
+  "id": "8a7a282d77d364350361cb3913653bf9",
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "schema_version": 1,
+  "workflow_run": "52116719412"
+}
