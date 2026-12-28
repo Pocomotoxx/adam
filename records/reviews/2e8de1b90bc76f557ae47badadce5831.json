@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-28T11:53:13.584358+00:00",
+  "evaluation_ids": [
+    "407cdc4f658ca8ab86031116ea4cc307",
+    "4bc0d4d54ce4c236713fcc559579dbae",
+    "a23132925d229cb1c7771a564ee10435"
+  ],
+  "finding": "A rögzített „no” kimenetek összhangban vannak az értékelt valószínűségekkel: az 0c96a79d388c207ec5dcebed64b7a533 5 napos becslésének 0,01-es esélye 0,0001-es Brier-pontszámot, az 105d446f1680a3bb9f9a30666bc2713b 5 napos és az c69b768972b1f0ce161c273261ca354b 10 napos becslésének 0,04-es esélye 0,0016-os pontszámot ad. Eltérő eredmény vagy pontszámhiba ezekből az adatokból nem látszik. Az értékelések „covered_no_match” indokúak, de URL nélküli bizonyítékot rögzítenek, ezért a lefedettség kívülről nem ellenőrizhető.",
+  "id": "2e8de1b90bc76f557ae47badadce5831",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "possible_cause": "Lehetséges gyengeség, nem megfigyelt értékelési hiba, hogy a becslések friss vagy visszatérő témákból következtettek egy későbbi, pontos tárgyat és jelölőt tartalmazó címre. A kapcsolódó aktivitás önmagában nem támasztja alá, hogy ilyen cím megjelenik; az 0c96a79d388c207ec5dcebed64b7a533, 105d446f1680a3bb9f9a30666bc2713b és c69b768972b1f0ce161c273261ca354b ezt ellensúlyozóan alacsony esélyeket adott.",
+  "prompt_version": "1.6",
+  "schema_version": 1,
+  "suggestion": "Az 407cdc4f658ca8ab86031116ea4cc307, 4bc0d4d54ce4c236713fcc559579dbae és a23132925d229cb1c7771a564ee10435 lefedettségi megállapításának ellenőrizhetőségéhez őrizzék meg a felülvizsgált források azonosítóit, valamint a keresés időszakát és az alkalmazott tárgy-/jelölő-egyezési szabályt. A jövőbeli becsléseknél különítsék el a témához kapcsolódó aktivitást a pontos eseményre utaló bizonyítéktól."
+}

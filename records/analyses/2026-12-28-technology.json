@@ -1,0 +1,28 @@
+{
+  "analyzed_at": "2026-12-28T11:53:13.584358+00:00",
+  "claim_check": {
+    "checked": 0,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest új közlés szerint a GitHub bővítette a titokészlelés bejelentett lefedettségét két új szolgáltatóhoz kapcsolódó detektorral. Ez a termékváltozást támasztja alá, nem a detektorok tényleges használatát vagy hatását. A másik új megfigyelésből nem állapítható meg további értelmezhető változás. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs összehasonlítható változás.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "cb67e51386c3f5bc78b95c186ae38fc9",
+    "37ddbb4fe67a2cca0401531a500ec48e"
+  ],
+  "forecast_status": "duplicate_open",
+  "id": "2026-12-28-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2026-12-28",
+  "topic": "technology",
+  "uncertainty": "A közlés nem bizonyítja a detektorok elérhetőségét, eredményességét vagy elterjedtségét. Kaggle-idősor nincs; ezeknél az adatoknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória és időszak szerinti összevetés nem lehetséges."
+}
