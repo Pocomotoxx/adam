@@ -4,7 +4,7 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 28, lezárt élő értékelés (nap és változat párok): 78
+- Esedékes (kiadott és lejárt) nap: 29, lezárt élő értékelés (nap és változat párok): 81
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 1 (2026-12-02)
 - Hibás modellválasz: 0, hiányzó modellválasz: 0
@@ -15,25 +15,25 @@ Negatív kontroll: szabályos, független húzásnál minden szám helyes becsl�
 
 | Változat | Sorozat | Lezárt nap | Brier | Különbség a referenciától | Eltérés 25%-tól | Top 10 találat |
 | --- | --- | --- | --- | --- | --- | --- |
-| a | `aa7f25eaba64a899` | 18 | 0.187500 | +0.000000 | 0.000000 | 2.22 |
+| a | `aa7f25eaba64a899` | 19 | 0.187500 | +0.000000 | 0.000000 | 2.37 |
 | a | `da5004b6518f1e10` | 8 | 0.187500 | +0.000000 | 0.000000 | 2.38 |
 | b | `7545d69c2362c5c2` | 6 | 0.187500 | +0.000000 | 0.000000 | 2.33 |
-| b | `a47cc2ca82cd7ead` | 18 | 0.187500 | +0.000000 | 0.000000 | 2.22 |
+| b | `a47cc2ca82cd7ead` | 19 | 0.187500 | +0.000000 | 0.000000 | 2.37 |
 | b | `dc17285a6c826ac7` | 2 | 0.187500 | +0.000000 | 0.000000 | 2.50 |
-| reference | `reference` | 26 | 0.187500 | +0.000000 | 0.000000 | 2.27 |
+| reference | `reference` | 27 | 0.187500 | +0.000000 | 0.000000 | 2.37 |
 
 A referencia Brier-pontja minden szabályos húzáson pontosan 0.1875. A Brier-pontszámnál a kisebb a jobb. A "Különbség a referenciától" a vállalt többlet-Brier.
 
 ## A és B párosított összevetése
 
-- Közös húzások száma: 26
+- Közös húzások száma: 27
 - B mínusz A átlagos Brier: +0.000000 (negatív érték a visszacsatolás javára szól)
 - Átlagos eltérés 25%-tól: A 0.000000, B 0.000000
 - 30 közös nap alatt az eredmény csak működési próba, nem következtetés.
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-28T03:11:15.866068+00:00 (ok), sorok: 10598, dátum nélküli régi sor: 653, érvénytelen: 0
+- Utolsó letöltés: 2026-12-28T23:25:29.837110+00:00 (ok), sorok: 10599, dátum nélküli régi sor: 653, érvénytelen: 0
 - Két napnál régebbi, még lezáratlan nap (pótolható): 2026-12-26
 
-Készült: 2026-12-28T03:11:15.866068+00:00
+Készült: 2026-12-28T23:25:29.837110+00:00

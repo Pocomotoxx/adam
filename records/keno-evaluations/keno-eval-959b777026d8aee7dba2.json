@@ -1,0 +1,18 @@
+{
+  "brier": 0.1875,
+  "date": "2026-12-28",
+  "deviation": 0.0,
+  "evaluated_at": "2026-12-28T23:25:29.837110+00:00",
+  "excess_brier": 0.0,
+  "forecast_id": "keno-2026-12-28-a",
+  "id": "keno-eval-959b777026d8aee7dba2",
+  "live": true,
+  "live_reason": "ok",
+  "publication_id": "keno-pub-923dbf02e6cc-25dda101",
+  "result_id": "keno-2026-12-28-dd70dae67881",
+  "schema_version": 1,
+  "series": "aa7f25eaba64a899",
+  "supersedes": null,
+  "top10_hits": 5,
+  "variant": "a"
+}
