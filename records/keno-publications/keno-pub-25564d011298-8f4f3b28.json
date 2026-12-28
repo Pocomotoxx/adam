@@ -1,0 +1,11 @@
+{
+  "commit": "25564d0112981f27850080b699389a4a54eea386",
+  "forecast_ids": [
+    "keno-2026-12-29-a",
+    "keno-2026-12-29-b"
+  ],
+  "id": "keno-pub-25564d011298-8f4f3b28",
+  "pushed_at": "2026-12-28T20:05:17.436186+00:00",
+  "schema_version": 1,
+  "workflow_run": "52375030907"
+}
