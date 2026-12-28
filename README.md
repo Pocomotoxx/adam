@@ -29,7 +29,7 @@ A tisztességes referencia Brier-pontja 0.0900 (fő) és 0.1389 (euro); a kisebb
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-26T03:18:19.221650+00:00 (ok), sorok: 886, dátum nélküli régi sor: 0, érvénytelen: 0
+- Utolsó letöltés: 2026-12-28T16:24:42.813294+00:00 (ok), sorok: 886, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-26T03:18:19.221650+00:00
+Készült: 2026-12-28T16:24:42.813294+00:00
