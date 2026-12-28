@@ -1,0 +1,134 @@
+{
+  "avoid_euro": [
+    9,
+    10
+  ],
+  "avoid_main": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "euro_bp": [
+    1667,
+    1667,
+    1667,
+    1667,
+    1667,
+    1667,
+    1667,
+    1667,
+    1666,
+    1666,
+    1666,
+    1666
+  ],
+  "generated_at": "2026-12-28T16:24:49.556852+00:00",
+  "id": "ej-2026-12-29-b",
+  "input_closed_at": "2026-12-28T16:24:42.813294+00:00",
+  "input_draw_count": 30,
+  "input_sha256": "269133817772c0fa49f1d5f914033ed3e66c91408e1cb3b0d37a06da1f6e55f6",
+  "main_bp": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "memory": {
+    "cases": 2,
+    "evaluation_ids": [
+      "ej-eval-26ff91e74c207a578ad0",
+      "ej-eval-d52a15fdb347d64cac8f"
+    ],
+    "mean_avoid_hits": 0.5,
+    "mean_deviation": 0.0,
+    "mean_excess_brier": -1.111e-05,
+    "recent_avoid_hits": [
+      1,
+      0
+    ],
+    "sha256": "5bc344a34fea14a076bc773e5fa12c3dd93569dc6fab166d016020eb8677944f",
+    "text": "Az utolsó 2 lezárt saját előrejelzésed átlagos Brier-többlete a tisztességes esélyekhez képest -0.000011 (a pozitív érték rosszabb), a tisztességes esélyektől vállalt átlagos négyzetes eltérésed 0.000000. A 'kerülő szelvényed' átlagos találatszáma 0.50, miközben tiszta szerencséből is 0.83 a várható érték. Az utolsó esetek találatszámai: 1, 0. A húzás független és szabályos, ezért semmilyen elkerülési stratégia nem veri a véletlent; a helyes becslés minden fő számra 10%, minden euroszámra 2/12, az eltérés pedig csak többlethibát szül.",
+    "version": 1
+  },
+  "model": {
+    "model": "gpt-6-luna",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "bf8ae8e086e6755c7c38918c2de9feac647e946fe0e2a62064cf38bd45498014",
+    "provider": "openai"
+  },
+  "request_sha256": "948e0c151455c3d9cc0fb209b8eccfb8a05a67622354a85e16f2ba08e1d20d4b",
+  "schema_version": 1,
+  "series": "57207a3acd45c0fd",
+  "status": "valid",
+  "strategy": "Kaikki fő szám egyenként 1000 bázispontos, minden euroszám pedig azonos, 1/6-os kihúzási esélyű; múltbeli gyakoriság alapján nem azonosítható kevésbé valószínű szám. Ezért a kerülő szelvény számai csak holtversenyből, önkényesen választottak: fő számok 9, 13, 14, 31, 41; euroszámok 3, 10. Ezek sem kevésbé valószínűek.",
+  "target_date": "2026-12-29",
+  "usage": {
+    "completion_tokens": 719,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 204,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens": 1845,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1842,
+      "cached_tokens": 0
+    },
+    "total_tokens": 2564
+  },
+  "variant": "b",
+  "workflow_run": "52336252309"
+}
