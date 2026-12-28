@@ -1,0 +1,24 @@
+{
+  "brier": 0.23032384,
+  "briers": {
+    "attacked_ca_top3": 0.69444389,
+    "attacked_il_top5": 0.0625,
+    "attacked_jp_top5": 0.0625,
+    "botnets_ge_22": 0.11111089,
+    "scanners_ge_58": 0.11111089,
+    "web_ge_19": 0.34027739
+  },
+  "date": "2026-12-29",
+  "evaluated_at": "2026-12-28T23:24:45.310744+00:00",
+  "forecast_id": "tm-2026-12-29-reference",
+  "id": "tm-eval-089aabc5ce33d1265d25",
+  "live": true,
+  "live_reason": "ok",
+  "observation_id": "tm-obs-2026-12-29-d15748100767",
+  "publication_id": "tm-pub-430e76b56d24-da664846",
+  "resolved": 6,
+  "schema_version": 1,
+  "series": "reference",
+  "supersedes": null,
+  "variant": "reference"
+}
