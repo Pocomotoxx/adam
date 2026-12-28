@@ -1,0 +1,10 @@
+{
+  "commit": "43f2c3534e972713758a264008c85ce9b7ee16d4",
+  "forecast_ids": [
+    "tm-2027-01-04-model"
+  ],
+  "id": "tm-pub-43f2c3534e97-83f6a543",
+  "pushed_at": "2026-12-28T20:02:05.219356+00:00",
+  "schema_version": 1,
+  "workflow_run": "52374475717"
+}
