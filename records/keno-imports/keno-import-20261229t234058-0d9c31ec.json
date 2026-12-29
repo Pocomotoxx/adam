@@ -1,0 +1,26 @@
+{
+  "bytes": 2988788,
+  "conflict_dates": [],
+  "download_sha256": "0d9c31ec87d6a9f5f2959ca3b8f3058a522807bd32bb0a918c584eb9e1bc205b",
+  "downloaded_at": "2026-12-29T23:40:58.881412+00:00",
+  "duplicate_rows": 0,
+  "future_dates_ignored": 0,
+  "id": "keno-import-20261229t234058-0d9c31ec",
+  "invalid_rows": {},
+  "invalid_samples": [],
+  "meta": {
+    "content_type": "text/html",
+    "last_modified": "Tue, 29 Dec 2026 23:10:22 GMT"
+  },
+  "new_results": [
+    "keno-2026-12-29-6163903f6ffc"
+  ],
+  "parser_version": 1,
+  "revisions": [],
+  "rows": 10600,
+  "schema_version": 1,
+  "source_url": "https://bet.szerencsejatek.hu/cmsfiles/keno.html",
+  "status": "ok",
+  "undated_rows": 653,
+  "valid_dated_rows": 9947
+}
