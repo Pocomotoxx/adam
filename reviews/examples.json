@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "evaluation_id": "17163bf7cc9b7bc5c9bc1bab923a6e09",
+    "topic": "ai",
+    "purpose": "holdout",
+    "evidence_at_issue": "A kiadáskor ismert elemzés: A korábbi, 2026. december 17-i megfigyelésekhez képest új közlések szólnak az emberi felügyeletről az AI-val támogatott kutatásban, egy ChatGPT-felületi megoldás fejlesztéséről, valós idejű videós képességről és következtetési sebesség javításáról (251d397ae940d9e65911289611eca29a, f86d1c0b94d7a47e2002d0b03ccc6c67, 9e6cff83285721d3337daeafda2a39ab, 170cd65663919ac5a7a66d5a10ee989c). Az Epoch AI 2026. november 29-i pillanatképében 2024-ről 2025-re az összes modellt tartalmazó kategória megjelenései 37,02%-kal, a frontier kategóriáé 41,67%-kal, a large_scale kategóriáé 1,2%-kal csökkentek; a notable kategóriáé 12,12%-kal nőttek (5e442dfd1524bc3f379bae1acf71595e). Kaggle-statisztika nincs. Bizonytalanság: A közlések nem bizonyítják önmagukban a képességek hatásosságát vagy széles körű elterjedését. Az Epoch AI kategóriái átfedhetnek; a számításigény- és paraméterszám-adatok becslések, a friss adatok késhetnek. A 2026-os darabszám részleges év, ezért nem értelmezhető csökkenésként a teljes 2025-ös évhez képest. Kaggle-adat nincs; Kaggle-idősoroknál egyébként is csak az első és utolsó év ismert. Hivatkozott közlések: openai (2026-12-18), openai (2026-12-18),…"
+  },
+  {
+    "evaluation_id": "6fb1b48d9f8c6e3227f4b1c5ca4c6732",
+    "topic": "technology",
+    "purpose": "holdout",
+    "evidence_at_issue": "A kiadáskor ismert elemzés: A korábbi, dátumozott megfigyelésekhez képest új közlés a GitHub Copilot-modellek kivezetéséről, illetve a GitHub Actions-munkafolyamatokhoz kapcsolódó új hitelesítési lehetőség nyilvános előzeteséről szól. Ezek közölt termék- és hozzáférési változások; a tényleges használat vagy hatás nem bizonyítható. A többi új megfigyelés címéből önmagában nem állapítható meg értelmezhető technológiai változás. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs értékelhető változás. Bizonytalanság: A megfigyelések nem mutatják meg, hányan használják az új lehetőséget, illetve milyen következménye van a modellek kivezetésének. Kaggle-idősor nem szerepel; ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória- és időszak szerinti összehasonlítás nem végezhető. Hivatkozott közlések: github (2026-12-18), github (2026-12-18). Vizsgált esemény: GitHub Copilot (generally available)."
+  },
+  {
+    "evaluation_id": "4bc0d4d54ce4c236713fcc559579dbae",
+    "topic": "technology",
+    "purpose": "holdout",
+    "evidence_at_issue": "A kiadáskor ismert elemzés: A korábbi, dátumozott megfigyelésekhez képest új közlés a GitHub Copilot-modellek kivezetéséről, illetve a GitHub Actions-munkafolyamatokhoz kapcsolódó új hitelesítési lehetőség nyilvános előzeteséről szól. Ezek közölt termék- és hozzáférési változások; a tényleges használat vagy hatás nem bizonyítható. A többi új megfigyelés címéből önmagában nem állapítható meg értelmezhető technológiai változás. Kaggle-adat és Epoch AI-pillanatkép nincs, így ezekben nincs értékelhető változás. Bizonytalanság: A megfigyelések nem mutatják meg, hányan használják az új lehetőséget, illetve milyen következménye van a modellek kivezetésének. Kaggle-idősor nem szerepel; ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória- és időszak szerinti összehasonlítás nem végezhető. Hivatkozott közlések: github (2026-12-18), github (2026-12-18). Vizsgált esemény: GitHub Copilot (generally available)."
+  },
+  {
+    "evaluation_id": "ecc9752dc9958c81652c0b4b9c4178b5",
+    "topic": "technology",
+    "purpose": "holdout",
+    "evidence_at_issue": "A kiadáskor ismert elemzés: A korábbi, dátumozott megfigyelésekhez képest új GitHub-közlés szerint webhook jelezheti, amikor egy SARIF-feltöltés feldolgozása befejeződik; ez a feldolgozás követésének új lehetőségét bizonyítja, nem annak tényleges használatát. A Kaggle-adatokban Magyarország internethasználói aránya 2000 és 2017 között 69,7508 százalékponttal, az Egyesült Királyságé 67,7982 százalékponttal nőtt; a köztük lévő különbség 1,9526 százalékponttal szűkült. Kenyában és Dél-Afrikában a megújulók villamosenergia-termelésen belüli aránya 2000 és 2023 között egyaránt emelkedett, különbségük 37,747 százalékponttal nőtt. Epoch AI-pillanatkép nincs, ezért ott nincs értékelhető változás. Bizonytalanság: A GitHub-közlés nem mutatja meg, hogy a webhookot ténylegesen milyen mértékben használják. A Kaggle-idősoroknál csak az első és az utolsó év ismert, így a köztes alakulás nem állapítható meg. Epoch AI-adat hiányában kategória és időszak szerint nincs összehasonlítás. Hivatkozott közlések: github (2026-12-21). Vizsgált esemény: Code scanning webhook (generally available)."
+  },
+  {
+    "evaluation_id": "407cdc4f658ca8ab86031116ea4cc307",
+    "topic": "technology",
+    "purpose": "holdout",
+    "evidence_at_issue": "A kiadáskor ismert elemzés: A korábbi, dátumozott megfigyelésekhez képest új GitHub-közlés szerint webhook jelezheti, amikor egy SARIF-feltöltés feldolgozása befejeződik; ez a feldolgozás követésének új lehetőségét bizonyítja, nem annak tényleges használatát. A Kaggle-adatokban Magyarország internethasználói aránya 2000 és 2017 között 69,7508 százalékponttal, az Egyesült Királyságé 67,7982 százalékponttal nőtt; a köztük lévő különbség 1,9526 százalékponttal szűkült. Kenyában és Dél-Afrikában a megújulók villamosenergia-termelésen belüli aránya 2000 és 2023 között egyaránt emelkedett, különbségük 37,747 százalékponttal nőtt. Epoch AI-pillanatkép nincs, ezért ott nincs értékelhető változás. Bizonytalanság: A GitHub-közlés nem mutatja meg, hogy a webhookot ténylegesen milyen mértékben használják. A Kaggle-idősoroknál csak az első és az utolsó év ismert, így a köztes alakulás nem állapítható meg. Epoch AI-adat hiányában kategória és időszak szerint nincs összehasonlítás. Hivatkozott közlések: github (2026-12-21). Vizsgált esemény: Code scanning webhook (generally available)."
+  }
+]
