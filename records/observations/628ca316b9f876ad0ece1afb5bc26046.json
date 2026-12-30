@@ -1,0 +1,14 @@
+{
+  "id": "628ca316b9f876ad0ece1afb5bc26046",
+  "markers": [
+    "minutes"
+  ],
+  "observed_at": "2026-12-30T23:46:15.085573+00:00",
+  "published_from": "2026-12-30T19:00:00.000000+00:00",
+  "published_through": "2026-12-30T19:00:00.000000+00:00",
+  "schema_version": 1,
+  "source_id": "fed",
+  "topic": "economy",
+  "updated_at": null,
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+}
