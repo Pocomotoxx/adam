@@ -1,0 +1,35 @@
+{
+  "abstain_reason": "A megadott engedélyezett forrás a github, de a bemenet nem tartalmaz hozzá címet, amelyből szabályosan tárgyat lehetne választani. A dátumozott címek más forrásokhoz tartoznak, ezért nincs olyan jogosult cím, amelyhez visszatérési eseményt becsülhetnék.",
+  "analyzed_at": "2026-12-30T09:33:42.594345+00:00",
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nem látható új, bizonyítható technológiai változás. A 2026. december 27–29-i címek különféle témákat említenek, például neuromorf számítástechnikát, holdi rádióspektrumot és repülőgép-fejlesztést, de önmagukban nem igazolnak konkrét bevezetést vagy változást. Kaggle-adat és Epoch AI-pillanatkép nincs.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "600b8eb4b870d65a59b68aa9dfce5467",
+    "607ccab325f6511527ffefdfb9a946a3",
+    "9f49581011ddb135c1cb146548d4447d",
+    "583ad29f9630eaf7ec0f1321d880c6be",
+    "fa83c94988cf806a0d2cd2ae6939e793",
+    "4a80a1821d63ffbaff35fc193246585a",
+    "54469fc92ea2f7c1afe9854d2c0006ea",
+    "d8c2c359113a879d9c86cbe15c0b3bed"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-12-30-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2026-12-30",
+  "topic": "technology",
+  "uncertainty": "A megfigyelésekhez nem tartozik ismertető szöveg, ezért a címeken túli állítások nem ellenőrizhetők. Kaggle-idősor nincs; az ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat hiányában kategória- és időszak szerinti összevetés nem lehetséges."
+}

@@ -1,0 +1,52 @@
+{
+  "analysis_id": "2026-12-30-society",
+  "baseline": {
+    "10": 0.00747794,
+    "20": 0.01489997,
+    "3": 0.00224928,
+    "5": 0.00374599
+  },
+  "claim_check": {
+    "checked": 1,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "counterargument": "A téma ismételt megjelenése nem biztos: az 00812e041c69e67dd0cb89fb7b328f0d egyszeri, éves összefoglaló is lehet, és nincs adat új betegszabadság-intézkedés bejelentéséről. Ezért a rövid távú esély alacsony.",
+  "critic": "Az 00812e041c69e67dd0cb89fb7b328f0d igazolja, hogy a téma szerepel a dwp címében; a „sick pay from day one reform” értelmes, ellenőrizhető új cím lehet. A későbbi megjelenés bizonytalan, de ez a valószínűségben tükröződik.",
+  "deadlines": {
+    "10": "2027-01-09T09:34:24.126225+00:00",
+    "20": "2027-01-19T09:34:24.126225+00:00",
+    "3": "2027-01-02T09:34:24.126225+00:00",
+    "5": "2027-01-04T09:34:24.126225+00:00"
+  },
+  "event": {
+    "marker": "reform",
+    "source_id": "dwp",
+    "subject": "sick pay from day one"
+  },
+  "evidence_ids": [
+    "00812e041c69e67dd0cb89fb7b328f0d",
+    "e8f905884874be543b7c05ab1b6d2e9a"
+  ],
+  "id": "c9a0ee688db7adb5f7043a3f75d8d038",
+  "issued_at": "2026-12-30T09:34:24.126225+00:00",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "probabilities": {
+    "10": 0.06,
+    "20": 0.09,
+    "3": 0.02,
+    "5": 0.035
+  },
+  "prompt_version": "1.6",
+  "proposal_at": "2026-12-30T09:34:09.408238+00:00",
+  "rationale": "A dwp forrás 00812e041c69e67dd0cb89fb7b328f0d azonosítójú, 2026. december 29-én frissített hírfolyam-bejegyzése a betegszabadságot és az idei intézkedéseket említi. A „sick pay from day one” a címéből szó szerint átvett, visszatérhető tárgy; egy későbbi címben a „reform” jelölővel együtt új bejegyzésként jelenhet meg. Az e8f905884874be543b7c05ab1b6d2e9a ugyanazon a napon háztartási támogatásokról szóló bejegyzés, ami a forrás friss társadalompolitikai aktivitását jelzi, de nem bizonyítja e tárgy folytatását.",
+  "resolution_hosts": [
+    "www.gov.uk"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "topic": "society"
+}
