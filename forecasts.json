@@ -517,5 +517,178 @@
     }
    }
   }
+ },
+ "2026-12-21": {
+  "issued_at": "2026-12-30T17:52:22.329567+00:00",
+  "topics": {
+   "agents": {
+    "1": {
+     "base": 0.6732,
+     "momentum": 0.7,
+     "threshold": 0.3371,
+     "trend": 0.8515
+    },
+    "4": {
+     "base": 0.7333,
+     "momentum": 0.7449,
+     "threshold": 0.3371,
+     "trend": 0.9286
+    }
+   },
+   "alignment": {
+    "1": {
+     "base": 0.5163,
+     "momentum": 0.4267,
+     "threshold": 0.1137,
+     "trend": 0.4555
+    },
+    "4": {
+     "base": 0.5333,
+     "momentum": 0.4133,
+     "threshold": 0.1137,
+     "trend": 0.3299
+    }
+   },
+   "code_generation": {
+    "1": {
+     "base": 0.4771,
+     "momentum": 0.4634,
+     "threshold": 0.0069,
+     "trend": 0.4851
+    },
+    "4": {
+     "base": 0.5,
+     "momentum": 0.481,
+     "threshold": 0.0069,
+     "trend": 0.3701
+    }
+   },
+   "efficiency": {
+    "1": {
+     "base": 0.4183,
+     "momentum": 0.4045,
+     "threshold": 0.1107,
+     "trend": 0.2577
+    },
+    "4": {
+     "base": 0.38,
+     "momentum": 0.3256,
+     "threshold": 0.1107,
+     "trend": 0.1099
+    }
+   },
+   "hallucination": {
+    "1": {
+     "base": 0.4837,
+     "momentum": 0.4384,
+     "threshold": 0.0158,
+     "trend": 0.2031
+    },
+    "4": {
+     "base": 0.4667,
+     "momentum": 0.4167,
+     "threshold": 0.0158,
+     "trend": 0.1022
+    }
+   },
+   "interpretability": {
+    "1": {
+     "base": 0.5098,
+     "momentum": 0.4211,
+     "threshold": 0.0794,
+     "trend": 0.086
+    },
+    "4": {
+     "base": 0.4733,
+     "momentum": 0.4521,
+     "threshold": 0.0794,
+     "trend": 0.028
+    }
+   },
+   "multimodal": {
+    "1": {
+     "base": 0.4967,
+     "momentum": 0.4625,
+     "threshold": 0.0698,
+     "trend": 0.1768
+    },
+    "4": {
+     "base": 0.5267,
+     "momentum": 0.519,
+     "threshold": 0.0698,
+     "trend": 0.1159
+    }
+   },
+   "reasoning": {
+    "1": {
+     "base": 0.5229,
+     "momentum": 0.4156,
+     "threshold": 0.1742,
+     "trend": 0.3235
+    },
+    "4": {
+     "base": 0.5267,
+     "momentum": 0.4133,
+     "threshold": 0.1742,
+     "trend": 0.212
+    }
+   },
+   "reinforcement_learning": {
+    "1": {
+     "base": 0.4967,
+     "momentum": 0.4353,
+     "threshold": 0.0699,
+     "trend": 0.5376
+    },
+    "4": {
+     "base": 0.4333,
+     "momentum": 0.4643,
+     "threshold": 0.0699,
+     "trend": 0.4989
+    }
+   },
+   "retrieval": {
+    "1": {
+     "base": 0.4967,
+     "momentum": 0.5135,
+     "threshold": 0.0162,
+     "trend": 0.2922
+    },
+    "4": {
+     "base": 0.5,
+     "momentum": 0.527,
+     "threshold": 0.0162,
+     "trend": 0.1925
+    }
+   },
+   "safety": {
+    "1": {
+     "base": 0.5294,
+     "momentum": 0.5067,
+     "threshold": 0.0516,
+     "trend": 0.2506
+    },
+    "4": {
+     "base": 0.52,
+     "momentum": 0.5541,
+     "threshold": 0.0516,
+     "trend": 0.125
+    }
+   },
+   "world_model": {
+    "1": {
+     "base": 0.5621,
+     "momentum": 0.5663,
+     "threshold": 0.0317,
+     "trend": 0.5183
+    },
+    "4": {
+     "base": 0.5867,
+     "momentum": 0.642,
+     "threshold": 0.0317,
+     "trend": 0.6327
+    }
+   }
+  }
  }
 }
