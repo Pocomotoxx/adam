@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-29",
+  "download_sha256": "9b29f519fe207bfdbaf14183f42fd89d72093aa71cbddc665a921202ad2167ee",
+  "draw_id": "ej:2026-12-29",
+  "euro": [
+    4,
+    12
+  ],
+  "first_seen_at": "2026-12-30T03:42:03.303461+00:00",
+  "id": "ej-2026-12-29-8beb2636ff2c",
+  "main": [
+    6,
+    7,
+    21,
+    35,
+    47
+  ],
+  "parser_version": 1,
+  "row_sha256": "99638ad1e43d4d00da10ef88315cc47aed0616d6f1d871f985de30268cb8270d",
+  "schema_version": 1,
+  "source_row": "2026 | 53 | Kedd | 2026.12.29. | 0 | 0 EUR | 0 | 1 116 813 EUR | 0 | 68 381 610 Ft | 1 | 2 467 380 Ft | 15 | 111 110 Ft | 45 | 37 925 Ft | 25 | 68 400 Ft | 679 | 7 750 Ft | 364 | 11 210 Ft | 1673 | 5 890 Ft | 1713 | 5 700 Ft | 9448 | 3 840 Ft | 6 | 7 | 21 | 35 | 47 | 4 | 12",
+  "source_url": "https://bet.szerencsejatek.hu/cmsfiles/eurojackpot.html",
+  "supersedes": null
+}
