@@ -72,7 +72,7 @@
 | társadalmi rendszerek | 10 nap | 0 / 8 | – | – |
 | technológia | 3 nap | 5 / 11 | 0.0003 | 0.208 |
 | technológia | 5 nap | 5 / 11 | 0.001 | 0.25 |
-| technológia | 10 nap | 1 / 8 | 0.0016 | 0.25 |
+| technológia | 10 nap | 1 / 9 | 0.0016 | 0.25 |
 | technológia | 20 nap | 0 / 1 | – | – |
 
 A fenti összesítés modelleket, prompt- és szabályverziókat vegyít. Pontozott esetek bontása:
