@@ -7,7 +7,7 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 - Esedékes (kiadott és lejárt) nap: 4, lezárt élő értékelés (nap és változat párok): 10
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
-- Hibás modellválasz: 2, hiányzó modellválasz: 0
+- Hibás modellválasz: 3, hiányzó modellválasz: 0
 - Eredményrevízió: 0
 
 ## Eredmények (csak élő, időben közzétett becslések)
@@ -32,4 +32,4 @@ A tisztességes referencia Brier-pontja 0.0900 (fő) és 0.1389 (euro); a kisebb
 - Utolsó letöltés: 2026-12-31T16:21:03.092060+00:00 (ok), sorok: 887, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-31T16:21:03.092060+00:00
+Készült: 2026-12-31T16:21:08.763124+00:00

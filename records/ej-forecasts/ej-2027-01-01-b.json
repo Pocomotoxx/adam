@@ -1,0 +1,136 @@
+{
+  "avoid_euro": [
+    3,
+    4
+  ],
+  "avoid_main": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "euro_bp": [
+    1667,
+    1667,
+    1666,
+    1666,
+    1666,
+    1666,
+    1667,
+    1667,
+    1667,
+    1667,
+    1667,
+    1667
+  ],
+  "generated_at": "2026-12-31T16:21:08.763124+00:00",
+  "id": "ej-2027-01-01-b",
+  "input_closed_at": "2026-12-31T16:21:03.092060+00:00",
+  "input_draw_count": 30,
+  "input_sha256": "25de8147e1feb962a6e9584a5938b16efea572cb2ebe52771fefd4e4c2faa8ff",
+  "main_bp": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "memory": {
+    "cases": 3,
+    "evaluation_ids": [
+      "ej-eval-26ff91e74c207a578ad0",
+      "ej-eval-d52a15fdb347d64cac8f",
+      "ej-eval-3d0ce82ca394125bcb4f"
+    ],
+    "mean_avoid_hits": 0.3333,
+    "mean_deviation": 0.0,
+    "mean_excess_brier": -5.55e-06,
+    "recent_avoid_hits": [
+      1,
+      0,
+      0
+    ],
+    "sha256": "b335ab0eb4a22eb4f0b68a9af6c92fa7fc8722370843a98ef19be6485b841bdc",
+    "text": "Az utolsó 3 lezárt saját előrejelzésed átlagos Brier-többlete a tisztességes esélyekhez képest -0.000006 (a pozitív érték rosszabb), a tisztességes esélyektől vállalt átlagos négyzetes eltérésed 0.000000. A 'kerülő szelvényed' átlagos találatszáma 0.33, miközben tiszta szerencséből is 0.83 a várható érték. Az utolsó esetek találatszámai: 1, 0, 0. A húzás független és szabályos, ezért semmilyen elkerülési stratégia nem veri a véletlent; a helyes becslés minden fő számra 10%, minden euroszámra 2/12, az eltérés pedig csak többlethibát szül.",
+    "version": 1
+  },
+  "model": {
+    "model": "gpt-6-luna",
+    "output_format": "json_schema",
+    "parameters": {
+      "max_output_tokens": 2000
+    },
+    "prompt_sha256": "bf8ae8e086e6755c7c38918c2de9feac647e946fe0e2a62064cf38bd45498014",
+    "provider": "openai"
+  },
+  "request_sha256": "332e9dfd775e6d8d32684c9609b8d1df47d96c547aa0da3c1e19f783cbe9e412",
+  "schema_version": 1,
+  "series": "57207a3acd45c0fd",
+  "status": "valid",
+  "strategy": "Nincs legkevésbé valószínű szám: minden fő szám kihúzási esélye 10%, minden euroszámé 2/12. A korábbi gyakoriságok nem tesznek egy számot kevésbé esélyessé, ezért nincs megalapozott kerülő szelvény; a számok közötti eltérés csak az egész bázispontos kerekítésből ered.",
+  "target_date": "2027-01-01",
+  "usage": {
+    "completion_tokens": 675,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 192,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens": 1848,
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 1845,
+      "cached_tokens": 0
+    },
+    "total_tokens": 2523
+  },
+  "variant": "b",
+  "workflow_run": "52998529715"
+}
