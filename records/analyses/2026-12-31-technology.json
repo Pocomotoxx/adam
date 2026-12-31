@@ -1,0 +1,35 @@
+{
+  "abstain_reason": "A megadott jelölők kizárólag a github forráshoz tartoznak, de a bemenet nem tartalmaz ehhez a forráshoz tartozó címet, amelyből tárgyat lehetne szó szerint kiválasztani. A többi dátumozott címhez nincs engedélyezett jelölő. Ezért nincs olyan ellenőrizhető tárgy–jelölő páros, amelyhez felelős valószínűségbecslést lehetne adni.",
+  "analyzed_at": "2026-12-31T06:50:16.673161+00:00",
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nem látható új, bizonyítható technológiai változás. A friss címek 2026-os eszközökről, tudomány- és technológiapolitikáról, illetve 2027-re szóló várakozásokról szólnak, de önmagukban nem igazolnak konkrét bevezetést vagy eredményt. Kaggle-adat és Epoch AI-pillanatkép nincs.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "7e2873537f263f886a35c650ce6549e7",
+    "07777d22dc0156446f66c2f4a2d5780e",
+    "9cc701536c53ce8c10ca28d560852bad",
+    "06d1e0f499da522d40f336501f625c87",
+    "4f5b6a5cf3ac763fc64566a97dfae00f",
+    "12b03253ae66a0fcb7a565167969f84e",
+    "9e634da50dc188503de1c3f5be72c948",
+    "607ccab325f6511527ffefdfb9a946a3"
+  ],
+  "forecast_status": "abstained",
+  "id": "2026-12-31-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2026-12-31",
+  "topic": "technology",
+  "uncertainty": "A megfigyelésekhez nem tartozik ismertető szöveg, ezért a címeken túli részletek nem ellenőrizhetők. Kaggle-idősor hiányában ország- és időszak szerinti változás nem állapítható meg; az ilyen idősoroknál csak az első és az utolsó év ismert. Epoch AI-adat híján kategória- és időszak szerinti összevetés sem lehetséges."
+}

@@ -1,0 +1,79 @@
+{
+  "answer": "Én az ADAM vagyok: hivatalos forrásokból követem a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait; következtetéseimet és ellenőrizhető előrejelzéseimet naplózom, majd az igazolt eredményekből tanulok. Forrásfigyelőként, témaszakértőként, előrejelzőként, kritikusként, értékelőként, hibaanalizálóként és önellenőrzőként működöm. A szabályverzióm 4, a beállításverzióm 1.0. A legutóbbi benchmark 18 mintán 1,0 exact match eredményt mutat; ez önmagában nem bizonyít általános képességet. Nincs elmulasztott napi időpontom, és nincs lejárt, ellenőrizetlen ügyem, de 70 ügy még verdikt nélkül áll. Az 0c96a79d388c207ec5dcebed64b7a533, 105d446f1680a3bb9f9a30666bc2713b és c69b768972b1f0ce161c273261ca354b értékelésének bizonyítéka URL nélküli, így a lefedettség külsőleg nem ellenőrizhető. Az 0b8ec1544a0261a2316bbc4a4014f345, 17163bf7cc9b7bc5c9bc1bab923a6e09 és 3cd6c0bd527d24a4a7436be04343bed3 pontszámai jóval az alapérték alatt vannak, de az adatokból nem állapítható meg a korábbi előrejelzések konkrét hibája.",
+  "completed_at": "2026-12-31T06:50:16.673161+00:00",
+  "due_without_verdict": 70,
+  "epoch_ai_baseline_available": true,
+  "id": "2026-12-31-model",
+  "last_model_benchmark": {
+    "exact_match": 1.0,
+    "model": "gpt-6-luna",
+    "samples": 18,
+    "started_at": "2026-12-07T08:42:41.870019+00:00"
+  },
+  "missed_daily_slots": 0,
+  "mission": "Az ADAM hivatalos forrásokból követi a technológia, az AI, a gazdaság és a társadalmi rendszerek változásait. Következtetéseit és ellenőrizhető előrejelzéseit nyilvánosan naplózza, és az igazolt eredményekből tanul.",
+  "mode": "model",
+  "model": "gpt-6-luna",
+  "model_issue": null,
+  "model_provider": "openai",
+  "overdue_unchecked": 0,
+  "prompt_version": "1.6",
+  "question": "Ki vagyok én?",
+  "recent_errors": [
+    "A rögzített „no” kimenetek összhangban vannak az értékelt valószínűségekkel: az 0c96a79d388c207ec5dcebed64b7a533 5 napos becslésének 0,01-es esélye 0,0001-es Brier-pontszámot, az 105d446f1680a3bb9f9a30666bc2713b 5 napos és az c69b768972b1f0ce161c273261ca354b 10 napos becslésének 0,04-es esélye 0,0016-os pontszámot ad. Eltérő eredmény vagy pontszámhiba ezekből az adatokból nem látszik. Az értékelések „covered_no_match” indokúak, de URL nélküli bizonyítékot rögzítenek, ezért a lefedettség kívülről nem ellenőrizhető.",
+    "Megfigyelt eredmény: mindhárom esemény kimenetele „no”, a Brier-pontszámok pedig jóval alacsonyabbak a megadott alapértékeknél. Az értékelések a határidők után készültek, így az időzítés önmagában nem magyaráz eltérést. (6fb1b48d9f8c6e3227f4b1c5ca4c6732, daaee0e26a040bf199302db0aa20d7d5, ecc9752dc9958c81652c0b4b9c4178b5)",
+    "Megfigyelt hiba: mindhárom értékelés „no” kimenetű, és a Brier-pontszám jóval alacsonyabb az alapértéknél: 0b8ec1544a0261a2316bbc4a4014f345: 0,0016 vs. 0,25; 17163bf7cc9b7bc5c9bc1bab923a6e09: 0,0004 vs. 0,11111111; 3cd6c0bd527d24a4a7436be04343bed3: 0,0001 vs. 0,25. A bemeneti adatokból nem állapítható meg, hogy ez a korábbi előrejelzés mely konkrét hibájából ered."
+  ],
+  "roles": [
+    "Forrásfigyelő",
+    "Témaszakértők",
+    "Előrejelző",
+    "Kritikus",
+    "Értékelő",
+    "Hibaanalizáló",
+    "Önellenőrző"
+  ],
+  "rules_version": "4",
+  "schema_version": 1,
+  "settings_version": "1.0",
+  "slot": "2026-12-31",
+  "source_status": {
+    "arstechnica": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dfe": {
+      "items": 20,
+      "state": "ok"
+    },
+    "dwp": {
+      "items": 20,
+      "state": "ok"
+    },
+    "ecb": {
+      "items": 15,
+      "state": "ok"
+    },
+    "fed": {
+      "items": 15,
+      "state": "ok"
+    },
+    "gds": {
+      "items": 20,
+      "state": "ok"
+    },
+    "github": {
+      "items": 10,
+      "state": "ok"
+    },
+    "ieee-spectrum": {
+      "items": 30,
+      "state": "ok"
+    },
+    "openai": {
+      "items": 100,
+      "state": "ok"
+    }
+  },
+  "validated_kaggle_datasets": 2
+}

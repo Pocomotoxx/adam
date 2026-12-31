@@ -1,0 +1,29 @@
+{
+  "analyzed_at": "2026-12-31T06:50:16.673161+00:00",
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi elemzésben már szerepeltek a foglalkoztatási és háztartási támogatásokról szóló állítások; ezek most is megjelennek (00812e041c69e67dd0cb89fb7b328f0d, e8f905884874be543b7c05ab1b6d2e9a), ezért érdemi változás nem állapítható meg. Új elemként a DfE 2026–2027-es pénzügyi évre vonatkozó havi létszám- és költségadatainak közzététele látható (0d8b73b22f1e2c853e6a3ad6176c65f6), de konkrét értékek nélkül számszerű változás nem igazolható.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "0d8b73b22f1e2c853e6a3ad6176c65f6",
+    "00812e041c69e67dd0cb89fb7b328f0d",
+    "e8f905884874be543b7c05ab1b6d2e9a"
+  ],
+  "forecast_status": "duplicate_open",
+  "id": "2026-12-31-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2026-12-31",
+  "topic": "society",
+  "uncertainty": "A DWP-közlemények állításai önmagukban nem bizonyítják a bejelentett intézkedések hatását. A DfE-megfigyelés nem közöl itt konkrét adatokat. Nincs Kaggle-statisztika vagy Epoch AI-pillanatkép."
+}
