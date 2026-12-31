@@ -35,7 +35,7 @@
    "cases": 36
   }
  },
- "headlines": 289,
+ "headlines": 288,
  "last_week": "2026-12-21",
  "news_since": "2026-12-10",
  "news_window_days": 28,
@@ -59,7 +59,7 @@
    "trend_4": 0.212
   },
   {
-   "headlines": 1,
+   "headlines": 0,
    "phrase": "alignment",
    "share": 0.11022364217252396,
    "share_4": 0.10261707988980716,
