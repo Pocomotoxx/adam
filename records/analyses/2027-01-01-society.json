@@ -1,0 +1,30 @@
+{
+  "analyzed_at": "2027-01-01T11:26:56.940626+00:00",
+  "claim_check": {
+    "checked": 3,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A mostani megfigyelések az angliai iskolafinanszírozást, a 2025/26-os tanévi szülői felelősségi intézkedéseket és a tanulói jelenlétet is lefedik (1e49d9034537d0fb180b094dc7dd684b, 49a418f0f9821073433e634186bfa7a3, b4597806d8d9053cf19c225149c95013). A DfE 2026–2027-es pénzügyi évre szóló havi munkaerőadata már a korábbi elemzésben is szerepelt, ezért ez nem értelmezhető új változásként (0d8b73b22f1e2c853e6a3ad6176c65f6). A megadott adatokból tényleges finanszírozási, jelenléti vagy létszámváltozás nem bizonyítható.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "1e49d9034537d0fb180b094dc7dd684b",
+    "49a418f0f9821073433e634186bfa7a3",
+    "b4597806d8d9053cf19c225149c95013",
+    "0d8b73b22f1e2c853e6a3ad6176c65f6"
+  ],
+  "forecast_status": "critic_rejected",
+  "id": "2027-01-01-society",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2027-01-01",
+  "topic": "society",
+  "uncertainty": "A megfigyelések címeket és rövid leírásokat adnak, konkrét értékeket vagy korábbi időszakokkal összevethető adatokat nem. Kaggle-idősor és Epoch AI-pillanatkép nincs."
+}

@@ -1,0 +1,35 @@
+{
+  "abstain_reason": "A megadott forrásazonosítók közül csak a githubhoz tartoznak jelölők, de ehhez a forráshoz nincs megadott cím, amelyből szabályos tárgyat lehetne választani. A dátumozott 06d1e0f499da522d40f336501f625c87 bejegyzés az IEEE Spectrum „Top Tech 2027” címét mutatja, de ehhez a forráshoz nincs engedélyezett jelölő. Így nincs olyan forrás–cím–jelölő kombináció, amelyre a közzétételi esemény szabályosan megfogalmazható.",
+  "analyzed_at": "2027-01-01T11:26:56.940626+00:00",
+  "claim_check": {
+    "checked": 2,
+    "unknown_ids": 0,
+    "unsupported": [],
+    "unsupported_count": 0
+  },
+  "conclusion": "A korábbi, dátumozott megfigyelésekhez képest nem állapítható meg bizonyítható technológiai változás. Az új címek 2026-os témákat és 2027-re szóló várakozásokat említenek, de önmagukban nem igazolnak konkrét fejlesztést vagy eredményt. Értelmezhető változás nem látható.",
+  "dataset_ids": [
+    "d8225f4e236a14f2be74b72375857cde",
+    "5fb49e94e326885ac5cd3dfe2f1846fd"
+  ],
+  "evidence_ids": [
+    "37cfb72fe2da063be90c23198c439fa0",
+    "6a7f63624164fdff0230821776b74f49",
+    "6a83c6d87e0afff827bc3b4d86b5762d",
+    "c3745d641d596460fc4ad7550f448197",
+    "7e2873537f263f886a35c650ce6549e7",
+    "07777d22dc0156446f66c2f4a2d5780e",
+    "9cc701536c53ce8c10ca28d560852bad",
+    "06d1e0f499da522d40f336501f625c87"
+  ],
+  "forecast_status": "abstained",
+  "id": "2027-01-01-technology",
+  "model": "gpt-6-luna",
+  "model_provider": "openai",
+  "prompt_version": "1.6",
+  "rules_version": "4",
+  "schema_version": 1,
+  "slot": "2027-01-01",
+  "topic": "technology",
+  "uncertainty": "A megfigyelésekhez nem tartozik ismertető szöveg, így a címeken túli részletek nem ellenőrizhetők. Kaggle-statisztika és Epoch AI-pillanatkép nincs, ezért ezekről ország, időszak vagy kategória szerinti összevetés nem tehető."
+}
