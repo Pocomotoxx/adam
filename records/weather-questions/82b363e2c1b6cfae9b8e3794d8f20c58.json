@@ -1,0 +1,15 @@
+{
+  "climatology_probability": 0.2356,
+  "comparison": ">",
+  "horizon": 20,
+  "id": "82b363e2c1b6cfae9b8e3794d8f20c58",
+  "issued_at": "2027-01-02T15:25:28.774840+00:00",
+  "issued_on": "2027-01-02",
+  "location": "Budapest",
+  "nwp": null,
+  "schema_version": 1,
+  "target_date": "2027-01-22",
+  "threshold": 5.5,
+  "unit": "°C",
+  "variable": "tmax"
+}
