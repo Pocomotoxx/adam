@@ -4,7 +4,7 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 
 ## Működés
 
-- Esedékes (kiadott és lejárt) nap: 5, lezárt élő értékelés (nap és változat párok): 10
+- Esedékes (kiadott és lejárt) nap: 5, lezárt élő értékelés (nap és változat párok): 12
 - Késői vagy nem igazolt közzététel (nem élő): 0
 - Kihagyott nap (nincs időben kiadott becslés): 0
 - Hibás modellválasz: 3, hiányzó modellválasz: 0
@@ -15,8 +15,8 @@ Negatív kontroll: az Eurojackpot két független, szabályos sorsolás (50-ből
 | Változat | Sorozat | Lezárt nap | Brier (fő) | Brier (euro) | Eltérés (fő) | Eltérés (euro) | Kerülő találat | Mind kikerülve |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | `628a59a466bf2baa` | 3 | 0.090000 | 0.138878 | 0.000000 | 0.000000 | 0.33 | 2/3 |
-| b | `57207a3acd45c0fd` | 3 | 0.090000 | 0.138883 | 0.000000 | 0.000000 | 0.33 | 2/3 |
-| reference | `reference` | 4 | 0.090000 | 0.138890 | 0.000000 | 0.000000 | 0.75 | 2/4 |
+| b | `57207a3acd45c0fd` | 4 | 0.090000 | 0.138882 | 0.000000 | 0.000000 | 0.25 | 3/4 |
+| reference | `reference` | 5 | 0.090000 | 0.138891 | 0.000000 | 0.000000 | 0.80 | 2/5 |
 
 A tisztességes referencia Brier-pontja 0.0900 (fő) és 0.1389 (euro); a kisebb a jobb. A 'kerülő szelvény' a legkevésbé valószínűnek becsült 5 fő + 2 euroszám. Tiszta szerencséből a találatszám várható értéke 0.83, és a húzás 39%-ában egyetlen talált szám sincs — tehát a 'mind kikerülve' önmagában főleg szerencse, nem képesség.
 
@@ -29,7 +29,7 @@ A tisztességes referencia Brier-pontja 0.0900 (fő) és 0.1389 (euro); a kisebb
 
 ## Forrás és hibajegyzék
 
-- Utolsó letöltés: 2026-12-31T23:32:40.984301+00:00 (ok), sorok: 887, dátum nélküli régi sor: 0, érvénytelen: 0
+- Utolsó letöltés: 2027-01-02T03:38:58.988016+00:00 (ok), sorok: 888, dátum nélküli régi sor: 0, érvénytelen: 0
 - Négy napnál régebbi, még lezáratlan nap (pótolható): nincs
 
-Készült: 2026-12-31T23:32:40.984301+00:00
+Készült: 2027-01-02T03:38:58.988016+00:00

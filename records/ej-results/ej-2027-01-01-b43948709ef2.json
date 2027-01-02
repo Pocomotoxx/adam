@@ -1,0 +1,24 @@
+{
+  "date": "2027-01-01",
+  "download_sha256": "6041ad0203cf6b45ca807f088d7f23d90fd0d639636235220538c7bdf37d05a2",
+  "draw_id": "ej:2027-01-01",
+  "euro": [
+    2,
+    10
+  ],
+  "first_seen_at": "2027-01-02T03:38:58.988016+00:00",
+  "id": "ej-2027-01-01-b43948709ef2",
+  "main": [
+    11,
+    20,
+    24,
+    40,
+    49
+  ],
+  "parser_version": 1,
+  "row_sha256": "6cbd00713e39658f9944b0483cd22cc08ca062586c3e7e99d44b91d48dffa74c",
+  "schema_version": 1,
+  "source_row": "2026 | 53 | Péntek | 2027.01.01. | 0 | 0 EUR | 0 | 3 047 333 EUR | 0 | 65 305 050 Ft | 1 | 2 291 895 Ft | 13 | 139 385 Ft | 29 | 44 650 Ft | 31 | 63 800 Ft | 656 | 8 360 Ft | 492 | 9 880 Ft | 1680 | 5 965 Ft | 2938 | 4 865 Ft | 9447 | 4 030 Ft | 11 | 20 | 24 | 40 | 49 | 2 | 10",
+  "source_url": "https://bet.szerencsejatek.hu/cmsfiles/eurojackpot.html",
+  "supersedes": null
+}
