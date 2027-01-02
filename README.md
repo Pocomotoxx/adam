@@ -68,7 +68,7 @@
 | gazdaság | 3 nap | 0 / 1 | – | – |
 | gazdaság | 5 nap | 0 / 1 | – | – |
 | gazdaság | 10 nap | 0 / 1 | – | – |
-| társadalmi rendszerek | 3 nap | 0 / 9 | – | – |
+| társadalmi rendszerek | 3 nap | 0 / 10 | – | – |
 | társadalmi rendszerek | 5 nap | 0 / 9 | – | – |
 | társadalmi rendszerek | 10 nap | 0 / 9 | – | – |
 | társadalmi rendszerek | 20 nap | 0 / 1 | – | – |
